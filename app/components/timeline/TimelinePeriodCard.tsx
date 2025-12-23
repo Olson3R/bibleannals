@@ -4,7 +4,7 @@
 
 import { useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { NavLink } from '../ui';
+import { NavLink, PersonCard, EventCard } from '../ui';
 import type { BiblicalPerson, BiblicalEvent, BiblicalRegion, TimelinePeriod } from '../../types/biblical';
 import { getRegionStudyUrl, isElementVisible, scrollToElementWithOffset } from '../../utils';
 import { getPeriodColors } from '../../utils/color-palette';
@@ -13,31 +13,13 @@ import { isRelevantToPeriod, getCombinedRelevance } from '../../utils/period-rel
 import { getEventPeriod } from '../../utils/event-period-assignment';
 
 
-function PersonCard({ person, periodSlug, allPeriods }: { person: BiblicalPerson; periodSlug?: string; allPeriods?: TimelinePeriod[] }) {
-  const getColorScheme = (person: BiblicalPerson) => {
-    if (['GOD_FATHER', 'JESUS'].includes(person.id)) {
-      return { bg: 'bg-yellow-200 dark:bg-yellow-900/30', border: 'border-yellow-400 dark:border-yellow-600', text: 'text-yellow-800 dark:text-yellow-200' };
-    }
-    if (['ABRAHAM', 'ISAAC', 'JACOB'].includes(person.id)) {
-      return { bg: 'bg-purple-200 dark:bg-purple-900/30', border: 'border-purple-400 dark:border-purple-600', text: 'text-purple-800 dark:text-purple-200' };
-    }
-    if (['DAVID', 'SOLOMON'].includes(person.id) || person.name.includes('King')) {
-      return { bg: 'bg-red-200 dark:bg-red-900/30', border: 'border-red-400 dark:border-red-600', text: 'text-red-800 dark:text-red-200' };
-    }
-    if (['MOSES', 'ELIJAH', 'ELISHA', 'ISAIAH', 'JEREMIAH', 'DANIEL'].includes(person.id)) {
-      return { bg: 'bg-green-200 dark:bg-green-900/30', border: 'border-green-400 dark:border-green-600', text: 'text-green-800 dark:text-green-200' };
-    }
-    if (person.id.includes('APOSTLE') || ['PETER', 'PAUL', 'JOHN_THE_APOSTLE'].includes(person.id)) {
-      return { bg: 'bg-indigo-200 dark:bg-indigo-900/30', border: 'border-indigo-400 dark:border-indigo-600', text: 'text-indigo-800 dark:text-indigo-200' };
-    }
-    if (person.gender === 'female') {
-      return { bg: 'bg-pink-200 dark:bg-pink-900/30', border: 'border-pink-400 dark:border-pink-600', text: 'text-pink-800 dark:text-pink-200' };
-    }
-    return { bg: 'bg-blue-200 dark:bg-blue-900/30', border: 'border-blue-400 dark:border-blue-600', text: 'text-blue-800 dark:text-blue-200' };
-  };
-  
-  const colors = getColorScheme(person);
-  
+// Enhanced PersonCard for timeline with relevance indicators
+function TimelinePersonCard({ person, periodSlug, allPeriods, getPersonById }: { 
+  person: BiblicalPerson; 
+  periodSlug?: string; 
+  allPeriods?: TimelinePeriod[];
+  getPersonById?: (id: string) => BiblicalPerson | undefined;
+}) {
   // Get relevance info for this person in current period
   const relevanceInfo = allPeriods && periodSlug ? 
     getCombinedRelevance(person, allPeriods).find(rel => rel.period === periodSlug) : null;
@@ -52,24 +34,24 @@ function PersonCard({ person, periodSlug, allPeriods }: { person: BiblicalPerson
   };
   
   return (
-    <NavLink 
-      href={`/people/${person.id}?from=timeline&period=${periodSlug || ''}`}
-      className={`inline-block px-2 py-1 rounded border cursor-pointer transition-all duration-200 hover:shadow-sm text-xs ${colors.bg} ${colors.border} ${colors.text}`}
-      data-person-id={person.id}
-    >
-      <div className="flex items-center gap-1">
-        <span className="font-medium">{person.name}</span>
-        {person.created && <span className="text-orange-600 dark:text-orange-400" title="Created by God">⭐</span>}
-        {person.translated && <span className="text-cyan-600 dark:text-cyan-400" title="Translated (taken up without death)">↗️</span>}
-        {getRelevanceIndicator() && (
-          <span 
-            title={relevanceInfo ? `${relevanceInfo.reason.replace('-', ' ')} (${Math.round(relevanceInfo.relevance * 100)}% relevance)` : ''}
-          >
-            {getRelevanceIndicator()}
-          </span>
-        )}
-      </div>
-    </NavLink>
+    <div className="inline-block" data-person-id={person.id}>
+      <PersonCard
+        person={person}
+        periodSlug={periodSlug}
+        enablePreview={true}
+        getPersonById={getPersonById}
+        className="text-xs px-2 py-1"
+      />
+      {/* Add relevance indicator as overlay */}
+      {getRelevanceIndicator() && (
+        <span 
+          className="absolute -top-1 -right-1 text-xs"
+          title={relevanceInfo ? `${relevanceInfo.reason.replace('-', ' ')} (${Math.round(relevanceInfo.relevance * 100)}% relevance)` : ''}
+        >
+          {getRelevanceIndicator()}
+        </span>
+      )}
+    </div>
   );
 }
 
@@ -80,6 +62,7 @@ interface TimelinePeriodCardProps {
   allPeriods: TimelinePeriod[];
   persons: BiblicalPerson[];
   getPersonById: (id: string) => BiblicalPerson | undefined;
+  getLocationName?: (locationId: string) => string;
   showEvents: boolean;
   showPeople: boolean;
   showRegions: boolean;
@@ -100,6 +83,13 @@ interface TimelinePeriodCardProps {
     locations: string[];
     tags: string[];
   };
+  // Zoom level props
+  zoomLevel?: number;
+  maxEventsOverride?: number;
+  maxPeopleOverride?: number;
+  showDescriptions?: boolean;
+  eventDetailLevel?: 'dots' | 'cards' | 'full';
+  personDetailLevel?: 'names' | 'cards' | 'full';
 }
 
 // Helper function to check if a period has any displayable content after filtering
@@ -228,6 +218,7 @@ export function TimelinePeriodCard({
   allPeriods,
   persons,
   getPersonById,
+  getLocationName,
   showEvents,
   showPeople,
   showRegions,
@@ -242,7 +233,13 @@ export function TimelinePeriodCard({
   matchesEventTypeFilter,
   matchesLocationFilter,
   matchesTagFilter,
-  advancedFilters
+  advancedFilters,
+  // Zoom level props with defaults
+  maxEventsOverride,
+  maxPeopleOverride,
+  showDescriptions = true,
+  eventDetailLevel = 'cards',
+  personDetailLevel = 'cards'
 }: TimelinePeriodCardProps) {
   const searchParams = useSearchParams();
   const periodSlug = period.slug;
@@ -290,10 +287,10 @@ export function TimelinePeriodCard({
     return dateA - dateB;
   });
 
-  // Configuration for entity limits
-  const MAX_EVENTS_DISPLAY = 6;
-  const MAX_PEOPLE_DISPLAY = 8;
-  const MAX_REGIONS_DISPLAY = 3;
+  // Configuration for entity limits - can be overridden by zoom level
+  const MAX_EVENTS_DISPLAY = maxEventsOverride ?? 6;
+  const MAX_PEOPLE_DISPLAY = maxPeopleOverride ?? 8;
+  const MAX_REGIONS_DISPLAY = 3; // Regions not affected by zoom level currently
   
   // Apply limit only when no advanced filters are active
   // Check if any advanced filters are being applied
@@ -558,7 +555,7 @@ export function TimelinePeriodCard({
         <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">{period.description}</p>
 
         <div className="space-y-3">{/* Changed from grid to vertical stacking for more compact layout */}
-          {/* Events Section - Compact Horizontal Layout */}
+          {/* Events Section - Adaptive Layout Based on Detail Level */}
           {showEvents && (
             <div className="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-3">
               <div className="flex items-center justify-between mb-2">
@@ -572,49 +569,53 @@ export function TimelinePeriodCard({
                   </button>
                 )}
               </div>
-              <div className="flex flex-wrap gap-2">
-                {periodEvents.map((event) => {
-                  const selectedEventId = searchParams.get('selected')?.split(':')[1];
-                  const isEventSelected = selectedEventId === event.id;
-                  return (
-                    <div key={event.id} className={`rounded-md p-2 border text-xs transition-all duration-200 cursor-pointer hover:shadow-sm ${
-                      isEventSelected 
-                        ? 'bg-green-100 dark:bg-green-900/30 border-green-400 dark:border-green-500 text-green-800 dark:text-green-200' 
-                        : 'bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600'
-                    }`} data-event-id={event.id} onClick={() => onEventClick(event, periodSlug)}>
-                      <div className={`font-medium mb-1 ${
-                        isEventSelected ? 'text-green-800 dark:text-green-200' : 'text-gray-800 dark:text-gray-200'
-                      }`}>
-                        {event.name}
+              
+              {/* Render events based on detail level */}
+              {eventDetailLevel === 'dots' ? (
+                <div className="flex flex-wrap gap-1">
+                  {periodEvents.map((event) => (
+                    <div
+                      key={event.id}
+                      className="w-3 h-3 bg-blue-500 rounded-full cursor-pointer hover:bg-blue-600 transition-colors"
+                      title={`${event.name} (${event.date})`}
+                      onClick={() => onEventClick(event, periodSlug)}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  {periodEvents.map((event) => {
+                    const selectedEventId = searchParams.get('selected')?.split(':')[1];
+                    const isEventSelected = selectedEventId === event.id;
+                    return (
+                      <div 
+                        key={event.id} 
+                        className={isEventSelected ? 'ring-2 ring-green-400 ring-opacity-50 rounded-lg' : ''}
+                        data-event-id={event.id}
+                        onClick={() => onEventClick(event, periodSlug)}
+                      >
+                        <EventCard
+                          event={event}
+                          periodSlug={periodSlug}
+                          showDescription={eventDetailLevel === 'full' && showDescriptions}
+                          enablePreview={eventDetailLevel !== 'full'}
+                          getPersonById={getPersonById}
+                          getLocationName={getLocationName}
+                          className={`text-xs cursor-pointer border-none ${
+                            isEventSelected 
+                              ? 'bg-green-100 dark:bg-green-900/30 border-green-400 dark:border-green-500' 
+                              : 'bg-white dark:bg-gray-700'
+                          }`}
+                        />
                       </div>
-                      <div className={`text-xs opacity-75 ${
-                        isEventSelected ? 'text-green-700 dark:text-green-300' : 'text-gray-600 dark:text-gray-400'
-                      }`}>
-                        {event.date}
-                      </div>
-                      {event.participants.length > 0 && (
-                        <div className="flex flex-wrap gap-1 mt-1">
-                          {event.participants.slice(0, 2).map(participantId => {
-                            const person = getPersonById(participantId);
-                            return person ? (
-                              <span key={participantId} className="text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-1 py-0.5 rounded">
-                                {person.name}
-                              </span>
-                            ) : null;
-                          })}
-                          {event.participants.length > 2 && (
-                            <span className="text-xs opacity-75">+{event.participants.length - 2}</span>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           )}
 
-          {/* People Section - Compact */}
+          {/* People Section - Adaptive Layout Based on Detail Level */}
           {showPeople && (
             <div className="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-3">
               <div className="flex items-center justify-between mb-2">
@@ -628,17 +629,48 @@ export function TimelinePeriodCard({
                   </button>
                 )}
               </div>
-              <div className="flex flex-wrap gap-1">
-                {displayedParticipants.map(participantId => {
-                  const person = getPersonById(participantId);
-                  return person ? (
-                    <PersonCard key={participantId} person={person} periodSlug={periodSlug} allPeriods={allPeriods} />
-                  ) : null;
-                })}
-                {!hasAdvancedFilters && allParticipants.size > MAX_PEOPLE_DISPLAY && (
-                  <span className="text-xs text-gray-500 dark:text-gray-400 self-center ml-1">+{allParticipants.size - MAX_PEOPLE_DISPLAY} more</span>
-                )}
-              </div>
+              
+              {/* Render people based on detail level */}
+              {personDetailLevel === 'names' ? (
+                <div className="flex flex-wrap gap-1">
+                  {displayedParticipants.map(participantId => {
+                    const person = getPersonById(participantId);
+                    return person ? (
+                      <span 
+                        key={participantId}
+                        className="text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 px-2 py-1 rounded cursor-pointer hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors"
+                        title={`${person.name} ${person.birth_date || person.death_date ? `(${person.birth_date || '?'} - ${person.death_date || '?'})` : ''}`}
+                        onClick={() => {
+                          // Navigate to person detail (would need to pass this handler)
+                        }}
+                      >
+                        {person.name}
+                      </span>
+                    ) : null;
+                  })}
+                  {!hasAdvancedFilters && allParticipants.size > MAX_PEOPLE_DISPLAY && (
+                    <span className="text-xs text-gray-500 dark:text-gray-400 self-center ml-1">+{allParticipants.size - MAX_PEOPLE_DISPLAY} more</span>
+                  )}
+                </div>
+              ) : (
+                <div className="flex flex-wrap gap-1">
+                  {displayedParticipants.map(participantId => {
+                    const person = getPersonById(participantId);
+                    return person ? (
+                      <TimelinePersonCard 
+                        key={participantId} 
+                        person={person} 
+                        periodSlug={periodSlug} 
+                        allPeriods={allPeriods}
+                        getPersonById={getPersonById}
+                      />
+                    ) : null;
+                  })}
+                  {!hasAdvancedFilters && allParticipants.size > MAX_PEOPLE_DISPLAY && (
+                    <span className="text-xs text-gray-500 dark:text-gray-400 self-center ml-1">+{allParticipants.size - MAX_PEOPLE_DISPLAY} more</span>
+                  )}
+                </div>
+              )}
             </div>
           )}
 

@@ -1,4 +1,9 @@
+'use client';
+
+import { useRef } from 'react';
 import { NavLink } from './NavLink';
+import { HoverPreview } from './HoverPreview';
+import { useHoverDelay } from '../../hooks/useHoverDelay';
 import type { BiblicalPerson } from '../../types/biblical';
 
 interface PersonCardProps {
@@ -8,6 +13,8 @@ interface PersonCardProps {
   showTags?: boolean;
   maxTags?: number;
   periodSlug?: string;
+  enablePreview?: boolean;
+  getPersonById?: (id: string) => BiblicalPerson | undefined;
 }
 
 // Color scheme function for person cards
@@ -27,8 +34,19 @@ export function getPersonColorScheme(person: BiblicalPerson) {
   return { bg: 'bg-blue-100 dark:bg-blue-900', border: 'border-blue-300 dark:border-blue-600', text: 'text-blue-800 dark:text-blue-200' };
 }
 
-export function PersonCard({ person, className = '', showDates = false, showTags = false, maxTags = 3, periodSlug }: PersonCardProps) {
+export function PersonCard({ 
+  person, 
+  className = '', 
+  showDates = false, 
+  showTags = false, 
+  maxTags = 3, 
+  periodSlug,
+  enablePreview = true,
+  getPersonById 
+}: PersonCardProps) {
   const colorScheme = getPersonColorScheme(person);
+  const cardRef = useRef<HTMLAnchorElement>(null);
+  const { isHovered, handlers } = useHoverDelay({ delay: 300 });
 
   const href = periodSlug 
     ? `/people/${person.id}?from=period&period=${periodSlug}`
@@ -38,10 +56,13 @@ export function PersonCard({ person, className = '', showDates = false, showTags
   const displayTags = person.tags?.filter(tag => tag !== 'biblical').slice(0, maxTags) || [];
 
   return (
-    <NavLink
-      href={href}
-      className={`block px-3 py-3 sm:py-2 rounded-lg border ${colorScheme.bg} ${colorScheme.border} ${colorScheme.text} hover:shadow-md transition-shadow min-h-[44px] ${className}`}
-    >
+    <>
+      <NavLink
+        ref={cardRef}
+        href={href}
+        className={`block px-3 py-3 sm:py-2 rounded-lg border ${colorScheme.bg} ${colorScheme.border} ${colorScheme.text} hover:shadow-md transition-shadow min-h-[44px] ${className}`}
+        {...(enablePreview ? handlers : {})}
+      >
       <div className="flex items-center justify-between">
         <div className="flex-1">
           <span className="font-medium">{person.name}</span>
@@ -78,5 +99,16 @@ export function PersonCard({ person, className = '', showDates = false, showTags
         </div>
       </div>
     </NavLink>
+    {enablePreview && (
+      <HoverPreview
+        type="person"
+        data={person}
+        triggerRef={cardRef}
+        isVisible={isHovered}
+        onClose={() => {}}
+        getPersonById={getPersonById}
+      />
+    )}
+    </>
   );
 }
