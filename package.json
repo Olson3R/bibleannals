@@ -14,17 +14,27 @@
     "lint": "next lint",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:debug": "playwright test --debug"
   },
   "dependencies": {
+    "@floating-ui/react": "^0.27.15",
+    "@types/d3": "^7.4.3",
     "@types/js-yaml": "^4.0.9",
+    "@use-gesture/react": "^10.3.1",
+    "d3": "^7.9.0",
+    "framer-motion": "^12.23.12",
     "js-yaml": "^4.1.0",
     "next": "14.2.13",
     "react": "^18",
-    "react-dom": "^18"
+    "react-dom": "^18",
+    "react-intersection-observer": "^9.16.0"
   },
   "devDependencies": {
     "@jest/globals": "^30.0.2",
+    "@playwright/test": "^1.54.2",
     "@types/jest": "^30.0.0",
     "@types/node": "^20",
     "@types/react": "^18",

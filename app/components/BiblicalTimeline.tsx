@@ -5,9 +5,11 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { isWithinDateRange } from '../utils/date-parsing';
 import { calculateDateRangeFromPeriods } from '../utils/date-range';
 import { scrollToElementWithOffset } from '../utils/scroll';
-import { TimelinePeriodCard, hasDisplayableContent } from './timeline';
+import { hasDisplayableContent } from './timeline';
+import { ZoomableTimeline } from './timeline/ZoomableTimeline';
+import { TimelineWithHeader } from './timeline/TimelineWithHeader';
 import { SearchResultsDisplay } from './search';
-import { DateRangeSlider, NavLink, AdvancedFilters, OverlapChart, SearchAutocomplete, type AdvancedFiltersType } from './ui';
+import { DateRangeSlider, AdvancedFilters, OverlapChart, SearchAutocomplete, type AdvancedFiltersType } from './ui';
 import { useDateFilter } from '../hooks/useDateFilter';
 import { getPeriodColors } from '../utils/color-palette';
 import { downloadYaml, generateYamlFilename, extractUniqueValues } from '../utils/yaml-export';
@@ -619,151 +621,34 @@ export function BiblicalTimeline({
 
       {/* Timeline Overview */}
       {viewMode === 'timeline' && (
-        <>
-          <section 
-            className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900 dark:to-purple-900 rounded-xl p-8 mb-12 border border-gray-200 dark:border-gray-700"
-            aria-labelledby="timeline-overview-heading"
-          >
-            <h2 id="timeline-overview-heading" className="text-2xl font-bold text-center mb-6 text-gray-800 dark:text-gray-200">Timeline Overview</h2>
-            <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
-              {timelinePeriods
-                .filter(period => 
-                  isWithinDateRange(period.dateRange, minYear, maxYear) &&
-                  hasDisplayableContent(
-                    period, events, regions, timelinePeriods, persons, getPersonById, 
-                    showEvents, showPeople, showRegions,
-                    minYear, maxYear,
-                    matchesPersonTypeFilter, matchesEventTypeFilter, matchesLocationFilter, matchesTagFilter
-                  )
-                )
-                .map((period, index) => {
-                return (
-                <div key={index} className="relative group">
-                  <NavLink
-                    href={`/periods/${period.slug}`}
-                    className={`block px-3 py-3 sm:px-4 sm:py-2 rounded-full border-2 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer min-h-[44px] flex items-center justify-center ${getPeriodColors(period.colorIndex)}`}
-                  >
-                    <div className="text-center">
-                      <div className="font-semibold text-sm text-gray-800 dark:text-gray-200">{period.name}</div>
-                      <div className="text-xs text-gray-600 dark:text-gray-400">{period.dateRange}</div>
-                    </div>
-                  </NavLink>
-                  
-                  {/* Copy Link Button */}
-                  <button
-                    onClick={(e) => {
-                      e.preventDefault();
-                      const periodSlug = period.slug;
-                      const url = `${window.location.origin}/#period-${periodSlug}`;
-                      navigator.clipboard.writeText(url);
-                      
-                      // Show temporary feedback
-                      const button = e.currentTarget as HTMLButtonElement;
-                      const originalText = button.innerHTML;
-                      button.innerHTML = '✓';
-                      button.classList.add('bg-green-100', 'dark:bg-green-800', 'text-green-600', 'dark:text-green-300');
-                      setTimeout(() => {
-                        button.innerHTML = originalText;
-                        button.classList.remove('bg-green-100', 'dark:bg-green-800', 'text-green-600', 'dark:text-green-300');
-                      }, 1000);
-                    }}
-                    className="absolute -top-2 -right-2 w-6 h-6 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-full shadow-sm hover:shadow-md transition-all duration-200 opacity-0 group-hover:opacity-100 flex items-center justify-center text-xs text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100"
-                    title="Copy link to this period on timeline"
-                  >
-                    🔗
-                  </button>
-                </div>
-              );
-              })}
-            </div>
-          </section>
-
-          {/* Main Timeline Content */}
-        <main className="relative" role="main" aria-labelledby="main-timeline-heading">
-        <h2 id="main-timeline-heading" className="sr-only">Detailed Biblical Timeline</h2>
-        {/* Vertical Timeline Line - centered under the dots */}
-        <div className="absolute top-0 bottom-0 w-0.5 bg-gray-300 dark:bg-gray-600" style={{ left: '35px' }} aria-hidden="true"></div>
-        
-        {timelinePeriods
-          .filter(period => 
-            isWithinDateRange(period.dateRange, minYear, maxYear) &&
-            hasDisplayableContent(
-              period, events, regions, timelinePeriods, persons, getPersonById, 
-              showEvents, showPeople, showRegions,
-              minYear, maxYear,
-              matchesPersonTypeFilter, matchesEventTypeFilter, matchesLocationFilter, matchesTagFilter
-            )
-          )
-          .map((period, index) => (
-          <article key={index} id={`period-${period.slug}`} className="relative mb-6" aria-labelledby={`period-${period.slug}-heading`}>
-            {/* Timeline dot - centered on the vertical line */}
-            <div className="absolute w-5 h-5 bg-white dark:bg-gray-800 border-4 border-gray-600 dark:border-gray-400 rounded-full z-10 shadow-lg" style={{ left: '25px' }} aria-hidden="true"></div>
-            
-            {/* Content */}
-            <div className="ml-20">
-              <TimelinePeriodCard
-                period={period}
-                events={events}
-                regions={regions}
-                allPeriods={timelinePeriods}
-                persons={persons}
-                getPersonById={getPersonById}
-                showEvents={showEvents}
-                showPeople={showPeople}
-                showRegions={showRegions}
-                onEventClick={showEventDetail}
-                onRegionClick={showRegionDetail}
-                showPeriodEvents={showPeriodEvents}
-                showPeriodPeople={showPeriodPeople}
-                showPeriodRegions={showPeriodRegions}
-                minYear={minYear}
-                maxYear={maxYear}
-                matchesPersonTypeFilter={matchesPersonTypeFilter}
-                matchesEventTypeFilter={matchesEventTypeFilter}
-                matchesLocationFilter={matchesLocationFilter}
-                matchesTagFilter={matchesTagFilter}
-                advancedFilters={advancedFilters}
-              />
-            </div>
-          </article>
-        ))}
-          </main>
-
-          {/* Color Legend */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl p-6 mb-12 border border-gray-200 dark:border-gray-700 shadow-sm">
-            <h3 className="text-xl font-bold text-center mb-4 text-gray-800 dark:text-gray-200">Person Color Guide</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
-              <div className="flex items-center">
-                <div className="w-4 h-4 bg-yellow-200 border border-yellow-400 rounded mr-2"></div>
-                <span className="text-sm text-gray-700 dark:text-gray-300">Divine</span>
-              </div>
-              <div className="flex items-center">
-                <div className="w-4 h-4 bg-purple-200 border border-purple-400 rounded mr-2"></div>
-                <span className="text-sm text-gray-700 dark:text-gray-300">Patriarchs</span>
-              </div>
-              <div className="flex items-center">
-                <div className="w-4 h-4 bg-red-200 border border-red-400 rounded mr-2"></div>
-                <span className="text-sm text-gray-700 dark:text-gray-300">Royalty</span>
-              </div>
-              <div className="flex items-center">
-                <div className="w-4 h-4 bg-green-200 border border-green-400 rounded mr-2"></div>
-                <span className="text-sm text-gray-700 dark:text-gray-300">Prophets</span>
-              </div>
-              <div className="flex items-center">
-                <div className="w-4 h-4 bg-indigo-200 border border-indigo-400 rounded mr-2"></div>
-                <span className="text-sm text-gray-700 dark:text-gray-300">Apostles</span>
-              </div>
-              <div className="flex items-center">
-                <div className="w-4 h-4 bg-pink-200 border border-pink-400 rounded mr-2"></div>
-                <span className="text-sm text-gray-700 dark:text-gray-300">Women</span>
-              </div>
-              <div className="flex items-center">
-                <div className="w-4 h-4 bg-blue-200 border border-blue-400 rounded mr-2"></div>
-                <span className="text-sm text-gray-700 dark:text-gray-300">Others</span>
-              </div>
-            </div>
-          </div>
-        </>
+        <ZoomableTimeline initialLevel={3}>
+          <TimelineWithHeader
+            timelinePeriods={timelinePeriods}
+            events={events}
+            regions={regions}
+            persons={persons}
+            getPersonById={getPersonById}
+            getLocationName={getLocationName}
+            showEvents={showEvents}
+            showPeople={showPeople}
+            showRegions={showRegions}
+            onEventClick={showEventDetail}
+            onRegionClick={showRegionDetail}
+            showPeriodEvents={showPeriodEvents}
+            showPeriodPeople={showPeriodPeople}
+            showPeriodRegions={showPeriodRegions}
+            minYear={minYear}
+            maxYear={maxYear}
+            matchesPersonTypeFilter={matchesPersonTypeFilter}
+            matchesEventTypeFilter={matchesEventTypeFilter}
+            matchesLocationFilter={matchesLocationFilter}
+            matchesTagFilter={matchesTagFilter}
+            advancedFilters={advancedFilters}
+            hasDisplayableContent={hasDisplayableContent}
+            isWithinDateRange={isWithinDateRange}
+            getPeriodColors={getPeriodColors}
+          />
+        </ZoomableTimeline>
       )}
       </div>
     </div>

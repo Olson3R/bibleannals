@@ -1,9 +1,10 @@
 'use client';
 
+import { forwardRef } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 
-interface NavLinkProps {
+interface NavLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;
   children: React.ReactNode;
   className?: string;
@@ -14,13 +15,14 @@ interface NavLinkProps {
 /**
  * Navigation Link component that preserves date filter query parameters
  */
-export function NavLink({ 
+export const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(({ 
   href, 
   children, 
   className, 
   additionalParams,
-  preserveFilter = true 
-}: NavLinkProps) {
+  preserveFilter = true,
+  ...props
+}, ref) => {
   const searchParams = useSearchParams();
   
   // Build URL with preserved filter parameters
@@ -54,8 +56,10 @@ export function NavLink({
   })() : href;
 
   return (
-    <Link href={url} className={className}>
+    <Link ref={ref} href={url} className={className} {...props}>
       {children}
     </Link>
   );
-}
+});
+
+NavLink.displayName = 'NavLink';
