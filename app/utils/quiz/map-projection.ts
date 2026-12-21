@@ -11,7 +11,7 @@ export const MAP_VIEWS: Record<MapViewId, { label: string }> = {
 /** Pins closer than this, in the map's own units, would touch or be hard to tell apart. */
 export const MIN_PIN_GAP: Record<MapViewId, number> = { 'holy-land': 34, 'aegean': 44, 'near-east': 44 };
 
-/** Position in the map's own coordinates, matching scripts/build-quiz-maps.mjs. */
+/** Position in the map's own coordinates, matching scripts/build-maps.mjs. */
 export function projectPlace(view: MapViewId, { lat, lon }: { lat: number; lon: number }): { x: number; y: number } {
   const { west, north, scale, stretch } = shapes[view];
   return { x: (lon - west) * scale, y: (north - lat) * scale * stretch };

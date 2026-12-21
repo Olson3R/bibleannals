@@ -152,8 +152,8 @@ biblical_events:
       - GEN.6.14-22.KJV
   - id: RAINBOW_COVENANT
     name: God's Covenant with Noah
-    date: "~2348 BC"
-    date_source: "Traditional chronology - immediately after the flood"
+    date: "~2347 BC"
+    date_source: "Genesis 8:13-9:17 - after Noah left the ark, the year after the flood began"
     location: MOUNT_ARARAT
     description: "God establishes a covenant with Noah, promising never to destroy the earth by flood again"
     participants:
