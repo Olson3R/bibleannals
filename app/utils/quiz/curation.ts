@@ -45,6 +45,12 @@ export const AMBIGUOUS_NAMES = new Set([
   'JOASH_KING_OF_JUDAH', 'LAMECH_FATHER_OF_NOAH', 'PHINEHAS_SON_OF_ELI',
 ]);
 
+/** People whose era in the data is wrong, disputed, or runs into the next one, including anyone still living. */
+export const UNCERTAIN_ERAS = new Set([
+  'NIMROD', 'JOB', 'ELEAZAR', 'SHADRACH', 'MESHACH', 'ABEDNEGO', 'ZACHARIAS', 'ELISABETH',
+  'JOHN_THE_APOSTLE', 'TIMOTHY', 'TITUS', 'NICKY_CRUZ',
+]);
+
 /** Regions that contain many other places, so "where?" would have several right answers. */
 export const BROAD_REGIONS = new Set(['EARTH', 'FIELD', 'CANAAN', 'WILDERNESS', 'JUDAH', 'GALILEE']);
 

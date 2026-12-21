@@ -68,6 +68,13 @@ export function prepareQuestions(
   questions: QuizQuestion[], format: QuizFormat, random: () => number
 ): PreparedQuestion[] {
   return questions.map(question => {
+    if (question.sequence) {
+      const { names } = question.sequence;
+      const mixed = shuffle(names, random);
+      // Never hand over the right order.
+      const options = mixed.every((name, i) => name === names[i]) ? [...mixed].reverse() : mixed;
+      return { ...question, mode: 'order', options };
+    }
     const asText = question.allowText && (format === 'text' || (format === 'mixed' && random() < 0.5));
     if (asText) return { ...question, mode: 'text', options: [] };
     const wrong = shuffle(question.distractors, random).slice(0, CHOICES - 1);

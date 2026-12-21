@@ -51,6 +51,7 @@ export function QuizPrint({ questions, link, onBack }: {
                     {question.options.map((option, i) => <li key={option}><span className="font-semibold">{optionLetter(i)}.</span> {option}</li>)}
                   </ul>
                 )}
+                {question.mode === 'order' && <p className="mt-3">Letters in order: ____ , ____ , ____ , ____</p>}
               </div>
             </li>
           ))}
@@ -65,6 +66,7 @@ export function QuizPrint({ questions, link, onBack }: {
                   <span className="w-7 shrink-0 text-right font-semibold">{index + 1}.</span>
                   <span>
                     <span className="font-semibold">{answerLabel(question)}</span>
+                    {question.sequence && <span className="text-gray-600"> ({question.sequence.references.map(formatReference).join('; ')})</span>}
                     {question.reference && <span className="text-gray-600"> ({formatReference(question.reference)})</span>}
                   </span>
                 </li>

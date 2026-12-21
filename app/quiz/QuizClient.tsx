@@ -102,6 +102,7 @@ export function QuizClient({ encodedPool, knownNames, eras }: {
             key={round}
             questions={questions}
             knownNames={knownNames}
+            eras={eras}
             onNearEnd={endlessSeed === null ? undefined : () => setQuestions(extendQuiz(questions, pool, settings, endlessSeed))}
             onQuit={changeSettings}
             onFinish={finished => {
@@ -114,6 +115,7 @@ export function QuizClient({ encodedPool, knownNames, eras }: {
         {stage === 'results' && (
           <QuizResults
             results={results}
+            eras={eras}
             onNewQuiz={start}
             onRetryMissed={retryMissed}
             onChangeSettings={changeSettings}

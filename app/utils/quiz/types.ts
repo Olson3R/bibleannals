@@ -1,12 +1,16 @@
 import type { MapViewId } from './map-projection';
 
-export type QuizTopic = 'people' | 'family' | 'places' | 'geography' | 'timeline' | 'books' | 'scripture';
+export type QuizTopic = 'people' | 'family' | 'places' | 'geography' | 'timeline' | 'order' | 'books' | 'scripture';
 export type QuizFormat = 'choice' | 'text' | 'mixed';
 
 export interface QuizMap {
   view: MapViewId;
   /** "identify": name the one marked place. "find": choose which lettered pin is the place. */
   kind: 'identify' | 'find';
+  /** Name of the era the nearby places are taken from. */
+  era: string;
+  /** Other places to show after answering, all known in that era. */
+  nearby: string[];
 }
 
 export interface QuizQuestion {
@@ -16,6 +20,8 @@ export interface QuizQuestion {
   topic: QuizTopic;
   /** Slugs of the eras this question belongs to. */
   eras: string[];
+  /** Set when the eras are inferred, or already part of the question or explanation. */
+  hideEra?: boolean;
   prompt: string;
   /** Supporting text shown under the prompt, often with the answer blanked out. */
   context?: string;
@@ -23,6 +29,8 @@ export interface QuizQuestion {
   answer: string;
   /** Other spellings and names accepted as typed answers. */
   accept: string[];
+  /** For "put in order" questions: the events from first to last, and the passage for each. */
+  sequence?: { names: string[]; references: string[] };
   /** Wrong choices, most plausible first. */
   distractors: string[];
   /** Whether the question also works as a typed answer. */
@@ -43,7 +51,7 @@ export interface QuizSettings {
 }
 
 export interface PreparedQuestion extends QuizQuestion {
-  mode: 'choice' | 'text';
+  mode: 'choice' | 'text' | 'order';
   /** Empty for typed questions. */
   options: string[];
 }
@@ -59,7 +67,8 @@ export const QUIZ_TOPICS: { id: QuizTopic; label: string; description: string }[
   { id: 'family', label: 'Family', description: 'Parents and spouses' },
   { id: 'places', label: 'Places', description: 'Where events happened' },
   { id: 'geography', label: 'Maps', description: 'Find places on a map' },
-  { id: 'timeline', label: 'Timeline', description: 'Eras and the order of events' },
+  { id: 'timeline', label: 'Timeline', description: 'Eras, dates and what came first' },
+  { id: 'order', label: 'Put in order', description: 'Arrange events from first to last' },
   { id: 'books', label: 'Books', description: 'Which book records it' },
   { id: 'scripture', label: 'Scripture', description: 'Finish the verse, who said it, which book' },
 ];

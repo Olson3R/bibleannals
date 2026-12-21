@@ -18,6 +18,88 @@ export interface QuizPlace {
   accept?: string[];
 }
 
+/** The biblical eras in order, for the periods below. */
+const ERAS = [
+  'creation-pre-flood-era', 'post-flood-patriarchs', 'egyptian-bondage', 'wilderness-conquest', 'judges-period',
+  'united-kingdom', 'divided-kingdom', 'exile-return', 'intertestamental-period', 'new-testament-era', 'apostolic-age',
+];
+const FLOOD = 0, PATRIARCHS = 1, EGYPT = 2, JOSHUA = 3, JUDGES = 4, UNITED = 5, DIVIDED = 6, EXILE = 7, BETWEEN = 8, GOSPELS = 9, CHURCH = 10;
+
+/**
+ * The first and last eras in which the Bible knows each place, then the era its map question
+ * is about. Used to show only nearby places from the same time.
+ */
+const PLACE_PERIODS: Record<string, [first: number, last: number, about: number]> = {
+  'Jerusalem': [PATRIARCHS, CHURCH, UNITED],
+  'Bethlehem': [PATRIARCHS, GOSPELS, JUDGES],
+  'Hebron': [PATRIARCHS, EXILE, PATRIARCHS],
+  'Beersheba': [PATRIARCHS, EXILE, PATRIARCHS],
+  'Jericho': [JOSHUA, GOSPELS, JOSHUA],
+  'Bethel': [PATRIARCHS, EXILE, PATRIARCHS],
+  'Shechem': [PATRIARCHS, DIVIDED, PATRIARCHS],
+  'Shiloh': [JOSHUA, DIVIDED, JUDGES],
+  'Samaria': [DIVIDED, CHURCH, DIVIDED],
+  'Dothan': [PATRIARCHS, DIVIDED, PATRIARCHS],
+  'Nazareth': [GOSPELS, GOSPELS, GOSPELS],
+  'Capernaum': [GOSPELS, GOSPELS, GOSPELS],
+  'Sea of Galilee': [JOSHUA, CHURCH, GOSPELS],
+  'Mount Carmel': [JOSHUA, DIVIDED, DIVIDED],
+  'Mount Gilboa': [JUDGES, UNITED, UNITED],
+  'Jabesh-gilead': [JUDGES, UNITED, UNITED],
+  'Mount Nebo': [JOSHUA, JOSHUA, JOSHUA],
+  'Kadesh-barnea': [PATRIARCHS, JOSHUA, JOSHUA],
+  'Joppa': [JOSHUA, CHURCH, GOSPELS],
+  'Dead Sea': [PATRIARCHS, CHURCH, PATRIARCHS],
+  'Gaza': [PATRIARCHS, CHURCH, JUDGES],
+  'Ashkelon': [JOSHUA, EXILE, JUDGES],
+  'Ashdod': [JOSHUA, GOSPELS, JUDGES],
+  'Gath': [JOSHUA, DIVIDED, UNITED],
+  'Lachish': [JOSHUA, EXILE, DIVIDED],
+  'En-gedi': [JOSHUA, DIVIDED, UNITED],
+  'Megiddo': [JOSHUA, DIVIDED, DIVIDED],
+  'Mount Tabor': [JOSHUA, DIVIDED, JUDGES],
+  'Hazor': [JOSHUA, DIVIDED, JOSHUA],
+  'Dan': [JUDGES, DIVIDED, DIVIDED],
+  'Mount Hermon': [JOSHUA, DIVIDED, JOSHUA],
+  'Tyre': [JOSHUA, CHURCH, UNITED],
+  'Sidon': [PATRIARCHS, CHURCH, GOSPELS],
+  'Caesarea': [GOSPELS, CHURCH, GOSPELS],
+  'Damascus': [PATRIARCHS, CHURCH, GOSPELS],
+  'Rome': [GOSPELS, CHURCH, GOSPELS],
+  'Malta': [GOSPELS, CHURCH, GOSPELS],
+  'Greece': [DIVIDED, CHURCH, GOSPELS],
+  'Asia Minor': [GOSPELS, CHURCH, GOSPELS],
+  'Egypt': [PATRIARCHS, CHURCH, EGYPT],
+  'Land of Goshen': [PATRIARCHS, JOSHUA, EGYPT],
+  'Mount Sinai': [EGYPT, DIVIDED, JOSHUA],
+  'Midian': [PATRIARCHS, JUDGES, EGYPT],
+  'Haran': [PATRIARCHS, EXILE, PATRIARCHS],
+  'Babylon': [PATRIARCHS, BETWEEN, PATRIARCHS],
+  'Ur of the Chaldees': [PATRIARCHS, PATRIARCHS, PATRIARCHS],
+  'Susa': [EXILE, BETWEEN, EXILE],
+  'Mountains of Ararat': [FLOOD, EXILE, PATRIARCHS],
+  'Nineveh': [PATRIARCHS, DIVIDED, DIVIDED],
+  'Ecbatana': [EXILE, BETWEEN, EXILE],
+  'Patmos': [GOSPELS, CHURCH, CHURCH],
+  'Smyrna': [GOSPELS, CHURCH, CHURCH],
+  'Pergamos': [GOSPELS, CHURCH, CHURCH],
+  'Laodicea': [GOSPELS, CHURCH, CHURCH],
+};
+/** The remaining cities all come from the travels in Acts. */
+const periodOf = (name: string) => PLACE_PERIODS[name] ?? [GOSPELS, CHURCH, GOSPELS];
+
+/** The era a place's map question is about, and the other places on that map known at the time. */
+export function getPlacesNearby({ name }: QuizPlace, view: MapViewId): { era: string; nearby: string[] } {
+  const about = periodOf(name)[2];
+  return {
+    era: ERAS[about],
+    nearby: QUIZ_PLACES
+      .filter(other => other.name !== name && other.views.includes(view))
+      .filter(other => periodOf(other.name)[0] <= about && about <= periodOf(other.name)[1])
+      .map(other => other.name),
+  };
+}
+
 const HOLY_LAND: MapViewId[] = ['holy-land'];
 const AEGEAN: MapViewId[] = ['aegean'];
 const NEAR_EAST: MapViewId[] = ['near-east'];

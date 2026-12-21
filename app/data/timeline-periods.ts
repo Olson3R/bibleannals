@@ -22,7 +22,7 @@ export const timelinePeriods: TimelinePeriod[] = [
   {
     name: "Egyptian Bondage",
     slug: "egyptian-bondage",
-    dateRange: "1804-1491 BC",
+    dateRange: "1804-1446 BC",
     description: "Israel enslaved in Egypt",
     colorIndex: 2, // Amber - Desert & Bondage
     primaryBooks: ["Exodus 1-11"]
@@ -30,7 +30,7 @@ export const timelinePeriods: TimelinePeriod[] = [
   {
     name: "Wilderness & Conquest",
     slug: "wilderness-conquest",
-    dateRange: "1491-1427 BC",
+    dateRange: "1446-1382 BC",
     description: "Exodus and conquest of Canaan",
     colorIndex: 3, // Orange - Journey & Wilderness
     primaryBooks: ["Exodus 12-40", "Leviticus", "Numbers", "Deuteronomy", "Joshua"]
@@ -38,7 +38,7 @@ export const timelinePeriods: TimelinePeriod[] = [
   {
     name: "Judges Period",
     slug: "judges-period",
-    dateRange: "1427-1043 BC",
+    dateRange: "1382-1050 BC",
     description: "Time of the Judges",
     colorIndex: 4, // Purple - Judges & Transition
     primaryBooks: ["Judges", "Ruth", "1 Samuel 1-7"]
@@ -46,7 +46,7 @@ export const timelinePeriods: TimelinePeriod[] = [
   {
     name: "United Kingdom",
     slug: "united-kingdom",
-    dateRange: "1043-930 BC",
+    dateRange: "1050-930 BC",
     description: "Reigns of Saul, David, and Solomon",
     colorIndex: 5, // Red - Kingdom & Power
     primaryBooks: ["1 Samuel 8-31", "2 Samuel", "1 Kings 1-11", "1 Chronicles", "2 Chronicles 1-9", "Psalms", "Proverbs", "Ecclesiastes", "Song of Solomon"]

@@ -4,12 +4,15 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { QUIZ_TOPICS } from '../utils/quiz/types';
 import type { QuizResult } from './QuizPlay';
+import { QuizEraLine } from './QuizEraLine';
 import { QuizMap } from './QuizMap';
 import { QuizPassage } from './QuizPassage';
+import type { QuizEra } from './QuizSetup';
 import { card, primaryButton, secondaryButton, textLink } from './styles';
 
-export function QuizResults({ results, onNewQuiz, onRetryMissed, onChangeSettings, onPrint }: {
+export function QuizResults({ results, eras, onNewQuiz, onRetryMissed, onChangeSettings, onPrint }: {
   results: QuizResult[];
+  eras: QuizEra[];
   onNewQuiz: () => void;
   onRetryMissed: () => void;
   onChangeSettings: () => void;
@@ -79,6 +82,7 @@ export function QuizResults({ results, onNewQuiz, onRetryMissed, onChangeSetting
                   <span className="font-medium">{question.answer}</span>
                   <span className="text-gray-500 dark:text-gray-400"> · {given ? `you said ${given}` : 'skipped'}</span>
                 </p>
+                <QuizEraLine question={question} eras={eras} className="mt-1 text-sm" />
                 {question.link && <Link href={question.link} className={`${textLink} text-sm`}>Learn more</Link>}
               </li>
             ))}

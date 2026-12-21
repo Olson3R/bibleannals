@@ -6,12 +6,13 @@ import { parseDateRange } from '../date-parsing';
 import { formatReference, getBookName } from '../bible-links';
 import {
   AMBIGUOUS_NAMES, BOOK_GROUPS, BROAD_REGIONS, CAMEO_APPEARANCES, DUPLICATE_EVENTS, OVERLAPPING_PLACES, PARALLEL_BOOKS, PERSON_ALIASES,
-  PLACE_ALIASES, UNRELIABLE_DATES, UNRELIABLE_PARENTS, UNRELIABLE_PLACES, UNRELIABLE_SPOUSES,
+  PLACE_ALIASES, UNCERTAIN_ERAS, UNRELIABLE_DATES, UNRELIABLE_PARENTS, UNRELIABLE_PLACES, UNRELIABLE_SPOUSES,
 } from './curation';
 import { QUIZ_BLANK } from './types';
 import type { ScripturePassage } from '../data-loader';
-import { QUIZ_PLACES } from './map-places';
+import { getPlacesNearby, QUIZ_PLACES } from './map-places';
 import { MIN_PIN_GAP, projectPlace } from './map-projection';
+import { EVENT_SEQUENCES, SEQUENCE_DETAILS } from './sequences';
 import type { QuizQuestion } from './types';
 
 export interface QuizSourceData {
@@ -24,9 +25,6 @@ export interface QuizSourceData {
 
 const DISTRACTOR_POOL = 8;
 const MIN_DISTRACTORS = 3;
-/** Events closer together than this are too uncertain to put in order. */
-const MIN_ORDER_GAP = 15;
-const MAX_ORDER_GAP = 400;
 
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const wholeWord = (text: string, flags: string) =>
@@ -52,8 +50,11 @@ function erasForDate(date: string, periods: TimelinePeriod[]): TimelinePeriod[] 
   });
 }
 
-/** Maps each person to the eras they lived in, from dates and events, else from close family. */
-function buildPersonEras({ events, persons, periods }: QuizSourceData): Map<string, Set<string>> {
+/**
+ * Maps each person to the eras they lived in, from dates and events, else from close family.
+ * "known" lists the people whose eras come from their own dates or events.
+ */
+function buildPersonEras({ events, persons, periods }: QuizSourceData): { eras: Map<string, Set<string>>; known: Set<string> } {
   const eras = new Map<string, Set<string>>(persons.map(person => [person.id, new Set<string>()]));
   for (const person of persons) {
     for (const date of [person.birth_date, person.death_date]) {
@@ -66,6 +67,8 @@ function buildPersonEras({ events, persons, periods }: QuizSourceData): Map<stri
       .filter(id => !CAMEO_APPEARANCES[event.id]?.includes(id))
       .forEach(id => slugs.forEach(slug => eras.get(id)?.add(slug)));
   }
+
+  const known = new Set(persons.map(person => person.id).filter(id => eras.get(id)!.size > 0 && !UNCERTAIN_ERAS.has(id)));
 
   const relatives = new Map<string, Set<string>>(persons.map(person => [person.id, new Set<string>()]));
   for (const person of persons) {
@@ -84,8 +87,10 @@ function buildPersonEras({ events, persons, periods }: QuizSourceData): Map<stri
     });
     inherited.forEach(([id, slugs]) => slugs.forEach(slug => eras.get(id)!.add(slug)));
   }
-  return eras;
+  return { eras, known };
 }
+
+const formatYear = (year: number) => (year < 0 ? `${-year} BC` : `${year} AD`);
 
 function describeEvent(event: BiblicalEvent): string {
   return `${event.name} (${event.date}): ${event.description}.`;
@@ -100,7 +105,8 @@ export function buildQuestionPool(data: QuizSourceData): QuizQuestion[] {
   const events = data.events.filter(event => !DUPLICATE_EVENTS.has(event.id));
   const people = persons.filter(person => person.id !== 'GOD_FATHER');
   const personById = new Map(persons.map(person => [person.id, person]));
-  const personEras = buildPersonEras(data);
+  const { eras: personEras, known: knownEras } = buildPersonEras(data);
+  const eraIndex = new Map(periods.map((period, index) => [period.slug, index]));
 
   const count = <T,>(values: T[]) => {
     const counts = new Map<T, number>();
@@ -135,7 +141,8 @@ export function buildQuestionPool(data: QuizSourceData): QuizQuestion[] {
 
   const questions: QuizQuestion[] = [];
   const add = (question: QuizQuestion) => {
-    if (question.distractors.length >= MIN_DISTRACTORS) questions.push(question);
+    if (question.distractors.length < MIN_DISTRACTORS && !question.sequence) return;
+    questions.push({ ...question, eras: [...question.eras].sort((a, b) => eraIndex.get(a)! - eraIndex.get(b)!) });
   };
 
   // People: a described event with one participant's name blanked out
@@ -181,6 +188,7 @@ export function buildQuestionPool(data: QuizSourceData): QuizQuestion[] {
         sourceId: `alias:${person.id}`,
         topic: 'people',
         eras: Array.from(personEras.get(person.id)!),
+        hideEra: knownEras.has(person.id) ? undefined : true,
         prompt: `Who was also called “${alias.name}”?`,
         answer: person.name,
         accept: [...(PERSON_ALIASES[person.id] ?? []), ...uniqueTokens(person.name, personTokenCounts)],
@@ -216,6 +224,7 @@ export function buildQuestionPool(data: QuizSourceData): QuizQuestion[] {
         sourceId: `${label}:${person.id}`,
         topic: 'family',
         eras,
+        hideEra: knownEras.has(person.id) ? undefined : true,
         prompt: `Who was the ${label} of ${person.name}?`,
         answer: relative.name,
         accept: acceptedNames(relative),
@@ -269,7 +278,7 @@ export function buildQuestionPool(data: QuizSourceData): QuizQuestion[] {
     });
   }
 
-  // Timeline: which era, and which came first
+  // Timeline: which era
   const datedEvents = events.filter(event => !UNRELIABLE_DATES.has(event.id));
   for (const event of datedEvents) {
     const eras = erasForDate(event.date, periods);
@@ -283,6 +292,7 @@ export function buildQuestionPool(data: QuizSourceData): QuizQuestion[] {
       sourceId: event.id,
       topic: 'timeline',
       eras: [era.slug],
+      hideEra: true,
       prompt: `In which era did this take place: ${event.name}?`,
       context: event.description,
       answer: era.name,
@@ -293,7 +303,7 @@ export function buildQuestionPool(data: QuizSourceData): QuizQuestion[] {
         .slice(0, 5)
         .map(other => other.name),
       allowText: false,
-      explanation: `${event.name} is dated ${event.date}, in the ${era.name} (${era.dateRange}).`,
+      explanation: `${event.name} is dated ${event.date}. Era: ${era.name}, ${era.dateRange}.`,
       link: `/periods/${era.slug}/`,
       reference: firstBibleReference(event.references),
     });
@@ -302,27 +312,132 @@ export function buildQuestionPool(data: QuizSourceData): QuizQuestion[] {
   const singleYearEvents = datedEvents
     .map(event => ({ event, ...parseDateRange(event.date) }))
     .filter(({ startYear, endYear }) => startYear !== null && startYear === endYear);
-  singleYearEvents.forEach(({ event, startYear }, index) => {
-    const later = singleYearEvents.filter(other =>
-      other.startYear! - startYear! >= MIN_ORDER_GAP && other.startYear! - startYear! <= MAX_ORDER_GAP);
-    // Step through the candidates so each question draws on different events.
-    const step = Math.max(1, Math.floor(later.length / DISTRACTOR_POOL));
-    const picked = later.filter((_, i) => i % step === index % step).slice(0, DISTRACTOR_POOL);
+
+  // Which came first, and put in order: both follow the biblical account, never the dates
+  const eventById = new Map(events.map(event => [event.id, event]));
+  const sequences = EVENT_SEQUENCES.map(ids => ids.map(id => {
+    const event = eventById.get(id)!;
+    const details = SEQUENCE_DETAILS[id];
+    return { event, name: details?.name ?? event.name, reference: details?.reference ?? firstBibleReference(event.references)! };
+  }));
+  const erasOf = (event: BiblicalEvent) => erasForDate(event.date, periods).map(era => era.slug);
+  const askedFirst = new Set<string>();
+  sequences.forEach(sequence => sequence.forEach(({ event, name, reference }, index) => {
+    // Exactly three, so the answer can cite the passage for every option
+    const following = sequence.slice(index + 1);
+    const later = following.length >= 6 ? [following[0], following[2], following[5]] : following.slice(0, 3);
+    if (askedFirst.has(event.id) || later.length < 3) return;
+    askedFirst.add(event.id);
     add({
       id: `first:${event.id}`,
       sourceId: event.id,
       topic: 'timeline',
-      eras: erasForDate(event.date, periods).map(era => era.slug),
+      eras: erasOf(event),
       prompt: 'Which of these happened first?',
-      answer: event.name,
+      answer: name,
       accept: [],
-      distractors: Array.from(new Set(picked.map(other => other.event.name))),
+      distractors: later.map(other => other.name),
       allowText: false,
-      explanation: `${event.name} is dated ${event.date}, before the other three.`,
+      explanation: `The Bible's order: ${[{ name, reference }, ...later].map(item => `${item.name} (${formatReference(item.reference)})`).join(', ')}.`,
+      link: `/events/${event.id}/`,
+      reference,
+    });
+  }));
+
+  // Close together for a harder question, then further apart
+  const askedOrders = new Set<string>();
+  sequences.forEach(sequence => [[1, 2, 1], [3, 2, 4], [1, 1, 1]].forEach((steps, pattern) => sequence.forEach((first, start) => {
+    // The closest pattern is only needed where a sequence is too short for the others.
+    if (pattern === 2 && sequence.length > 6) return;
+    const picks = steps.reduce((positions, step) => [...positions, positions[positions.length - 1] + step], [start]);
+    if (picks[3] >= sequence.length) return;
+    const chain = picks.map(position => sequence[position]);
+    const id = `order:${chain.map(({ event }) => event.id).join(':')}`;
+    if (askedOrders.has(id)) return;
+    askedOrders.add(id);
+    const names = chain.map(({ name }) => name);
+    add({
+      id,
+      sourceId: `order:${first.event.id}`,
+      topic: 'order',
+      eras: Array.from(new Set(chain.flatMap(({ event }) => erasOf(event)))),
+      hideEra: true,
+      prompt: 'Put these in the order the Bible gives, from first to last.',
+      answer: names.join(' → '),
+      accept: [],
+      sequence: { names, references: chain.map(({ reference }) => reference) },
+      distractors: [],
+      allowText: false,
+      explanation: chain.map(({ name, reference }) => `${name}, ${formatReference(reference)}`).join('. '),
+    });
+  })));
+
+  // Timeline: roughly when something happened
+  for (const { event, startYear } of singleYearEvents) {
+    const year = startYear!;
+    const gap = year < -100 ? 100 : year < 100 ? 40 : 75;
+    const nearYears = [1, -1, 2, -2, 3, -3].map(step => year + step * gap).filter(other => other !== 0 && other <= 2025);
+    add({
+      id: `when:${event.id}`,
+      sourceId: event.id,
+      topic: 'timeline',
+      eras: erasForDate(event.date, periods).map(era => era.slug),
+      prompt: `About when did this happen: ${event.name}?`,
+      context: event.description,
+      answer: formatYear(year),
+      accept: [],
+      distractors: nearYears.map(formatYear),
+      allowText: false,
+      explanation: `${event.name} is dated ${event.date}.`,
       link: `/events/${event.id}/`,
       reference: firstBibleReference(event.references),
     });
-  });
+  }
+
+  // Timeline: when each era was, and which era a span of years belongs to
+  const nearestEras = (era: TimelinePeriod) => periods
+    .filter(other => other !== era)
+    .sort((a, b) => Math.abs(eraIndex.get(a.slug)! - eraIndex.get(era.slug)!) - Math.abs(eraIndex.get(b.slug)! - eraIndex.get(era.slug)!));
+  for (const era of periods) {
+    const shared = {
+      sourceId: `span:${era.slug}`,
+      topic: 'timeline' as const,
+      eras: [era.slug],
+      hideEra: true,
+      accept: [],
+      allowText: false,
+      explanation: `${era.name}, ${era.dateRange}: ${era.description}.`,
+      link: `/periods/${era.slug}/`,
+    };
+    // Some names include their own dates.
+    if (!/\d/.test(era.name)) {
+      add({ ...shared, id: `span:${era.slug}`, prompt: `Which years does “${era.name}” cover?`, answer: era.dateRange, distractors: nearestEras(era).slice(0, 5).map(other => other.dateRange) });
+      add({ ...shared, id: `covers:${era.slug}`, prompt: `Which era covers ${era.dateRange}?`, answer: era.name, distractors: nearestEras(era).slice(0, 5).map(other => other.name) });
+    }
+  }
+
+  // Timeline: the era someone lived in, when all their dates and events fall in just one
+  for (const person of people) {
+    const eras = Array.from(personEras.get(person.id)!);
+    if (eras.length !== 1 || !knownEras.has(person.id) || nameCounts.get(person.name)! > 1 || AMBIGUOUS_NAMES.has(person.id) || person.id === 'NOAH_WIFE') continue;
+    const era = periods[eraIndex.get(eras[0])!];
+    add({
+      id: `lived:${person.id}`,
+      sourceId: `lived:${person.id}`,
+      topic: 'timeline',
+      eras,
+      hideEra: true,
+      prompt: `In which era did ${person.name} live?`,
+      answer: era.name,
+      accept: [],
+      // Lives can cross into the next era, so the ones on either side are never offered.
+      distractors: nearestEras(era).filter(other => Math.abs(eraIndex.get(other.slug)! - eraIndex.get(era.slug)!) > 1).slice(0, 5).map(other => other.name),
+      allowText: false,
+      explanation: `${person.name} is placed in this era: ${era.name}, ${era.dateRange}.`,
+      link: `/people/${person.id}/`,
+      reference: firstBibleReference(person.references),
+    });
+  }
 
   // Books
   const allBooks = Array.from(new Set(
@@ -365,6 +480,8 @@ export function buildQuestionPool(data: QuizSourceData): QuizQuestion[] {
     const overlapping = OVERLAPPING_PLACES.filter(group => place.regionId && group.includes(place.regionId)).flat();
     for (const view of place.views) {
       const own = projectPlace(view, place);
+      const { era, nearby: names } = getPlacesNearby(place, view);
+      const nearby = { era: periods.find(period => period.slug === era)!.name, nearby: names };
       const distance = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
       // Nearest first, keeping every pair far enough apart to be told from each other.
       const pins = [own];
@@ -392,7 +509,7 @@ export function buildQuestionPool(data: QuizSourceData): QuizQuestion[] {
         ...shared,
         id: `map:${view}:${place.name}`,
         prompt: 'Which place is marked on the map?',
-        map: { view, kind: 'identify' },
+        map: { view, kind: 'identify', ...nearby },
         accept: [...(place.accept ?? []), ...(PLACE_ALIASES[place.regionId ?? ''] ?? []), ...(region ? uniqueTokens(region.name, placeTokenCounts) : [])],
         allowText: true,
       });
@@ -400,7 +517,7 @@ export function buildQuestionPool(data: QuizSourceData): QuizQuestion[] {
         ...shared,
         id: `pin:${view}:${place.name}`,
         prompt: `Which pin marks ${place.name.replace(/^(Dead Sea|Land|Mountains|Sea)/, 'the $1')}?`,
-        map: { view, kind: 'find' },
+        map: { view, kind: 'find', ...nearby },
         accept: [],
         allowText: false,
       });

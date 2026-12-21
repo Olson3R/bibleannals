@@ -15,6 +15,7 @@ export const optionLetter = (index: number) => String.fromCharCode(65 + index);
 /** The answer as shown to the player, with its letter where the question uses letters. */
 export function answerLabel(question: PreparedQuestion): string {
   if (question.mode === 'text') return question.answer;
+  if (question.sequence) return question.sequence.names.map(name => optionLetter(question.options.indexOf(name))).join(', ');
   const letter = optionLetter(question.options.indexOf(question.answer));
   return question.map?.kind === 'find' ? `Pin ${letter}` : `${letter}. ${question.answer}`;
 }

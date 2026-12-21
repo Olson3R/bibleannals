@@ -77,7 +77,7 @@ export function QuizSetup({ pool, eras, settings, isShared, onChange, onStart, o
                 <button key={topic.id} type="button" aria-pressed={selected} disabled={unavailable} className={toggle(selected)}
                   onClick={() => onChange({ ...settings, topics: toggled(settings.topics, topic.id) })}>
                   <span className="block font-medium">{topic.label}</span>
-                  <span className="block text-xs opacity-80">{unavailable ? 'Multiple choice only' : topic.description}</span>
+                  <span className="block text-xs opacity-80">{unavailable ? 'Not for typed answers' : topic.description}</span>
                 </button>
               );
             })}

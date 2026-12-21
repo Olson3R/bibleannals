@@ -414,7 +414,7 @@ biblical_regions:
     description: "Region where Israelites settled in Egypt"
     location: "Eastern Nile Delta"
     time_period: "Joseph's time through Exodus"
-    estimated_dates: "~1706-1491 BC"
+    estimated_dates: "~1706-1446 BC"
     population_estimate: "70 to 2+ million Israelites"
     government_type: "Egyptian province"
     notable_people:
@@ -436,7 +436,7 @@ biblical_regions:
     description: "Where Moses fled and married Zipporah; wilderness region"
     location: "Arabian Peninsula/Sinai region"
     time_period: "Exodus period"
-    estimated_dates: "~1531-1491 BC"
+    estimated_dates: "~1486-1446 BC"
     population_estimate: "Midianite tribes"
     government_type: "Tribal"
     notable_people:
@@ -456,7 +456,7 @@ biblical_regions:
     description: "Mountain where God appeared to Moses in burning bush; also called Sinai"
     location: "Sinai Peninsula"
     time_period: "Exodus period"
-    estimated_dates: "~1491 BC"
+    estimated_dates: "~1446 BC"
     population_estimate: "Moses alone, later Israelites"
     government_type: "Sacred mountain"
     notable_people:
@@ -476,7 +476,7 @@ biblical_regions:
     description: "Body of water God parted for Israelites during Exodus"
     location: "Between Egypt and Sinai"
     time_period: "Exodus"
-    estimated_dates: "~1491 BC"
+    estimated_dates: "~1446 BC"
     population_estimate: "2+ million Israelites"
     government_type: "Natural boundary"
     notable_people:
@@ -494,7 +494,7 @@ biblical_regions:
     description: "Where God provided manna from heaven"
     location: "Sinai Peninsula"
     time_period: "Wilderness wanderings"
-    estimated_dates: "~1491 BC"
+    estimated_dates: "~1446 BC"
     population_estimate: "2+ million Israelites"
     government_type: "Theocracy"
     notable_people:
@@ -512,7 +512,7 @@ biblical_regions:
     description: "Where Moses struck the rock for water; battle with Amalek"
     location: "Sinai Peninsula"
     time_period: "Wilderness wanderings"
-    estimated_dates: "~1491 BC"
+    estimated_dates: "~1446 BC"
     population_estimate: "2+ million Israelites"
     government_type: "Theocracy"
     notable_people:
@@ -531,7 +531,7 @@ biblical_regions:
     description: "Where God gave the Ten Commandments and the Law"
     location: "Sinai Peninsula"
     time_period: "Exodus and wanderings"
-    estimated_dates: "~1491-1451 BC"
+    estimated_dates: "~1446-1445 BC"
     population_estimate: "2+ million Israelites"
     government_type: "Theocracy under Moses"
     notable_people:
@@ -552,7 +552,7 @@ biblical_regions:
     description: "Desert where Israelites wandered 40 years"
     location: "Sinai Peninsula and surrounding areas"
     time_period: "Wilderness wanderings"
-    estimated_dates: "~1491-1451 BC"
+    estimated_dates: "~1446-1406 BC"
     population_estimate: "2+ million Israelites"
     government_type: "Theocracy"
     notable_people:
@@ -572,7 +572,7 @@ biblical_regions:
     description: "Oasis where Israel camped and spied the land"
     location: "Northern Sinai/southern Canaan border"
     time_period: "Wilderness wanderings"
-    estimated_dates: "~1490-1452 BC"
+    estimated_dates: "~1445-1407 BC"
     population_estimate: "2+ million Israelites"
     government_type: "Theocracy"
     notable_people:
@@ -594,7 +594,7 @@ biblical_regions:
     description: "Where Aaron died and was buried"
     location: "Near Edom border"
     time_period: "Wilderness wanderings"
-    estimated_dates: "~1452 BC"
+    estimated_dates: "~1407 BC"
     population_estimate: "Israelites passing through"
     government_type: "Theocracy"
     notable_people:
@@ -613,7 +613,7 @@ biblical_regions:
     description: "Where Moses died viewing the promised land"
     location: "Moab, overlooking Jordan Valley"
     time_period: "End of wilderness period"
-    estimated_dates: "~1451 BC"
+    estimated_dates: "~1406 BC"
     population_estimate: "Moses alone with God"
     government_type: "Transition to Joshua's leadership"
     notable_people:
@@ -631,7 +631,7 @@ biblical_regions:
     description: "Where Joshua was commissioned and Moses gave final instructions"
     location: "East of Jordan River"
     time_period: "End of wilderness period"
-    estimated_dates: "~1451 BC"
+    estimated_dates: "~1406 BC"
     population_estimate: "2+ million Israelites"
     government_type: "Transition period"
     notable_people:
@@ -651,7 +651,7 @@ biblical_regions:
     description: "River that separated Israelites from promised land"
     location: "Flows from Sea of Galilee to Dead Sea"
     time_period: "Conquest and beyond"
-    estimated_dates: "~1451 BC onwards"
+    estimated_dates: "~1406 BC onwards"
     population_estimate: "Crossing point for nation"
     government_type: "Natural boundary"
     notable_people:
@@ -674,7 +674,7 @@ biblical_regions:
     description: "First city conquered in Canaan; city of palm trees"
     location: "Jordan Valley"
     time_period: "Conquest period onwards"
-    estimated_dates: "~1451 BC onwards"
+    estimated_dates: "~1406 BC onwards"
     population_estimate: "Fortified city"
     government_type: "Canaanite city-state, later Israelite"
     notable_people:
@@ -693,7 +693,7 @@ biblical_regions:
     description: "City where Israel was defeated due to Achan's sin"
     location: "Central Canaan"
     time_period: "Conquest period"
-    estimated_dates: "~1451 BC"
+    estimated_dates: "~1406 BC"
     population_estimate: "Small city"
     government_type: "Canaanite city-state"
     notable_people:
@@ -768,7 +768,7 @@ biblical_regions:
     description: "City saved by Saul from Ammonites"
     location: "East of Jordan River"
     time_period: "Early kingdom period"
-    estimated_dates: "~1020 BC"
+    estimated_dates: "~1049-1010 BC"
     population_estimate: "City under siege"
     government_type: "Israelite city"
     notable_people:

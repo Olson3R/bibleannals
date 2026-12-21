@@ -1884,9 +1884,9 @@ biblical_persons:
       - commandments
       - exodus
       - biblical
-    birth_date: ~1571 BC
+    birth_date: ~1526 BC
     birth_date_source: "Traditional chronology - 80 years before the Exodus (Ex 7:7)"
-    death_date: ~1451 BC
+    death_date: ~1406 BC
     death_date_source: "Biblical record - died at 120 years (Deut 34:7)"
     age: 120y
     parents:

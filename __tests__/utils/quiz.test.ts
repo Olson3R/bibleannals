@@ -1,9 +1,12 @@
 import { getEvents, getPassages, getPersons, getRegions, getTimelinePeriods } from '../../app/utils/data-loader';
+import { parseDateRange } from '../../app/utils/date-parsing';
 import { isAnswerCorrect } from '../../app/utils/quiz/answer-matching';
 import * as curation from '../../app/utils/quiz/curation';
+import { EVENT_SEQUENCES, SEQUENCE_DETAILS } from '../../app/utils/quiz/sequences';
 import { decodePool, encodePool } from '../../app/utils/quiz/pool-encoding';
 import { buildQuestionPool, getKnownNames } from '../../app/utils/quiz/question-pool';
-import { buildQuiz, extendQuiz, settingsFromParams, settingsToParams } from '../../app/utils/quiz/session';
+import { buildQuiz, createRandom, extendQuiz, prepareQuestions, settingsFromParams, settingsToParams } from '../../app/utils/quiz/session';
+import { getMapLabels, getPins, getScale, labelBox, labelSize } from '../../app/utils/quiz/map-labels';
 import { QUIZ_PLACES } from '../../app/utils/quiz/map-places';
 import { MIN_PIN_GAP, projectPlace } from '../../app/utils/quiz/map-projection';
 import shapes from '../../app/utils/quiz/map-shapes.json';
@@ -16,7 +19,7 @@ const ids = (questions: { id: string }[]) => questions.map(q => q.id);
 
 describe('question pool', () => {
   test('has questions for every topic and every era', () => {
-    QUIZ_TOPICS.forEach(({ id }) => expect(pool.filter(q => q.topic === id).length).toBeGreaterThan(100));
+    QUIZ_TOPICS.forEach(({ id }) => expect(pool.filter(q => q.topic === id).length).toBeGreaterThan(90));
     data.periods.forEach(({ slug }) => expect(pool.some(q => q.eras.includes(slug))).toBe(true));
   });
 
@@ -25,7 +28,7 @@ describe('question pool', () => {
   });
 
   test('every question has one right answer and at least three distinct wrong ones', () => {
-    const broken = pool.filter(q =>
+    const broken = pool.filter(q => !q.sequence).filter(q =>
       q.distractors.length < 3 ||
       new Set(q.distractors).size !== q.distractors.length ||
       q.distractors.some(option => option === q.answer || q.accept.includes(option)));
@@ -63,14 +66,14 @@ describe('question pool', () => {
     const regionIds = new Set(data.regions.map(r => r.id));
     const missing = [
       ...[...curation.DUPLICATE_EVENTS, ...curation.UNRELIABLE_DATES, ...curation.UNRELIABLE_PLACES, ...Object.keys(curation.CAMEO_APPEARANCES)].filter(id => !eventIds.has(id)),
-      ...[...curation.AMBIGUOUS_NAMES, ...curation.UNRELIABLE_PARENTS, ...curation.UNRELIABLE_SPOUSES, ...Object.keys(curation.PERSON_ALIASES)].filter(id => !personIds.has(id)),
+      ...[...curation.AMBIGUOUS_NAMES, ...curation.UNCERTAIN_ERAS, ...curation.UNRELIABLE_PARENTS, ...curation.UNRELIABLE_SPOUSES, ...Object.keys(curation.PERSON_ALIASES)].filter(id => !personIds.has(id)),
       ...[...curation.BROAD_REGIONS, ...curation.OVERLAPPING_PLACES.flat(), ...Object.keys(curation.PLACE_ALIASES)].filter(id => !regionIds.has(id)),
     ];
     expect(missing).toEqual([]);
   });
 
   test('encoding round-trips', () => {
-    expect(decodePool(JSON.parse(JSON.stringify(encodePool(pool))))).toEqual(pool.map(q => ({ context: undefined, reference: undefined, link: undefined, map: undefined, ...q })));
+    expect(decodePool(JSON.parse(JSON.stringify(encodePool(pool))))).toEqual(pool.map(q => ({ context: undefined, reference: undefined, link: undefined, map: undefined, hideEra: undefined, sequence: undefined, ...q })));
   });
 });
 
@@ -102,6 +105,145 @@ describe('map questions', () => {
         points.slice(i + 1).forEach(b => expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(MIN_PIN_GAP[view]));
       });
     });
+  });
+});
+
+describe('map labels', () => {
+  const mapQuestions = pool.filter(q => q.map);
+  // Several draws of each question, since the wrong choices and so the pins vary.
+  const prepared = [1, 2, 3, 4].flatMap(seed => prepareQuestions(mapQuestions, seed === 4 ? 'text' : 'choice', createRandom(seed)));
+
+  test('nothing on the map names the answer or a choice until it is answered', () => {
+    const leaking = prepared.filter(q => getMapLabels(q, false).some(label =>
+      label.kind !== 'water' || label.name === q.answer || q.options.includes(label.name)));
+    expect(ids(leaking)).toEqual([]);
+  });
+
+  test('every unanswered map keeps at least one landmark', () => {
+    expect(ids(prepared.filter(q => getMapLabels(q, false).length === 0))).toEqual([]);
+  });
+
+  test('after answering, the right pin is always named and the others nearly always', () => {
+    const draws = Array.from({ length: 12 }, (_, seed) => prepareQuestions(mapQuestions, 'choice', createRandom(seed))).flat();
+    const namesOn = (q: typeof draws[number]) => getMapLabels(q, true).filter(label => label.kind === 'pin').map(label => label.name);
+    expect(Array.from(new Set(ids(draws.filter(q => !namesOn(q).includes(q.answer)))))).toEqual([]);
+    // A tight cluster may leave one out; the answer buttons still name every pin.
+    const incomplete = draws.filter(q => namesOn(q).length < getPins(q).length);
+    expect(incomplete.length / draws.length).toBeLessThan(0.01);
+  });
+
+  test('labels stay on the map and never cover each other, a pin or the scale', () => {
+    const bad = prepared.filter(q => [false, true].some(answered => {
+      const { view } = q.map!;
+      const boxes = [...getMapLabels(q, answered).map(label => labelBox(label, labelSize(view))), getScale(view).box];
+      const hits = (x: number, y: number, box: typeof boxes[number]) => x > box.left && x < box.right && y > box.top && y < box.bottom;
+      return boxes.some((a, i) =>
+        a.left < 0 || a.top < 0 || a.right > shapes[view].width || a.bottom > shapes[view].height ||
+        getPins(q).some(pin => hits(pin.x, pin.y, a)) ||
+        boxes.slice(i + 1).some(b => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom));
+    }));
+    expect(Array.from(new Set(ids(bad)))).toEqual([]);
+  });
+});
+
+describe('time questions', () => {
+  const start = (date: string) => parseDateRange(date).startYear!;
+  const eraOf = (slug: string) => data.periods.find(p => p.slug === slug)!;
+
+  /** Chapter and verse where a passage starts and ends, so passages in one book can be compared. */
+  const passage = (reference: string) => {
+    const [book, chapter, ...rest] = reference.replace('.KJV', '').split('.');
+    const numbers = rest.join('.').split(/[-.]/).map(Number);
+    const at = (c: number, v: number) => c * 1000 + v;
+    const begin = at(Number(chapter), numbers[0]);
+    const end = numbers.length === 3 ? at(numbers[1], numbers[2]) : at(Number(chapter), numbers[numbers.length - 1]);
+    return { book, begin, end };
+  };
+  const eventById = new Map(data.events.map(e => [e.id, e]));
+  const referenceOf = (id: string) => SEQUENCE_DETAILS[id]?.reference ?? eventById.get(id)!.references[0];
+
+  test('sequences only use known biblical events, once each', () => {
+    EVENT_SEQUENCES.forEach(sequence => {
+      expect(sequence.filter(id => !eventById.has(id) || curation.DUPLICATE_EVENTS.has(id))).toEqual([]);
+      expect(new Set(sequence).size).toBe(sequence.length);
+      expect(sequence.length).toBeGreaterThanOrEqual(4);
+    });
+    const used = new Set(EVENT_SEQUENCES.flat());
+    expect(Object.keys(SEQUENCE_DETAILS).filter(id => !used.has(id))).toEqual([]);
+  });
+
+  test('sequences follow the order of the passages wherever a book continues', () => {
+    const wrong = EVENT_SEQUENCES.flatMap(sequence => sequence.slice(1).flatMap((id, i) => {
+      const [before, after] = [passage(referenceOf(sequence[i])), passage(referenceOf(id))];
+      return before.book === after.book && after.begin < before.begin ? [`${sequence[i]} > ${id}`] : [];
+    }));
+    expect(wrong).toEqual([]);
+  });
+
+  test('sequences never contradict each other', () => {
+    const contradictions = EVENT_SEQUENCES.flatMap(a => EVENT_SEQUENCES.flatMap(b => {
+      const shared = a.filter(id => b.includes(id));
+      return shared.join() === b.filter(id => a.includes(id)).join() ? [] : [shared.join()];
+    }));
+    expect(contradictions).toEqual([]);
+  });
+
+  test('every ordering question comes from a sequence and names its passages', () => {
+    const order = pool.filter(q => q.topic === 'order');
+    order.forEach(q => {
+      const eventIds = q.id.split(':').slice(1);
+      expect(EVENT_SEQUENCES.some(sequence => {
+        const positions = eventIds.map(id => sequence.indexOf(id));
+        return positions.every((position, i) => position >= 0 && (i === 0 || position > positions[i - 1]));
+      })).toBe(true);
+      expect(q.sequence!.references).toEqual(eventIds.map(referenceOf));
+      expect(new Set(q.sequence!.names).size).toBe(4);
+      q.sequence!.names.forEach(name => expect(name).not.toMatch(/\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\b/i));
+    });
+    for (let seed = 0; seed < 10; seed++) {
+      prepareQuestions(order, 'choice', createRandom(seed)).forEach(q => {
+        expect(q.mode).toBe('order');
+        expect(q.options).not.toEqual(q.sequence!.names);
+      });
+    }
+  });
+
+  test('every question about the Bible shows a passage with its answer', () => {
+    // Only church history, and questions about the eras themselves, have none.
+    const biblical = new Set([...data.events, ...data.persons].filter(item => item.references?.some(r => /^[1-3]?[A-Z]{2,3}\.\d/.test(r))).map(item => item.id));
+    const missing = pool.filter(q => !q.reference && !q.sequence && !/^(span|covers):/.test(q.id) && biblical.has(q.sourceId));
+    expect(ids(missing)).toEqual([]);
+  });
+
+  test('wrong years are clearly different from the right one and never year zero', () => {
+    pool.filter(q => q.id.startsWith('when:')).forEach(q => {
+      q.distractors.forEach(option => {
+        expect(option).toMatch(/^[1-9]\d* (BC|AD)$/);
+        expect(Math.abs(start(option) - start(q.answer))).toBeGreaterThanOrEqual(39);
+      });
+    });
+  });
+
+  test('neighbouring eras are never offered for when someone lived', () => {
+    const position = (name: string) => data.periods.findIndex(p => p.name === name);
+    pool.filter(q => q.id.startsWith('lived:')).forEach(q => {
+      expect(eraOf(q.eras[0]).name).toBe(q.answer);
+      q.distractors.forEach(option => expect(Math.abs(position(option) - position(q.answer))).toBeGreaterThan(1));
+    });
+  });
+
+  test('eras are listed in order', () => {
+    const slugs = data.periods.map(p => p.slug);
+    pool.forEach(q => expect(q.eras).toEqual(slugs.filter(slug => q.eras.includes(slug))));
+  });
+
+  test('a map only adds places from the era it names', () => {
+    const nearby = (id: string) => pool.find(q => q.id === id)!.map!;
+    expect(nearby('map:holy-land:Jericho').era).toBe('Wilderness & Conquest');
+    expect(nearby('map:holy-land:Jericho').nearby).toEqual(expect.arrayContaining(['Hazor', 'Shiloh']));
+    ['Caesarea', 'Nazareth', 'Capernaum', 'Samaria'].forEach(later => expect(nearby('map:holy-land:Jericho').nearby).not.toContain(later));
+    expect(nearby('map:holy-land:Nazareth').nearby).not.toContain('Hazor');
+    expect(ids(pool.filter(q => q.map && q.map.nearby.length === 0))).toEqual([]);
   });
 });
 
@@ -151,7 +293,8 @@ describe('building a quiz', () => {
       quiz.forEach(q => {
         expect(quiz.filter(other => other.answer === q.answer).length).toBeLessThanOrEqual(2);
         expect(q.options).toHaveLength(4);
-        expect(q.options).toContain(q.answer);
+        if (q.sequence) expect([...q.options].sort()).toEqual([...q.sequence.names].sort());
+        else expect(q.options).toContain(q.answer);
       });
     }
   });

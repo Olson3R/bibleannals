@@ -7,8 +7,11 @@ import { getBibleUrl } from '../utils/bible-urls';
 import { isAnswerCorrect } from '../utils/quiz/answer-matching';
 import { QUIZ_TOPICS } from '../utils/quiz/types';
 import type { PreparedQuestion } from '../utils/quiz/types';
+import { canHintEra, QuizEraLine } from './QuizEraLine';
 import { QuizMap } from './QuizMap';
+import { QuizOrder } from './QuizOrder';
 import { QuizPassage } from './QuizPassage';
+import type { QuizEra } from './QuizSetup';
 import { answerLabel, card, optionLetter, primaryButton, secondaryButton, textLink } from './styles';
 
 export interface QuizResult {
@@ -18,9 +21,10 @@ export interface QuizResult {
   correct: boolean;
 }
 
-export function QuizPlay({ questions, knownNames, onNearEnd, onFinish, onQuit }: {
+export function QuizPlay({ questions, knownNames, eras, onNearEnd, onFinish, onQuit }: {
   questions: PreparedQuestion[];
   knownNames: string[];
+  eras: QuizEra[];
   /** Given for endless quizzes, which add more questions before running out. */
   onNearEnd?: () => void;
   onFinish: (results: QuizResult[]) => void;
@@ -29,6 +33,7 @@ export function QuizPlay({ questions, knownNames, onNearEnd, onFinish, onQuit }:
   const [results, setResults] = useState<QuizResult[]>([]);
   const [index, setIndex] = useState(0);
   const [typed, setTyped] = useState('');
+  const [hinted, setHinted] = useState(false);
   const promptRef = useRef<HTMLHeadingElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
@@ -36,14 +41,16 @@ export function QuizPlay({ questions, knownNames, onNearEnd, onFinish, onQuit }:
   const question = questions[index];
   const result = results[index];
   const answered = result !== undefined;
+  const hasMap = question.map !== undefined;
   const isLast = index === questions.length - 1;
   const score = results.filter(item => item.correct).length;
 
   // Keep keyboard and screen reader users on the part of the page that just changed.
   useEffect(() => {
-    if (answered) nextRef.current?.focus();
+    // Maps gain place names once answered, so don't scroll them out of view.
+    if (answered) nextRef.current?.focus({ preventScroll: hasMap });
     else (inputRef.current ?? promptRef.current)?.focus();
-  }, [index, answered]);
+  }, [index, answered, hasMap]);
 
   const answer = (given: string, correct: boolean) => {
     if (!answered) setResults([...results, { question, given, correct }]);
@@ -58,6 +65,7 @@ export function QuizPlay({ questions, knownNames, onNearEnd, onFinish, onQuit }:
     if (onNearEnd && index >= questions.length - 2) onNearEnd();
     if (isLast && !onNearEnd) return onFinish(results);
     setTyped('');
+    setHinted(false);
     setIndex(index + 1);
   };
 
@@ -86,7 +94,17 @@ export function QuizPlay({ questions, knownNames, onNearEnd, onFinish, onQuit }:
         <QuizPassage question={question} className="mt-3 text-lg leading-relaxed text-gray-700 dark:text-gray-300" />
         <QuizMap question={question} answered={answered} onPick={option => answer(option, option === question.answer)} />
 
-        {question.mode === 'choice' ? (
+        {!answered && canHintEra(question) && (
+          <div className="mt-3 text-sm text-gray-700 dark:text-gray-300" aria-live="polite">
+            {hinted
+              ? <QuizEraLine question={question} eras={eras} />
+              : <button type="button" className={`${textLink} min-h-[44px]`} onClick={() => setHinted(true)}>Show era</button>}
+          </div>
+        )}
+
+        {question.mode === 'order' ? (
+          <QuizOrder key={index} question={question} answered={answered} onAnswer={answer} />
+        ) : question.mode === 'choice' ? (
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             {question.options.map((option, i) => (
               <button key={option} type="button" disabled={answered} onClick={() => answer(option, option === question.answer)}
@@ -119,9 +137,11 @@ export function QuizPlay({ questions, knownNames, onNearEnd, onFinish, onQuit }:
           {answered && (
             <div className={`mt-6 rounded-lg border-l-4 p-4 ${result.correct ? 'border-green-600 bg-green-50 dark:bg-green-900/20' : 'border-red-600 bg-red-50 dark:bg-red-900/20'}`}>
               <p className="font-semibold text-gray-800 dark:text-gray-200">
-                {result.correct ? 'Correct' : 'Not quite'}{(!result.correct || question.mode === 'text') && `. The answer is ${question.map?.kind === 'find' ? answerLabel(question) : question.answer}.`}
+                {result.correct ? 'Correct' : 'Not quite'}{question.mode !== 'order' && (!result.correct || question.mode === 'text') && `. The answer is ${question.map?.kind === 'find' ? answerLabel(question) : question.answer}.`}
               </p>
-              <p className="mt-1 text-gray-700 dark:text-gray-300">{question.explanation}</p>
+              {/* The ordered list above already shows every passage. */}
+              {question.mode !== 'order' && <p className="mt-1 text-gray-700 dark:text-gray-300">{question.explanation}</p>}
+              <QuizEraLine question={question} eras={eras} className="mt-2 text-sm text-gray-700 dark:text-gray-300" />
               <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
                 {question.reference && getBibleUrl(question.reference) && (
                   <a className={textLink} href={getBibleUrl(question.reference)} target="_blank" rel="noopener noreferrer">Read {formatReference(question.reference)}</a>
