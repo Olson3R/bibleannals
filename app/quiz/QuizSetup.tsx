@@ -1,10 +1,10 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { buildQuiz } from '../utils/quiz/session';
-import { QUIZ_COUNTS, QUIZ_TOPICS } from '../utils/quiz/types';
+import { ENDLESS, MAX_QUIZ_COUNT, QUIZ_COUNTS, QUIZ_TOPICS } from '../utils/quiz/types';
 import type { QuizFormat, QuizQuestion, QuizSettings, QuizTopic } from '../utils/quiz/types';
-import { card, primaryButton, textLink, toggle } from './styles';
+import { card, primaryButton, secondaryButton, textLink, toggle } from './styles';
 
 export interface QuizEra {
   slug: string;
@@ -31,16 +31,29 @@ function groupEras(eras: QuizEra[]) {
 
 const toggled = <T,>(list: T[], item: T) => (list.includes(item) ? list.filter(other => other !== item) : [...list, item]);
 
-export function QuizSetup({ pool, eras, settings, isShared, onChange, onStart }: {
+export function QuizSetup({ pool, eras, settings, isShared, onChange, onStart, onPrint }: {
   pool: QuizQuestion[];
   eras: QuizEra[];
   settings: QuizSettings;
   isShared: boolean;
   onChange: (settings: QuizSettings) => void;
   onStart: () => void;
+  onPrint: () => void;
 }) {
   // A trial run gives the true length, after the rules against repeats are applied.
   const available = useMemo(() => buildQuiz(pool, settings, 1).length, [pool, settings]);
+  const endless = settings.count === ENDLESS;
+  /** What is being typed in the count box, which may briefly be empty or out of range. */
+  const [typedCount, setTypedCount] = useState<string | null>(null);
+  const setCount = (count: number) => {
+    setTypedCount(null);
+    onChange({ ...settings, count });
+  };
+  const typeCount = (text: string) => {
+    setTypedCount(text);
+    const count = Number(text);
+    if (Number.isInteger(count) && count >= 1 && count <= MAX_QUIZ_COUNT) onChange({ ...settings, count });
+  };
   const hasTextQuestions = (topic: QuizTopic) => pool.some(question => question.topic === topic && question.allowText);
   const heading = 'mb-3 text-lg font-semibold text-gray-800 dark:text-gray-200';
 
@@ -89,11 +102,19 @@ export function QuizSetup({ pool, eras, settings, isShared, onChange, onStart }:
           <div className="flex flex-wrap gap-2">
             {QUIZ_COUNTS.map(count => (
               <button key={count} type="button" aria-pressed={settings.count === count} className={`${toggle(settings.count === count)} min-w-[56px] !text-center font-medium`}
-                onClick={() => onChange({ ...settings, count })}>
+                onClick={() => setCount(count)}>
                 {count}
               </button>
             ))}
+            <button type="button" aria-pressed={endless} className={`${toggle(endless)} font-medium`} onClick={() => setCount(ENDLESS)}>Endless</button>
+            <label className="flex min-h-[44px] items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+              <span>or enter 1 to {MAX_QUIZ_COUNT}</span>
+              <input type="number" inputMode="numeric" min={1} max={MAX_QUIZ_COUNT} value={typedCount ?? (endless ? '' : settings.count)}
+                onChange={event => typeCount(event.target.value)} onBlur={() => setTypedCount(null)}
+                className="min-h-[44px] w-20 rounded-lg border border-gray-300 bg-white px-3 text-base text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200" />
+            </label>
           </div>
+          {endless && <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">Questions keep coming until you choose to finish.</p>}
         </section>
 
         <section aria-labelledby="quiz-eras">
@@ -139,10 +160,13 @@ export function QuizSetup({ pool, eras, settings, isShared, onChange, onStart }:
 
       <div className="sticky bottom-0 mt-6 flex flex-wrap items-center gap-4 border-t border-gray-200 bg-gray-50 py-4 dark:border-gray-700 dark:bg-gray-900">
         <button type="button" className={primaryButton} disabled={available === 0} onClick={onStart}>Start quiz</button>
+        <button type="button" className={secondaryButton} disabled={available === 0 || endless} onClick={onPrint}>Print quiz</button>
         <p className="text-sm text-gray-600 dark:text-gray-400" role="status">
           {available === 0
             ? 'No questions match. Choose another topic, era or answer style.'
-            : available < settings.count
+            : endless
+              ? 'Endless. Choose a number to print instead.'
+              : available < settings.count
               ? `Only ${available} ${available === 1 ? 'question fits' : 'questions fit'} these choices.`
               : `${available} questions`}
         </p>

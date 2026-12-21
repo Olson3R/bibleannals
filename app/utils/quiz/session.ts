@@ -1,9 +1,10 @@
 // Turns the question pool and the visitor's settings into one quiz
 
-import { DEFAULT_QUIZ_SETTINGS, QUIZ_COUNTS, QUIZ_TOPICS } from './types';
+import { DEFAULT_QUIZ_SETTINGS, ENDLESS, MAX_QUIZ_COUNT, QUIZ_TOPICS } from './types';
 import type { PreparedQuestion, QuizFormat, QuizQuestion, QuizSettings, QuizTopic } from './types';
 
-const MAX_PER_ANSWER = 2;
+/** Endless quizzes are built this many questions at a time. */
+const ENDLESS_BATCH = 20;
 const CHOICES = 4;
 
 /** Small seeded generator (mulberry32), so a shared link reproduces the same quiz. */
@@ -43,6 +44,8 @@ function selectQuestions(pool: QuizQuestion[], settings: QuizSettings, random: (
   const selected: QuizQuestion[] = [];
   const usedSources = new Set<string>();
   const answerCounts = new Map<string, number>();
+  // Long quizzes would run dry if an answer could never come up more than twice.
+  const maxPerAnswer = Math.max(2, Math.ceil(settings.count / 10));
 
   while (selected.length < settings.count && queues.some(queue => queue.length > 0)) {
     for (const queue of queues) {
@@ -50,7 +53,7 @@ function selectQuestions(pool: QuizQuestion[], settings: QuizSettings, random: (
       while (queue.length > 0) {
         const question = queue.pop()!;
         const timesUsed = answerCounts.get(question.answer) ?? 0;
-        if (usedSources.has(question.sourceId) || timesUsed >= MAX_PER_ANSWER) continue;
+        if (usedSources.has(question.sourceId) || timesUsed >= maxPerAnswer) continue;
         usedSources.add(question.sourceId);
         answerCounts.set(question.answer, timesUsed + 1);
         selected.push(question);
@@ -72,9 +75,22 @@ export function prepareQuestions(
   });
 }
 
+/** The whole quiz, or the first batch of an endless one. */
 export function buildQuiz(pool: QuizQuestion[], settings: QuizSettings, seed: number): PreparedQuestion[] {
+  if (settings.count === ENDLESS) return buildQuiz(pool, { ...settings, count: ENDLESS_BATCH }, seed);
   const random = createRandom(seed);
   return prepareQuestions(shuffle(selectQuestions(pool, settings, random), random), settings.format, random);
+}
+
+/** Adds the next batch to an endless quiz. Nothing repeats until every question has been asked. */
+export function extendQuiz(
+  asked: PreparedQuestion[], pool: QuizQuestion[], settings: QuizSettings, seed: number
+): PreparedQuestion[] {
+  const askedIds = new Set(asked.map(question => question.id));
+  // The length differs for every batch, so a shared link replays the same sequence.
+  const nextSeed = seed + asked.length;
+  const fresh = buildQuiz(pool.filter(question => !askedIds.has(question.id)), settings, nextSeed);
+  return [...asked, ...(fresh.length > 0 ? fresh : buildQuiz(pool, settings, nextSeed))];
 }
 
 export function settingsToParams(settings: QuizSettings, seed: number): URLSearchParams {
@@ -82,7 +98,7 @@ export function settingsToParams(settings: QuizSettings, seed: number): URLSearc
   if (settings.topics.length !== QUIZ_TOPICS.length) params.set('topics', settings.topics.join(','));
   if (settings.eras.length > 0) params.set('eras', settings.eras.join(','));
   params.set('format', settings.format);
-  params.set('count', String(settings.count));
+  params.set('count', settings.count === ENDLESS ? 'endless' : String(settings.count));
   params.set('seed', String(seed));
   return params;
 }
@@ -95,13 +111,14 @@ export function settingsFromParams(
   const topics = QUIZ_TOPICS.map(topic => topic.id).filter(id => list('topics').includes(id)) as QuizTopic[];
   const format = params.get('format');
   const count = Number(params.get('count'));
+  const isValidCount = Number.isInteger(count) && count >= 1 && count <= MAX_QUIZ_COUNT;
   const seed = params.get('seed');
   return {
     settings: {
       topics: topics.length > 0 ? topics : DEFAULT_QUIZ_SETTINGS.topics,
       eras: eraSlugs.filter(slug => list('eras').includes(slug)),
       format: format === 'text' || format === 'mixed' ? format : 'choice',
-      count: QUIZ_COUNTS.includes(count) ? count : DEFAULT_QUIZ_SETTINGS.count,
+      count: params.get('count') === 'endless' ? ENDLESS : isValidCount ? count : DEFAULT_QUIZ_SETTINGS.count,
     },
     seed: seed && /^\d{1,10}$/.test(seed) ? Number(seed) : null,
   };

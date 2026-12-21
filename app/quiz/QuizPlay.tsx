@@ -7,7 +7,9 @@ import { getBibleUrl } from '../utils/bible-urls';
 import { isAnswerCorrect } from '../utils/quiz/answer-matching';
 import { QUIZ_TOPICS } from '../utils/quiz/types';
 import type { PreparedQuestion } from '../utils/quiz/types';
-import { card, primaryButton, secondaryButton, textLink } from './styles';
+import { QuizMap } from './QuizMap';
+import { QuizPassage } from './QuizPassage';
+import { answerLabel, card, optionLetter, primaryButton, secondaryButton, textLink } from './styles';
 
 export interface QuizResult {
   question: PreparedQuestion;
@@ -16,9 +18,11 @@ export interface QuizResult {
   correct: boolean;
 }
 
-export function QuizPlay({ questions, knownNames, onFinish, onQuit }: {
+export function QuizPlay({ questions, knownNames, onNearEnd, onFinish, onQuit }: {
   questions: PreparedQuestion[];
   knownNames: string[];
+  /** Given for endless quizzes, which add more questions before running out. */
+  onNearEnd?: () => void;
   onFinish: (results: QuizResult[]) => void;
   onQuit: () => void;
 }) {
@@ -51,7 +55,8 @@ export function QuizPlay({ questions, knownNames, onFinish, onQuit }: {
   };
 
   const next = () => {
-    if (isLast) return onFinish(results);
+    if (onNearEnd && index >= questions.length - 2) onNearEnd();
+    if (isLast && !onNearEnd) return onFinish(results);
     setTyped('');
     setIndex(index + 1);
   };
@@ -66,26 +71,28 @@ export function QuizPlay({ questions, knownNames, onFinish, onQuit }: {
   return (
     <div>
       <div className="mb-2 flex items-center justify-between text-sm text-gray-600 dark:text-gray-400">
-        <span>Question {index + 1} of {questions.length}</span>
-        <span>{score} correct</span>
+        <span>Question {index + 1}{!onNearEnd && ` of ${questions.length}`}</span>
+        <span>{score}{onNearEnd && ` of ${results.length}`} correct</span>
       </div>
-      <div className="mb-6 h-2 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700" aria-hidden="true">
-        <div className="h-full rounded-full bg-blue-600 transition-all" style={{ width: `${(results.length / questions.length) * 100}%` }} />
-      </div>
+      {!onNearEnd && (
+        <div className="mb-6 h-2 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700" aria-hidden="true">
+          <div className="h-full rounded-full bg-blue-600 transition-all" style={{ width: `${(results.length / questions.length) * 100}%` }} />
+        </div>
+      )}
 
       <div className={card}>
         <p className="text-sm font-medium text-blue-700 dark:text-blue-300">{QUIZ_TOPICS.find(topic => topic.id === question.topic)?.label}</p>
         <h1 ref={promptRef} tabIndex={-1} className="mt-1 text-xl font-semibold text-gray-800 focus:outline-none dark:text-gray-200">{question.prompt}</h1>
-        {question.context && (
-          <p className="mt-3 text-lg leading-relaxed text-gray-700 dark:text-gray-300">{question.context}.</p>
-        )}
+        <QuizPassage question={question} className="mt-3 text-lg leading-relaxed text-gray-700 dark:text-gray-300" />
+        <QuizMap question={question} answered={answered} onPick={option => answer(option, option === question.answer)} />
 
         {question.mode === 'choice' ? (
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            {question.options.map(option => (
+            {question.options.map((option, i) => (
               <button key={option} type="button" disabled={answered} onClick={() => answer(option, option === question.answer)}
                 className={`min-h-[52px] rounded-lg border-2 px-4 py-3 text-left font-medium text-gray-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-gray-200 ${optionStyle(option)}`}>
-                {option}
+                {/* Naming the pins before an answer would give it away. */}
+                {question.map?.kind === 'find' ? `Pin ${optionLetter(i)}${answered ? `: ${option}` : ''}` : option}
                 {answered && option === question.answer && <span aria-hidden="true"> ✓</span>}
                 {answered && option === result.given && !result.correct && <span aria-hidden="true"> ✗</span>}
               </button>
@@ -112,7 +119,7 @@ export function QuizPlay({ questions, knownNames, onFinish, onQuit }: {
           {answered && (
             <div className={`mt-6 rounded-lg border-l-4 p-4 ${result.correct ? 'border-green-600 bg-green-50 dark:bg-green-900/20' : 'border-red-600 bg-red-50 dark:bg-red-900/20'}`}>
               <p className="font-semibold text-gray-800 dark:text-gray-200">
-                {result.correct ? 'Correct' : 'Not quite'}{(!result.correct || question.mode === 'text') && `. The answer is ${question.answer}.`}
+                {result.correct ? 'Correct' : 'Not quite'}{(!result.correct || question.mode === 'text') && `. The answer is ${question.map?.kind === 'find' ? answerLabel(question) : question.answer}.`}
               </p>
               <p className="mt-1 text-gray-700 dark:text-gray-300">{question.explanation}</p>
               <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
@@ -120,7 +127,7 @@ export function QuizPlay({ questions, knownNames, onFinish, onQuit }: {
                   <a className={textLink} href={getBibleUrl(question.reference)} target="_blank" rel="noopener noreferrer">Read {formatReference(question.reference)}</a>
                 )}
                 {/* A new tab keeps the quiz in progress. */}
-                <Link className={textLink} href={question.link} target="_blank">Learn more</Link>
+                {question.link && <Link className={textLink} href={question.link} target="_blank">Learn more</Link>}
                 {question.mode === 'text' && !result.correct && result.given && (
                   <button type="button" className={textLink}
                     onClick={() => setResults(results.map((item, i) => (i === index ? { ...item, correct: true } : item)))}>
@@ -134,9 +141,11 @@ export function QuizPlay({ questions, knownNames, onFinish, onQuit }: {
       </div>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-        <button type="button" className={`${textLink} min-h-[44px] text-sm`} onClick={onQuit}>Quit quiz</button>
+        <button type="button" className={`${textLink} min-h-[44px] text-sm`} onClick={onNearEnd && results.length > 0 ? () => onFinish(results) : onQuit}>
+          {onNearEnd && results.length > 0 ? 'Finish and see results' : 'Quit quiz'}
+        </button>
         {answered && (
-          <button ref={nextRef} type="button" className={primaryButton} onClick={next}>{isLast ? 'See results' : 'Next question'}</button>
+          <button ref={nextRef} type="button" className={primaryButton} onClick={next}>{isLast && !onNearEnd ? 'See results' : 'Next question'}</button>
         )}
       </div>
     </div>

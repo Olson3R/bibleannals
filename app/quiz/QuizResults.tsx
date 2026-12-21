@@ -4,13 +4,16 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { QUIZ_TOPICS } from '../utils/quiz/types';
 import type { QuizResult } from './QuizPlay';
+import { QuizMap } from './QuizMap';
+import { QuizPassage } from './QuizPassage';
 import { card, primaryButton, secondaryButton, textLink } from './styles';
 
-export function QuizResults({ results, onNewQuiz, onRetryMissed, onChangeSettings }: {
+export function QuizResults({ results, onNewQuiz, onRetryMissed, onChangeSettings, onPrint }: {
   results: QuizResult[];
   onNewQuiz: () => void;
   onRetryMissed: () => void;
   onChangeSettings: () => void;
+  onPrint: () => void;
 }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [copyStatus, setCopyStatus] = useState('');
@@ -58,6 +61,7 @@ export function QuizResults({ results, onNewQuiz, onRetryMissed, onChangeSetting
           {missed.length > 0 && <button type="button" className={secondaryButton} onClick={onRetryMissed}>Retry missed</button>}
           <button type="button" className={secondaryButton} onClick={onChangeSettings}>Change settings</button>
           <button type="button" className={secondaryButton} onClick={copyLink}>Copy quiz link</button>
+          <button type="button" className={secondaryButton} onClick={onPrint}>Print these questions</button>
         </div>
         <p role="status" className="mt-3 text-sm text-gray-600 dark:text-gray-400">{copyStatus}</p>
       </div>
@@ -66,15 +70,16 @@ export function QuizResults({ results, onNewQuiz, onRetryMissed, onChangeSetting
         <section className={`${card} mt-6`} aria-labelledby="quiz-missed">
           <h2 id="quiz-missed" className="text-lg font-semibold text-gray-800 dark:text-gray-200">Worth another look</h2>
           <ul className="mt-2 divide-y divide-gray-200 dark:divide-gray-700">
-            {missed.map(({ question, given }) => (
-              <li key={question.id} className="py-4 text-gray-700 dark:text-gray-300">
+            {missed.map(({ question, given }, index) => (
+              <li key={index} className="py-4 text-gray-700 dark:text-gray-300">
                 <p className="font-medium text-gray-800 dark:text-gray-200">{question.prompt}</p>
-                {question.context && <p className="mt-1">{question.context}.</p>}
+                <QuizPassage question={question} className="mt-1" />
+                <QuizMap question={question} answered />
                 <p className="mt-2">
                   <span className="font-medium">{question.answer}</span>
                   <span className="text-gray-500 dark:text-gray-400"> · {given ? `you said ${given}` : 'skipped'}</span>
                 </p>
-                <Link href={question.link} className={`${textLink} text-sm`}>Learn more</Link>
+                {question.link && <Link href={question.link} className={`${textLink} text-sm`}>Learn more</Link>}
               </li>
             ))}
           </ul>

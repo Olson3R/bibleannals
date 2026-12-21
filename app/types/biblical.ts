@@ -66,6 +66,7 @@ export interface BiblicalRegion {
   government_type?: string;
   calculated_periods?: string[];
   additional_relevance?: PeriodRelevance[];
+  references?: string[];
 }
 
 export interface TimelinePeriod {

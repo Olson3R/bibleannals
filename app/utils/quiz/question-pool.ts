@@ -3,12 +3,15 @@
 
 import type { BiblicalEvent, BiblicalPerson, BiblicalRegion, TimelinePeriod } from '../../types/biblical';
 import { parseDateRange } from '../date-parsing';
-import { getBookName } from '../bible-links';
+import { formatReference, getBookName } from '../bible-links';
 import {
-  AMBIGUOUS_NAMES, BROAD_REGIONS, CAMEO_APPEARANCES, DUPLICATE_EVENTS, OVERLAPPING_PLACES, PARALLEL_BOOKS, PERSON_ALIASES,
+  AMBIGUOUS_NAMES, BOOK_GROUPS, BROAD_REGIONS, CAMEO_APPEARANCES, DUPLICATE_EVENTS, OVERLAPPING_PLACES, PARALLEL_BOOKS, PERSON_ALIASES,
   PLACE_ALIASES, UNRELIABLE_DATES, UNRELIABLE_PARENTS, UNRELIABLE_PLACES, UNRELIABLE_SPOUSES,
 } from './curation';
 import { QUIZ_BLANK } from './types';
+import type { ScripturePassage } from '../data-loader';
+import { QUIZ_PLACES } from './map-places';
+import { MIN_PIN_GAP, projectPlace } from './map-projection';
 import type { QuizQuestion } from './types';
 
 export interface QuizSourceData {
@@ -16,6 +19,7 @@ export interface QuizSourceData {
   persons: BiblicalPerson[];
   regions: BiblicalRegion[];
   periods: TimelinePeriod[];
+  passages: ScripturePassage[];
 }
 
 const DISTRACTOR_POOL = 8;
@@ -354,13 +358,127 @@ export function buildQuestionPool(data: QuizSourceData): QuizQuestion[] {
     });
   }
 
+  // Maps: name the marked place, or find the right pin
+  for (const place of QUIZ_PLACES) {
+    const region = place.regionId ? regionById.get(place.regionId) : undefined;
+    const eras = place.eras ?? Array.from(regionEras.get(place.regionId!) ?? []);
+    const overlapping = OVERLAPPING_PLACES.filter(group => place.regionId && group.includes(place.regionId)).flat();
+    for (const view of place.views) {
+      const own = projectPlace(view, place);
+      const distance = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
+      // Nearest first, keeping every pair far enough apart to be told from each other.
+      const pins = [own];
+      const distractors: string[] = [];
+      QUIZ_PLACES
+        .filter(other => other !== place && other.views.includes(view) && !(other.regionId && overlapping.includes(other.regionId)))
+        .map(other => ({ name: other.name, point: projectPlace(view, other) }))
+        .sort((a, b) => distance(a.point, own) - distance(b.point, own))
+        .forEach(({ name, point }) => {
+          if (distractors.length >= DISTRACTOR_POOL || pins.some(pin => distance(pin, point) < MIN_PIN_GAP[view])) return;
+          pins.push(point);
+          distractors.push(name);
+        });
+      const shared = {
+        sourceId: `map:${place.name}`,
+        topic: 'geography' as const,
+        eras,
+        answer: place.name,
+        distractors,
+        explanation: `${place.name}: ${region?.description ?? place.fact}.`,
+        link: region && `/regions/${region.id}/`,
+        reference: place.reference ?? firstBibleReference(region?.references),
+      };
+      add({
+        ...shared,
+        id: `map:${view}:${place.name}`,
+        prompt: 'Which place is marked on the map?',
+        map: { view, kind: 'identify' },
+        accept: [...(place.accept ?? []), ...(PLACE_ALIASES[place.regionId ?? ''] ?? []), ...(region ? uniqueTokens(region.name, placeTokenCounts) : [])],
+        allowText: true,
+      });
+      add({
+        ...shared,
+        id: `pin:${view}:${place.name}`,
+        prompt: `Which pin marks ${place.name.replace(/^(Dead Sea|Land|Mountains|Sea)/, 'the $1')}?`,
+        map: { view, kind: 'find' },
+        accept: [],
+        allowText: false,
+      });
+    }
+  }
+
+  // Scripture: finish the verse, who said it, and which book it is in
+  const newTestamentStart = BOOK_GROUPS.findIndex(group => group.includes('MAT'));
+  const testamentOf = (code: string) => BOOK_GROUPS.findIndex(group => group.includes(code)) >= newTestamentStart;
+  const bookOf = (passage: ScripturePassage) => passage.reference.split('.')[0];
+  const speakers = (passage: ScripturePassage) => Array.from(new Set(data.passages
+    .filter(other => other.speaker && other.speaker !== passage.speaker && testamentOf(bookOf(other)) === testamentOf(bookOf(passage)))
+    .map(other => other.speaker!)));
+  data.passages.forEach((passage, index) => {
+    const where = formatReference(passage.reference);
+    const code = bookOf(passage);
+    const book = getBookName(code)!;
+    const shared = {
+      sourceId: `verse:${passage.reference}`,
+      topic: 'scripture' as const,
+      eras: [passage.era],
+      reference: passage.reference,
+    };
+    const rotate = (items: string[]) => items.map((_, i) => items[(i + index) % items.length]);
+    add({
+      ...shared,
+      id: `verse:${passage.reference}`,
+      prompt: 'What is missing from this verse?',
+      context: passage.text.replace(wholeWord(passage.blank, 'gi'), QUIZ_BLANK),
+      answer: passage.blank,
+      accept: passage.accept ?? [],
+      distractors: passage.options,
+      allowText: true,
+      explanation: `${where}: “${passage.text}”`,
+    });
+    if (passage.speaker && !mentions(passage.text, passage.speaker)) {
+      add({
+        ...shared,
+        id: `said:${passage.reference}`,
+        prompt: 'Who said this?',
+        context: passage.text,
+        answer: passage.speaker,
+        accept: nameTokens(passage.speaker).filter(token => token !== passage.speaker && token !== 'John' && token !== 'Baptist'),
+        distractors: rotate(speakers(passage)).filter(name => !mentions(passage.text, name)).slice(0, DISTRACTOR_POOL),
+        allowText: true,
+        explanation: `${passage.speaker} said this in ${where}.`,
+      });
+    }
+    if (!passage.skip_book && !mentions(passage.text, book.replace(/^\d /, ''))) {
+      const parallels = PARALLEL_BOOKS.filter(group => group.includes(code)).flat();
+      const home = BOOK_GROUPS.findIndex(group => group.includes(code));
+      const usable = (group: string[]) => rotate(group.filter(other => other !== code && !parallels.includes(other)).map(other => getBookName(other)!));
+      // Books of the same kind first, then the rest of the same testament.
+      const others = BOOK_GROUPS.filter((group, i) => i !== home && testamentOf(group[0]) === testamentOf(code)).flat();
+      add({
+        ...shared,
+        id: `from:${passage.reference}`,
+        prompt: 'Which book of the Bible is this from?',
+        context: passage.text,
+        answer: book,
+        accept: [],
+        distractors: [...usable(BOOK_GROUPS[home]), ...usable(others)].slice(0, 5),
+        // Many verses are echoed or quoted elsewhere, so a typed answer could be fairly disputed.
+        allowText: false,
+        explanation: `This is ${where}.`,
+      });
+    }
+  });
+
   return questions;
 }
 
 /** Every name a typed answer could be confused with. */
-export function getKnownNames({ persons, regions }: QuizSourceData): string[] {
+export function getKnownNames({ persons, regions, passages }: QuizSourceData): string[] {
   return Array.from(new Set([
     ...persons.flatMap(person => [person.name, ...(person.names ?? []).map(alias => alias.name)]),
     ...regions.map(region => region.name),
+    ...QUIZ_PLACES.map(place => place.name),
+    ...passages.flatMap(passage => passage.speaker ?? []),
   ]));
 }

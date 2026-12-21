@@ -4,6 +4,22 @@ import yaml from 'js-yaml';
 import type { BiblicalPerson, BiblicalEvent, BiblicalRegion, TimelinePeriod, FamilyGroup } from '../types/biblical';
 import { timelinePeriods } from '../data/timeline-periods';
 
+export interface ScripturePassage {
+  reference: string;
+  text: string;
+  blank: string;
+  options: string[];
+  accept?: string[];
+  speaker?: string;
+  era: string;
+  skip_book?: boolean;
+}
+
+export function getPassages(): ScripturePassage[] {
+  const file = readFileSync(join(process.cwd(), 'data', 'passages.yaml'), 'utf-8');
+  return (yaml.load(file) as { passages: ScripturePassage[] }).passages;
+}
+
 let cachedData: {
   persons: BiblicalPerson[];
   events: BiblicalEvent[];

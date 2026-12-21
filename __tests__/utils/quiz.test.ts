@@ -1,12 +1,15 @@
-import { getEvents, getPersons, getRegions, getTimelinePeriods } from '../../app/utils/data-loader';
+import { getEvents, getPassages, getPersons, getRegions, getTimelinePeriods } from '../../app/utils/data-loader';
 import { isAnswerCorrect } from '../../app/utils/quiz/answer-matching';
 import * as curation from '../../app/utils/quiz/curation';
 import { decodePool, encodePool } from '../../app/utils/quiz/pool-encoding';
 import { buildQuestionPool, getKnownNames } from '../../app/utils/quiz/question-pool';
-import { buildQuiz, settingsFromParams, settingsToParams } from '../../app/utils/quiz/session';
-import { DEFAULT_QUIZ_SETTINGS, QUIZ_BLANK, QUIZ_TOPICS } from '../../app/utils/quiz/types';
+import { buildQuiz, extendQuiz, settingsFromParams, settingsToParams } from '../../app/utils/quiz/session';
+import { QUIZ_PLACES } from '../../app/utils/quiz/map-places';
+import { MIN_PIN_GAP, projectPlace } from '../../app/utils/quiz/map-projection';
+import shapes from '../../app/utils/quiz/map-shapes.json';
+import { DEFAULT_QUIZ_SETTINGS, ENDLESS, QUIZ_BLANK, QUIZ_TOPICS } from '../../app/utils/quiz/types';
 
-const data = { events: getEvents(), persons: getPersons(), regions: getRegions(), periods: getTimelinePeriods() };
+const data = { events: getEvents(), persons: getPersons(), regions: getRegions(), periods: getTimelinePeriods(), passages: getPassages() };
 const pool = buildQuestionPool(data);
 const knownNames = getKnownNames(data);
 const ids = (questions: { id: string }[]) => questions.map(q => q.id);
@@ -31,7 +34,7 @@ describe('question pool', () => {
 
   test('the question text never contains the answer', () => {
     const leaking = pool.filter(q =>
-      ['people', 'places', 'books'].includes(q.topic) &&
+      (['people', 'places', 'books', 'scripture'].includes(q.topic) || q.id.startsWith('map:')) &&
       `${q.prompt} ${q.context ?? ''}`.toLowerCase().split(/[^\p{L}\d]+/u).join(' ').includes(` ${q.answer.toLowerCase()} `));
     expect(ids(leaking)).toEqual([]);
     expect(pool.find(q => q.id === 'who:NOAH_BUILDS_ARK:NOAH')?.context).toMatch(new RegExp(`^${QUIZ_BLANK} obeys`));
@@ -42,8 +45,9 @@ describe('question pool', () => {
       ...data.events.map(e => `/events/${e.id}/`),
       ...data.persons.map(p => `/people/${p.id}/`),
       ...data.periods.map(p => `/periods/${p.slug}/`),
+      ...data.regions.map(r => `/regions/${r.id}/`),
     ]);
-    expect(ids(pool.filter(q => !pages.has(q.link)))).toEqual([]);
+    expect(ids(pool.filter(q => q.link !== undefined && !pages.has(q.link)))).toEqual([]);
   });
 
   test('typed questions accept their own answer and reject their wrong choices', () => {
@@ -66,7 +70,50 @@ describe('question pool', () => {
   });
 
   test('encoding round-trips', () => {
-    expect(decodePool(JSON.parse(JSON.stringify(encodePool(pool))))).toEqual(pool.map(q => ({ context: undefined, reference: undefined, ...q })));
+    expect(decodePool(JSON.parse(JSON.stringify(encodePool(pool))))).toEqual(pool.map(q => ({ context: undefined, reference: undefined, link: undefined, map: undefined, ...q })));
+  });
+});
+
+describe('map questions', () => {
+  test('every place has a map question, a reference and an era', () => {
+    const geography = pool.filter(q => q.topic === 'geography');
+    QUIZ_PLACES.forEach(place => place.views.forEach(view =>
+      expect(ids(geography)).toEqual(expect.arrayContaining([`map:${view}:${place.name}`, `pin:${view}:${place.name}`]))));
+    expect(ids(geography.filter(q => !q.reference || q.eras.length === 0))).toEqual([]);
+  });
+
+  test('region places use the region name, and new eras exist', () => {
+    const slugs = data.periods.map(p => p.slug);
+    QUIZ_PLACES.forEach(place => {
+      if (place.regionId) expect(data.regions.find(r => r.id === place.regionId)?.name).toBe(place.name);
+      place.eras?.forEach(era => expect(slugs).toContain(era));
+    });
+  });
+
+  test('pins are inside the map and never touch', () => {
+    pool.filter(q => q.map).forEach(q => {
+      const view = q.map!.view;
+      const points = [q.answer, ...q.distractors].map(name => projectPlace(view, QUIZ_PLACES.find(p => p.name === name && p.views.includes(view))!));
+      points.forEach((a, i) => {
+        expect(a.x).toBeGreaterThan(20);
+        expect(a.y).toBeGreaterThan(20);
+        expect(a.x).toBeLessThan(shapes[view].width - 20);
+        expect(a.y).toBeLessThan(shapes[view].height - 20);
+        points.slice(i + 1).forEach(b => expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(MIN_PIN_GAP[view]));
+      });
+    });
+  });
+});
+
+describe('scripture questions', () => {
+  test('every passage has its blank, a real era, and choices that are not in the text', () => {
+    const slugs = data.periods.map(p => p.slug);
+    data.passages.forEach(passage => {
+      const question = pool.find(q => q.id === `verse:${passage.reference}`);
+      expect(question?.context).toContain(QUIZ_BLANK);
+      expect(slugs).toContain(passage.era);
+      passage.options.forEach(option => expect(question!.context!.toLowerCase().split(/[^a-z]+/)).not.toContain(option.toLowerCase()));
+    });
   });
 });
 
@@ -109,6 +156,21 @@ describe('building a quiz', () => {
     }
   });
 
+  test('any number of questions can be asked for', () => {
+    [1, 7, 33, 200].forEach(count => expect(buildQuiz(pool, { ...settings, count }, 5)).toHaveLength(count));
+  });
+
+  test('an endless quiz repeats nothing until every question is used, then carries on', () => {
+    const endless = { ...settings, topics: ['geography' as const], count: ENDLESS };
+    const total = pool.filter(q => q.topic === 'geography').length;
+    let quiz = buildQuiz(pool, endless, 3);
+    while (quiz.length < total) quiz = extendQuiz(quiz, pool, endless, 3);
+    expect(new Set(ids(quiz)).size).toBe(total);
+    expect(quiz).toHaveLength(total);
+    expect(extendQuiz(quiz, pool, endless, 3).length).toBeGreaterThan(total);
+    expect(extendQuiz(buildQuiz(pool, endless, 3), pool, endless, 3)).toEqual(quiz.slice(0, 40));
+  });
+
   test('respects topics, eras and format', () => {
     const quiz = buildQuiz(pool, { topics: ['people', 'timeline'], eras: ['judges-period'], format: 'text', count: 5 }, 1);
     expect(quiz.length).toBeGreaterThan(0);
@@ -123,6 +185,11 @@ describe('building a quiz', () => {
     const slugs = data.periods.map(p => p.slug);
     const custom = { topics: ['people' as const, 'books' as const], eras: ['exile-return'], format: 'mixed' as const, count: 5 };
     expect(settingsFromParams(settingsToParams(custom, 7), slugs)).toEqual({ settings: custom, seed: 7 });
+    const long = { ...custom, count: 137 };
+    const endless = { ...custom, count: ENDLESS };
+    expect(settingsFromParams(settingsToParams(long, 7), slugs).settings).toEqual(long);
+    expect(settingsFromParams(settingsToParams(endless, 7), slugs).settings).toEqual(endless);
+    expect(settingsFromParams(new URLSearchParams('count=0'), slugs).settings.count).toBe(DEFAULT_QUIZ_SETTINGS.count);
     expect(settingsFromParams(new URLSearchParams('topics=x&eras=y&format=z&count=999&seed=-1'), slugs))
       .toEqual({ settings: DEFAULT_QUIZ_SETTINGS, seed: null });
   });

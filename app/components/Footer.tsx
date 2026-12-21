@@ -4,7 +4,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
   
   return (
-    <footer className="bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 py-8 mt-16">
+    <footer className="bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 py-8 mt-16 print:hidden">
       <div className="container mx-auto px-4">
         <div className="text-center mb-6">
           <p className="text-lg font-semibold text-gray-800 dark:text-gray-200">
@@ -31,6 +31,9 @@ export function Footer() {
           <div className="text-center md:text-right">
             <p className="text-xs text-gray-500 dark:text-gray-500">
               A comprehensive journey through biblical history
+            </p>
+            <p className="mt-1 text-xs text-gray-500 dark:text-gray-500">
+              Map data from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer" className="underline">Natural Earth</a>. Scripture from the King James Version.
             </p>
           </div>
         </div>

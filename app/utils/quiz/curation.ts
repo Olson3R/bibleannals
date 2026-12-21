@@ -67,6 +67,20 @@ export const PARALLEL_BOOKS = [
   ['1SA', '2SA', '1KI', '2KI', '1CH', '2CH', 'ISA', 'JER'],
   ['EZR', 'NEH', 'HAG', 'ZEC', '2CH'],
   ['JOS', 'JDG'],
+  ['EPH', 'COL'],
+  ['1TI', '2TI', 'TIT'],
+  ['1TH', '2TH'],
+  ['1CO', '2CO'],
+  ['1PE', '2PE', 'JUD'],
+];
+
+/** Books of a similar kind make the most plausible wrong answers. New Testament groups come last. */
+export const BOOK_GROUPS = [
+  ['GEN', 'EXO', 'LEV', 'NUM', 'DEU', 'JOS', 'JDG', 'RUT', '1SA', '2SA', '1KI', '2KI', '1CH', '2CH', 'EZR', 'NEH', 'EST'],
+  ['JOB', 'PSA', 'PRO', 'ECC', 'SNG', 'LAM'],
+  ['ISA', 'JER', 'EZK', 'DAN', 'HOS', 'JOL', 'AMO', 'JON', 'MIC', 'NAM', 'HAB', 'ZEP', 'ZEC', 'MAL'],
+  ['MAT', 'MRK', 'LUK', 'JHN', 'ACT'],
+  ['ROM', '1CO', '2CO', 'GAL', 'EPH', 'PHP', 'COL', '1TH', '2TH', '1TI', '2TI', 'TIT', 'HEB', 'JAS', '1PE', '2PE', '1JN', 'JUD', 'REV'],
 ];
 
 export const PLACE_ALIASES: Record<string, string[]> = {
