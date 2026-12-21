@@ -15,7 +15,9 @@ export function getBibleUrl(reference: string): string {
   if (parts.length >= 3) {
     const book = parts[0];
     const chapter = parts[1];
-    const verse = parts[2];
+    // References spanning chapters ("GEN.6.5-8.21") split into four parts; link to
+    // the starting verse rather than reading "5-8" as a verse range.
+    const verse = parts.length > 3 ? parts[2].split('-')[0] : parts[2];
     
     // Use the abbreviation directly - bible.com can handle them
     return `https://www.bible.com/bible/1/${book}.${chapter}.${verse}`;

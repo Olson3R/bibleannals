@@ -4338,7 +4338,7 @@ biblical_events:
       - miracle
       - new-testament
     references:
-      - JOH.2.1-11.KJV
+      - JHN.2.1-11.KJV
   - id: HEALING_NOBLEMAN_SON
     name: Healing the Nobleman's Son
     date: "~27 AD"
@@ -4354,7 +4354,7 @@ biblical_events:
       - miracle
       - new-testament
     references:
-      - JOH.4.46-54.KJV
+      - JHN.4.46-54.KJV
   - id: CALLING_FISHERMEN
     name: Calling the Fishermen
     date: "~27 AD"
@@ -4426,7 +4426,7 @@ biblical_events:
       - new-testament
       - sin
     references:
-      - MAR.2.1-12.KJV
+      - MRK.2.1-12.KJV
   - id: RAISING_WIDOWS_SON
     name: Raising the Widow's Son
     date: "~28 AD"
@@ -4475,7 +4475,7 @@ biblical_events:
       - new-testament
       - sin
     references:
-      - MAR.8.22-26.KJV
+      - MRK.8.22-26.KJV
   - id: WALKING_ON_WATER
     name: Walking on Water
     date: "~29 AD"
@@ -4560,7 +4560,7 @@ biblical_events:
       - new-testament
       - sin
     references:
-      - JOH.11.1-44.KJV
+      - JHN.11.1-44.KJV
   - id: HEALING_TEN_LEPERS
     name: Healing the Ten Lepers
     date: "~30 AD"
@@ -4592,7 +4592,7 @@ biblical_events:
       - miracle
       - new-testament
     references:
-      - MAR.10.46-52.KJV
+      - MRK.10.46-52.KJV
   - id: HEALING_WITHERED_HAND
     name: Healing the Man with Withered Hand
     date: "~28 AD"
@@ -4609,7 +4609,7 @@ biblical_events:
       - new-testament
     references:
       - MAT.12.9-14.KJV
-      - MAR.3.1-6.KJV
+      - MRK.3.1-6.KJV
   - id: HEALING_WOMAN_BLEEDING
     name: Healing Woman with Issue of Blood
     date: "~29 AD"
@@ -4626,7 +4626,7 @@ biblical_events:
       - new-testament
     references:
       - MAT.9.20-22.KJV
-      - MAR.5.25-34.KJV
+      - MRK.5.25-34.KJV
   - id: HEALING_DEAF_MUTE
     name: Healing the Deaf and Mute Man
     date: "~29 AD"
@@ -4642,7 +4642,7 @@ biblical_events:
       - miracle
       - new-testament
     references:
-      - MAR.7.31-37.KJV
+      - MRK.7.31-37.KJV
   - id: CASTING_OUT_LEGION
     name: Casting Out Legion of Demons
     date: "~28 AD"
@@ -4658,7 +4658,7 @@ biblical_events:
       - new-testament
     references:
       - MAT.8.28-34.KJV
-      - MAR.5.1-20.KJV
+      - MRK.5.1-20.KJV
       - LUK.8.26-39.KJV
   - id: HEALING_BLIND_BORN
     name: Healing Man Born Blind
@@ -4677,7 +4677,7 @@ biblical_events:
       - miracle
       - new-testament
     references:
-      - JOH.9.1-41.KJV
+      - JHN.9.1-41.KJV
   - id: HEALING_SYROPHOENICIAN_DAUGHTER
     name: Healing Syrophoenician Woman's Daughter
     date: "~29 AD"
@@ -4694,7 +4694,7 @@ biblical_events:
       - new-testament
     references:
       - MAT.15.21-28.KJV
-      - MAR.7.24-30.KJV
+      - MRK.7.24-30.KJV
   - id: HEALING_DROPSICAL_MAN
     name: Healing Man with Dropsy
     date: "~29 AD"
@@ -4745,7 +4745,7 @@ biblical_events:
       - new-testament
     references:
       - LUK.22.50-51.KJV
-      - JOH.18.10-11.KJV
+      - JHN.18.10-11.KJV
   - id: TRANSFIGURATION
     name: Transfiguration of Jesus
     date: "~29 AD"

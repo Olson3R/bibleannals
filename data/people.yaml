@@ -776,7 +776,7 @@ biblical_persons:
     references:
       - GEN.24.29.KJV
   - id: LEAH
-    name: leah
+    name: Leah
     gender: female
     ethnicity: Aramean
     tags:
@@ -2760,7 +2760,7 @@ biblical_persons:
     references:
       - ISA.1.1.KJV
   - id: JEREMIAH
-    name: jeremiah
+    name: Jeremiah
     gender: male
     ethnicity: Hebrew/Judean
     tags:
@@ -2785,7 +2785,7 @@ biblical_persons:
       - restoration
       - biblical
     references:
-      - EZE.1.3.KJV
+      - EZK.1.3.KJV
   - id: HOSEA
     name: Hosea
     gender: male
@@ -2812,7 +2812,7 @@ biblical_persons:
       - restoration
       - biblical
     references:
-      - JOE.1.1.KJV
+      - JOL.1.1.KJV
   - id: AMOS
     name: Amos
     gender: male
@@ -2876,7 +2876,7 @@ biblical_persons:
       - comfort
       - biblical
     references:
-      - NAH.1.1.KJV
+      - NAM.1.1.KJV
   - id: HABAKKUK
     name: Habakkuk
     gender: male
@@ -3068,7 +3068,7 @@ biblical_persons:
     name: Matthew
     names:
       - name: Levi
-        reference: MAR.2.14.KJV
+        reference: MRK.2.14.KJV
     gender: male
     ethnicity: Jewish
     tags:

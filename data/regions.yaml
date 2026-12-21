@@ -906,7 +906,7 @@ biblical_regions:
       - Samaritan religion
     references:
       - 1KI.16.24.KJV
-      - JOH.4.4-42.KJV
+      - JHN.4.4-42.KJV
 
   # Exile Period Locations
   - id: SUSA
@@ -976,7 +976,7 @@ biblical_regions:
     references:
       - MAT.2.23.KJV
       - LUK.4.16-30.KJV
-      - JOH.1.46.KJV
+      - JHN.1.46.KJV
 
   - id: GALILEE
     name: Galilee
@@ -1020,7 +1020,7 @@ biblical_regions:
       - First miracle
       - Water to wine
     references:
-      - JOH.2.1-11.KJV
+      - JHN.2.1-11.KJV
 
   - id: CAPERNAUM
     name: Capernaum
@@ -1084,8 +1084,8 @@ biblical_regions:
       - Feeding 5000 nearby
       - Apostles' hometown
     references:
-      - MAR.8.22-26.KJV
-      - JOH.1.44.KJV
+      - MRK.8.22-26.KJV
+      - JHN.1.44.KJV
 
   - id: NAIN
     name: Nain
@@ -1122,8 +1122,8 @@ biblical_regions:
       - Jesus' friends
       - Anointing with oil
     references:
-      - JOH.11.1-44.KJV
-      - JOH.12.1-8.KJV
+      - JHN.11.1-44.KJV
+      - JHN.12.1-8.KJV
 
   - id: GETHSEMANE
     name: Garden of Gethsemane
@@ -1161,7 +1161,7 @@ biblical_regions:
       - Calvary
     references:
       - MAT.27.33.KJV
-      - JOH.19.17.KJV
+      - JHN.19.17.KJV
 
   - id: EMMAUS
     name: Emmaus

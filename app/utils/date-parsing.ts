@@ -19,8 +19,8 @@ export function parseDateRange(dateStr: string): DateRange {
     };
   }
   
-  // Handle BC ranges like "4004-2348 BC" or "~4004-2348 BC"
-  const bcRangeMatch = dateStr.match(/~?(\d+)\s*-\s*(\d+)\s*BC/i);
+  // Handle BC ranges like "4004-2348 BC", "~4004-2348 BC" or "4 BC-1 BC"
+  const bcRangeMatch = dateStr.match(/~?(\d+)\s*(?:BC)?\s*-\s*~?(\d+)\s*BC/i);
   if (bcRangeMatch) {
     return {
       startYear: -parseInt(bcRangeMatch[1]), // Earlier BC year (larger negative)
@@ -29,7 +29,7 @@ export function parseDateRange(dateStr: string): DateRange {
   }
   
   // Handle AD ranges like "30-60 AD" or "30-60"
-  const adRangeMatch = dateStr.match(/(\d+)\s*-\s*(\d+)(?:\s*AD)?/i);
+  const adRangeMatch = dateStr.match(/(\d+)\s*(?:AD)?\s*-\s*~?(\d+)(?:\s*AD)?/i);
   if (adRangeMatch) {
     return {
       startYear: parseInt(adRangeMatch[1]),

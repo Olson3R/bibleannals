@@ -1,6 +1,7 @@
 // Utility to assign events to exactly one period each
 
 import type { BiblicalEvent, TimelinePeriod } from '../types/biblical';
+import { parseDateRange } from './date-parsing';
 
 /**
  * Determines which single period an event belongs to based on its date
@@ -28,38 +29,11 @@ export function getEventPeriod(event: BiblicalEvent, periods: TimelinePeriod[]):
   let bestPeriodRange = Infinity;
   
   for (const period of periods) {
-    const [startStr, endStr] = period.dateRange.split('-');
-    let startYear = parseInt(startStr.replace(/[^\d]/g, ''));
-    let endYear = parseInt(endStr.replace(/[^\d]/g, ''));
-    
-    // Convert period range to standardized format
-    if (startStr.includes('BC')) {
-      startYear = -Math.abs(startYear); // BC dates are negative
-    } else if (startStr.includes('AD')) {
-      startYear = Math.abs(startYear); // AD dates are positive
-    } else {
-      // Apply same heuristic as for events
-      if (Math.abs(startYear) > 1000) {
-        startYear = -Math.abs(startYear); // Assume BC for large years
-      } else {
-        startYear = Math.abs(startYear); // Assume AD for small years
-      }
-    }
-    
-    if (endStr.includes('BC')) {
-      endYear = -Math.abs(endYear); // BC dates are negative  
-    } else if (endStr.includes('AD')) {
-      endYear = Math.abs(endYear); // AD dates are positive
-    } else {
-      // Apply same heuristic as for events
-      if (Math.abs(endYear) > 1000) {
-        endYear = -Math.abs(endYear); // Assume BC for large years
-      } else {
-        endYear = Math.abs(endYear); // Assume AD for small years
-      }
-    }
-    
-    // Ensure startYear is the earlier date and endYear is the later date
+    // Use the shared parser: in "930-586 BC" the era applies to both years, so the
+    // start year must not be guessed on its own.
+    const { startYear, endYear } = parseDateRange(period.dateRange);
+    if (startYear === null || endYear === null) continue;
+
     const periodStart = Math.min(startYear, endYear);
     const periodEnd = Math.max(startYear, endYear);
     
