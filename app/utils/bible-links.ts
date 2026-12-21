@@ -75,6 +75,25 @@ const BOOK_CODE_MAP: Record<string, string> = {
   'Revelation': 'REV'
 };
 
+const BOOK_NAME_BY_CODE: Record<string, string> = Object.fromEntries(
+  Object.entries(BOOK_CODE_MAP).map(([name, code]) => [code, name])
+);
+
+/** Full name for a book code ("GEN" to "Genesis"), or undefined if it isn't a book of the Bible. */
+export function getBookName(code: string): string | undefined {
+  return BOOK_NAME_BY_CODE[code];
+}
+
+/** Readable form of a stored reference: "GEN.2.21-22.KJV" to "Genesis 2:21-22". */
+export function formatReference(reference: string): string {
+  const [code, chapter, ...verses] = reference.replace('.KJV', '').split('.');
+  const book = getBookName(code);
+  if (!book || !chapter) return reference;
+  if (verses.length === 0) return `${book} ${chapter}`;
+  // A second dot means the range ends in a later chapter: "6.5-8.21" to "6:5-8:21"
+  return `${book} ${chapter}:${verses.join(':')}`;
+}
+
 /**
  * Generate a Bible.com URL for a biblical book
  * @param bookName - Name of the biblical book (e.g., "Genesis", "Matthew")

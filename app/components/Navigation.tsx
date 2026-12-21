@@ -1,14 +1,18 @@
 'use client';
 
+import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { ThemeToggle } from './ui';
 
 export function Navigation() {
-  const pathname = usePathname();
+  // Trailing slashes are on, so "/quiz/" and "/quiz" are the same page
+  const pathname = usePathname().replace(/(.)\/$/, '$1');
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const navItems = [
-    { href: '/', label: 'Timeline', description: 'Comprehensive biblical history with events, people, and regions' }
+    { href: '/', label: 'Timeline', description: 'Comprehensive biblical history with events, people, and regions' },
+    { href: '/quiz', label: 'Quiz', description: 'Test your knowledge of biblical history' }
   ];
 
   return (
@@ -45,10 +49,10 @@ export function Navigation() {
               <button
               type="button"
               className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 focus:outline-none"
-              onClick={() => {
-                const menu = document.getElementById('mobile-menu');
-                menu?.classList.toggle('hidden');
-              }}
+              aria-label="Menu"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMenuOpen(open => !open)}
             >
               <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
@@ -59,12 +63,13 @@ export function Navigation() {
         </div>
 
         {/* Mobile menu */}
-        <div id="mobile-menu" className="hidden md:hidden pb-4">
+        <div id="mobile-menu" className={`${menuOpen ? '' : 'hidden'} md:hidden pb-4`}>
           <div className="space-y-2">
             {navItems.map(({ href, label, description }) => (
               <Link
                 key={href}
                 href={href}
+                onClick={() => setMenuOpen(false)}
                 className={`block px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                   pathname === href
                     ? 'bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 border border-blue-300 dark:border-blue-600'
