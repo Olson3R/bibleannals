@@ -1,8 +1,9 @@
-import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
-import { loadTimelineData, getEventById, getPersonById, getRegionById } from '../../utils/data-loader';
+import { loadTimelineData, getEventById, getPersonById } from '../../utils/data-loader';
 import { getEventPeriod } from '../../utils/period-detection';
+import { getLocationName } from '../../utils/location-resolver';
+import { getBibleUrl } from '../../utils/bible-urls';
 import { generateMetaTags } from '../../utils/meta-tags';
 import { getEventCrossReferences } from '../../utils/cross-references';
 import { EventDetailClient } from './EventDetailClient';
@@ -12,24 +13,6 @@ interface EventPageProps {
   params: {
     id: string;
   };
-}
-
-// Helper function to convert KJV references to bible.com URLs
-function getBibleUrl(reference: string): string {
-  if (!reference) return '';
-  
-  const cleanRef = reference.replace('.KJV', '');
-  const parts = cleanRef.split('.');
-  
-  if (parts.length >= 3) {
-    const book = parts[0];
-    const chapter = parts[1];
-    const verse = parts[2];
-    
-    return `https://www.bible.com/bible/1/${book}.${chapter}.${verse}`;
-  }
-  
-  return '';
 }
 
 export async function generateStaticParams() {
@@ -50,12 +33,11 @@ export async function generateMetadata({ params }: EventPageProps): Promise<Meta
     });
   }
 
-  const region = getRegionById(event.location);
-  const locationName = region ? region.name : event.location;
+  const locationName = getLocationName(event.location);
   
   return generateMetaTags({
     title: `${event.name} - Bible Annals`,
-    description: `${event.description} This biblical event occurred in ${event.date} at ${locationName}.`,
+    description: `${event.description}. Dated ${event.date}. Location: ${locationName}.`,
     url: `/events/${event.id}/`,
     type: 'article',
     keywords: ['biblical event', event.name, 'bible', 'history', locationName, event.date]
@@ -81,8 +63,7 @@ export default function EventPage({ params }: EventPageProps) {
   }));
 
   // Resolve location name on server side
-  const region = getRegionById(event.location);
-  const locationName = region ? region.name : event.location;
+  const locationName = getLocationName(event.location);
 
   // Get comprehensive cross-references
   const data = loadTimelineData();
@@ -90,21 +71,19 @@ export default function EventPage({ params }: EventPageProps) {
 
   // Create location names mapping for related events
   const eventLocationNames = Object.fromEntries(
-    crossRefs.relatedEvents.map(e => [e.id, getRegionById(e.location)?.name || e.location])
+    crossRefs.relatedEvents.map(e => [e.id, getLocationName(e.location)])
   );
 
   return (
-    <Suspense fallback={<div className="flex justify-center items-center min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200">Loading...</div>}>
-      <EventDetailClient
-        event={event}
-        eventPeriod={eventPeriod}
-        participants={participants}
-        relatedEvents={crossRefs.relatedEvents}
-        relatedRegions={crossRefs.relatedRegions}
-        bibleReferences={bibleReferences}
-        locationName={locationName}
-        eventLocationNames={eventLocationNames}
-      />
-    </Suspense>
+    <EventDetailClient
+      event={event}
+      eventPeriod={eventPeriod}
+      participants={participants}
+      relatedEvents={crossRefs.relatedEvents}
+      relatedRegions={crossRefs.relatedRegions}
+      bibleReferences={bibleReferences}
+      locationName={locationName}
+      eventLocationNames={eventLocationNames}
+    />
   );
 }

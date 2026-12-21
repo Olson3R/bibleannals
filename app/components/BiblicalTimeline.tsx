@@ -1,9 +1,11 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
+import { useUrlParams } from '../contexts/UrlParamsContext';
 import { isWithinDateRange } from '../utils/date-parsing';
 import { calculateDateRangeFromPeriods } from '../utils/date-range';
+import { formatLocationId } from '../utils/location-names';
 import { scrollToElementWithOffset } from '../utils/scroll';
 import { TimelinePeriodCard, hasDisplayableContent } from './timeline';
 import { SearchResultsDisplay } from './search';
@@ -26,7 +28,7 @@ export function BiblicalTimeline({
   timelinePeriods: TimelinePeriod[];
 }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const searchParams = useUrlParams();
   const getPersonById = (id: string) => persons.find(p => p.id === id);
   
   // Get dynamic date range from timeline periods data
@@ -45,7 +47,7 @@ export function BiblicalTimeline({
   // Client-side location name resolver
   const getLocationName = (locationId: string): string => {
     const region = regions.find(r => r.id === locationId);
-    return region ? region.name : locationId;
+    return region ? region.name : formatLocationId(locationId);
   };
   
   // State for timeline features
@@ -636,9 +638,9 @@ export function BiblicalTimeline({
                     matchesPersonTypeFilter, matchesEventTypeFilter, matchesLocationFilter, matchesTagFilter
                   )
                 )
-                .map((period, index) => {
+                .map((period) => {
                 return (
-                <div key={index} className="relative group">
+                <div key={period.slug} className="relative group">
                   <NavLink
                     href={`/periods/${period.slug}`}
                     className={`block px-3 py-3 sm:px-4 sm:py-2 rounded-full border-2 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer min-h-[44px] flex items-center justify-center ${getPeriodColors(period.colorIndex)}`}
@@ -679,7 +681,7 @@ export function BiblicalTimeline({
           </section>
 
           {/* Main Timeline Content */}
-        <main className="relative" role="main" aria-labelledby="main-timeline-heading">
+        <section className="relative" aria-labelledby="main-timeline-heading">
         <h2 id="main-timeline-heading" className="sr-only">Detailed Biblical Timeline</h2>
         {/* Vertical Timeline Line - centered under the dots */}
         <div className="absolute top-0 bottom-0 w-0.5 bg-gray-300 dark:bg-gray-600" style={{ left: '35px' }} aria-hidden="true"></div>
@@ -694,8 +696,8 @@ export function BiblicalTimeline({
               matchesPersonTypeFilter, matchesEventTypeFilter, matchesLocationFilter, matchesTagFilter
             )
           )
-          .map((period, index) => (
-          <article key={index} id={`period-${period.slug}`} className="relative mb-6" aria-labelledby={`period-${period.slug}-heading`}>
+          .map((period) => (
+          <article key={period.slug} id={`period-${period.slug}`} className="relative mb-6" aria-labelledby={`period-${period.slug}-heading`}>
             {/* Timeline dot - centered on the vertical line */}
             <div className="absolute w-5 h-5 bg-white dark:bg-gray-800 border-4 border-gray-600 dark:border-gray-400 rounded-full z-10 shadow-lg" style={{ left: '25px' }} aria-hidden="true"></div>
             
@@ -727,7 +729,7 @@ export function BiblicalTimeline({
             </div>
           </article>
         ))}
-          </main>
+          </section>
 
           {/* Color Legend */}
           <div className="bg-white dark:bg-gray-800 rounded-xl p-6 mb-12 border border-gray-200 dark:border-gray-700 shadow-sm">

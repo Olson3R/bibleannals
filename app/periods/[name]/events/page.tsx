@@ -1,6 +1,7 @@
-import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
-import { getTimelinePeriods, getPeriodEvents, getPersons } from '../../../utils/data-loader';
+import { Metadata } from 'next';
+import { generateMetaTags } from '../../../utils/meta-tags';
+import { getTimelinePeriods, getPeriodBySlug, getPeriodEvents, getPersons } from '../../../utils/data-loader';
 import { getLocationName } from '../../../utils/location-resolver';
 import { calculateDateRangeFromPeriods } from '../../../utils/date-range';
 import { PeriodEventsClient } from './PeriodEventsClient';
@@ -16,6 +17,28 @@ export async function generateStaticParams() {
   return periods.map((period) => ({
     name: period.slug,
   }));
+}
+
+export function generateMetadata({ params }: PeriodEventsPageProps): Metadata {
+  const period = getPeriodBySlug(params.name);
+
+  if (!period) {
+    return generateMetaTags({
+      title: 'Era Not Found - Bible Annals',
+      description: 'The requested era could not be found.',
+      url: `/periods/${params.name}/events/`,
+    });
+  }
+
+  const events = getPeriodEvents(period.name);
+  const examples = events.slice(0, 4).map(item => item.name).join(', ');
+
+  return generateMetaTags({
+    title: `Events in ${period.name} (${period.dateRange}) - Bible Annals`,
+    description: `${events.length} events from this era (${period.dateRange})${examples ? `, including ${examples}` : ''}.`,
+    url: `/periods/${period.slug}/events/`,
+    keywords: ['bible timeline', period.name, 'biblical history'],
+  });
 }
 
 export default function PeriodEventsPage({ params }: PeriodEventsPageProps) {
@@ -36,16 +59,14 @@ export default function PeriodEventsPage({ params }: PeriodEventsPageProps) {
   );
 
   return (
-    <Suspense fallback={<div className="flex justify-center items-center min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200">Loading...</div>}>
-      <PeriodEventsClient 
-        period={period}
-        allEvents={allEvents}
-        allPeople={allPeople}
-        timelinePeriods={allPeriods}
-        eventLocationNames={eventLocationNames}
-        dataMinYear={dataMinYear}
-        dataMaxYear={dataMaxYear}
-      />
-    </Suspense>
+    <PeriodEventsClient 
+      period={period}
+      allEvents={allEvents}
+      allPeople={allPeople}
+      timelinePeriods={allPeriods}
+      eventLocationNames={eventLocationNames}
+      dataMinYear={dataMinYear}
+      dataMaxYear={dataMaxYear}
+    />
   );
 }

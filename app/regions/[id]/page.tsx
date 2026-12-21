@@ -1,6 +1,8 @@
-import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
+import { Metadata } from 'next';
+import { generateMetaTags } from '../../utils/meta-tags';
 import { loadTimelineData, getRegionById, getPersonById } from '../../utils/data-loader';
+import { getLocationName } from '../../utils/location-resolver';
 import { getRegionPeriod } from '../../utils/period-detection';
 import { getRegionPeriods } from '../../utils/entity-periods';
 import { getRegionCrossReferences } from '../../utils/cross-references';
@@ -26,6 +28,28 @@ export async function generateStaticParams() {
   }));
 }
 
+export function generateMetadata({ params }: RegionPageProps): Metadata {
+  const region = getRegionById(params.id);
+
+  if (!region) {
+    return generateMetaTags({
+      title: 'Region Not Found - Bible Annals',
+      description: 'The requested biblical region could not be found.',
+      url: `/regions/${params.id}/`,
+    });
+  }
+
+  const people = region.notable_people.map(id => getPersonById(id)?.name).filter(Boolean).slice(0, 5).join(', ');
+
+  return generateMetaTags({
+    title: `${region.name} in the Bible - Bible Annals`,
+    description: `${region.description}. Location: ${region.location}.${people ? ` Notable people: ${people}.` : ''}`,
+    url: `/regions/${region.id}/`,
+    type: 'article',
+    keywords: ['biblical places', region.name, 'bible', 'geography', region.time_period],
+  });
+}
+
 export default function RegionPage({ params }: RegionPageProps) {
   const region = getRegionById(params.id);
   
@@ -48,21 +72,19 @@ export default function RegionPage({ params }: RegionPageProps) {
 
   // Create location names mapping for events
   const eventLocationNames = Object.fromEntries(
-    crossRefs.relatedEvents.map(event => [event.id, getRegionById(event.location)?.name || event.location])
+    crossRefs.relatedEvents.map(event => [event.id, getLocationName(event.location)])
   );
 
   return (
-    <Suspense fallback={<div className="flex justify-center items-center min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200">Loading...</div>}>
-      <RegionDetailClient
-        region={region}
-        regionPeriod={regionPeriod}
-        regionPeriods={regionPeriods}
-        notablePeople={notablePeople}
-        relatedEvents={crossRefs.relatedEvents}
-        relatedRegions={crossRefs.relatedRegions}
-        regionStudyUrl={regionStudyUrl}
-        eventLocationNames={eventLocationNames}
-      />
-    </Suspense>
+    <RegionDetailClient
+      region={region}
+      regionPeriod={regionPeriod}
+      regionPeriods={regionPeriods}
+      notablePeople={notablePeople}
+      relatedEvents={crossRefs.relatedEvents}
+      relatedRegions={crossRefs.relatedRegions}
+      regionStudyUrl={regionStudyUrl}
+      eventLocationNames={eventLocationNames}
+    />
   );
 }

@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
+import { useUrlParams } from '../../contexts/UrlParamsContext';
 import { NavLink, EventCard, PersonCard, RegionCard, OverlapChart } from '../../components/ui';
 import { DateRangeSlider } from '../../components/ui/DateRangeSlider';
 import { useDateFilter } from '../../hooks/useDateFilter';
@@ -60,13 +61,14 @@ interface PeriodClientProps {
   events: BiblicalEvent[];
   people: BiblicalPerson[];
   regions: BiblicalRegion[];
+  eventLocationNames: Record<string, string>;
   dataMinYear: number;
   dataMaxYear: number;
 }
 
-export function PeriodClient({ period, events: periodEvents, people: periodPeople, regions: periodRegions, dataMinYear, dataMaxYear }: PeriodClientProps) {
+export function PeriodClient({ period, events: periodEvents, people: periodPeople, regions: periodRegions, eventLocationNames, dataMinYear, dataMaxYear }: PeriodClientProps) {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const searchParams = useUrlParams();
   
   // Use the date filter hook
   const {
@@ -300,7 +302,7 @@ export function PeriodClient({ period, events: periodEvents, people: periodPeopl
                     key={event.id} 
                     event={event} 
                     periodSlug={period.slug}
-                    locationName={event.location}
+                    locationName={eventLocationNames[event.id]}
                   />
                 ))}
               </div>

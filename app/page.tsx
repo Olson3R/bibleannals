@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import { promises as fs } from 'fs';
 import yaml from 'js-yaml';
 import path from 'path';
@@ -72,13 +71,11 @@ export default async function Home() {
   const timelinePeriods = getTimelinePeriods();
 
   return (
-    <Suspense fallback={<div className="flex justify-center items-center min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200">Loading...</div>}>
-      <BiblicalTimeline 
-        events={eventsData.biblical_events}
-        persons={ancestryData.biblical_persons}
-        regions={regionsData.biblical_regions}
-        timelinePeriods={timelinePeriods}
-      />
-    </Suspense>
+    <BiblicalTimeline 
+      events={eventsData.biblical_events}
+      persons={ancestryData.biblical_persons}
+      regions={regionsData.biblical_regions}
+      timelinePeriods={timelinePeriods}
+    />
   );
 }

@@ -1,4 +1,5 @@
 import { loadTimelineData } from './data-loader';
+import { formatLocationId } from './location-names';
 
 /**
  * Resolves a location ID to its readable name
@@ -6,7 +7,7 @@ import { loadTimelineData } from './data-loader';
 export function getLocationName(locationId: string): string {
   const data = loadTimelineData();
   const region = data.regions.find(r => r.id === locationId);
-  return region ? region.name : locationId;
+  return region ? region.name : formatLocationId(locationId);
 }
 
 /**

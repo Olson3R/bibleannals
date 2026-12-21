@@ -3,7 +3,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useUrlParams } from '../../contexts/UrlParamsContext';
 import { NavLink } from '../ui';
 import type { BiblicalPerson, BiblicalEvent, BiblicalRegion, TimelinePeriod } from '../../types/biblical';
 import { getRegionStudyUrl, isElementVisible, scrollToElementWithOffset } from '../../utils';
@@ -244,7 +244,7 @@ export function TimelinePeriodCard({
   matchesTagFilter,
   advancedFilters
 }: TimelinePeriodCardProps) {
-  const searchParams = useSearchParams();
+  const searchParams = useUrlParams();
   const periodSlug = period.slug;
 
   const filteredPeriodEvents = events.filter(event => {
@@ -585,7 +585,10 @@ export function TimelinePeriodCard({
                       <div className={`font-medium mb-1 ${
                         isEventSelected ? 'text-green-800 dark:text-green-200' : 'text-gray-800 dark:text-gray-200'
                       }`}>
-                        {event.name}
+                        {/* A real link, so search engines and keyboards can reach it; the card handles other clicks. */}
+                        <span onClick={(e) => e.stopPropagation()}>
+                          <NavLink href={`/events/${event.id}?from=timeline&period=${periodSlug}`}>{event.name}</NavLink>
+                        </span>
                       </div>
                       <div className={`text-xs opacity-75 ${
                         isEventSelected ? 'text-green-700 dark:text-green-300' : 'text-gray-600 dark:text-gray-400'
@@ -669,7 +672,10 @@ export function TimelinePeriodCard({
                       <div className={`font-medium mb-1 flex items-center gap-1 ${
                         isRegionSelected ? 'text-purple-800 dark:text-purple-200' : 'text-gray-800 dark:text-gray-200'
                       }`}>
-                        {region.name}
+                        {/* A real link, so search engines and keyboards can reach it; the card handles other clicks. */}
+                        <span onClick={(e) => e.stopPropagation()}>
+                          <NavLink href={`/regions/${region.id}?from=timeline&period=${periodSlug}`}>{region.name}</NavLink>
+                        </span>
                         <a 
                           href={getRegionStudyUrl(region.name)}
                           target="_blank"

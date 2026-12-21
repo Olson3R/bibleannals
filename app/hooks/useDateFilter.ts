@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { useRouter, useSearchParams, usePathname } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
+import { useUrlParams } from '../contexts/UrlParamsContext';
 
 export interface DateFilterState {
   minYear: number | null;
@@ -19,7 +20,7 @@ export interface DateFilterActions {
  */
 export function useDateFilter(): DateFilterState & DateFilterActions {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const searchParams = useUrlParams();
   const pathname = usePathname();
 
   // Initialize state from URL parameters

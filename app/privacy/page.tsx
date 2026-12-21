@@ -1,14 +1,10 @@
-import { Metadata } from 'next'
+import { generateMetaTags } from '../utils/meta-tags'
 
-export const metadata: Metadata = {
+export const metadata = generateMetaTags({
   title: 'Privacy Policy - Bible Annals',
   description: 'Privacy policy for Bible Annals - our commitment to protecting your privacy while exploring biblical history.',
-  openGraph: {
-    title: 'Privacy Policy - Bible Annals',
-    description: 'Privacy policy for Bible Annals - our commitment to protecting your privacy while exploring biblical history.',
-    type: 'website',
-  },
-}
+  url: '/privacy/',
+})
 
 export default function PrivacyPage() {
   return (

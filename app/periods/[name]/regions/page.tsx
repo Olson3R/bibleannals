@@ -1,6 +1,7 @@
-import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
-import { getTimelinePeriods, getPeriodRegions, getEvents, getPersons } from '../../../utils/data-loader';
+import { Metadata } from 'next';
+import { generateMetaTags } from '../../../utils/meta-tags';
+import { getTimelinePeriods, getPeriodBySlug, getPeriodRegions, getEvents, getPersons } from '../../../utils/data-loader';
 import { getLocationName } from '../../../utils/location-resolver';
 import { calculateDateRangeFromPeriods } from '../../../utils/date-range';
 import { PeriodRegionsClient } from './PeriodRegionsClient';
@@ -16,6 +17,28 @@ export async function generateStaticParams() {
   return periods.map((period) => ({
     name: period.slug,
   }));
+}
+
+export function generateMetadata({ params }: PeriodRegionsPageProps): Metadata {
+  const period = getPeriodBySlug(params.name);
+
+  if (!period) {
+    return generateMetaTags({
+      title: 'Era Not Found - Bible Annals',
+      description: 'The requested era could not be found.',
+      url: `/periods/${params.name}/regions/`,
+    });
+  }
+
+  const regions = getPeriodRegions(period.name);
+  const examples = regions.slice(0, 4).map(item => item.name).join(', ');
+
+  return generateMetaTags({
+    title: `Places in ${period.name} (${period.dateRange}) - Bible Annals`,
+    description: `${regions.length} places from this era (${period.dateRange})${examples ? `, including ${examples}` : ''}.`,
+    url: `/periods/${period.slug}/regions/`,
+    keywords: ['bible timeline', period.name, 'biblical history'],
+  });
 }
 
 export default function PeriodRegionsPage({ params }: PeriodRegionsPageProps) {
@@ -37,17 +60,15 @@ export default function PeriodRegionsPage({ params }: PeriodRegionsPageProps) {
   );
 
   return (
-    <Suspense fallback={<div className="flex justify-center items-center min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200">Loading...</div>}>
-      <PeriodRegionsClient 
-        period={period}
-        allRegions={allRegions}
-        allEvents={allEvents}
-        allPeople={allPeople}
-        timelinePeriods={allPeriods}
-        eventLocationNames={eventLocationNames}
-        dataMinYear={dataMinYear}
-        dataMaxYear={dataMaxYear}
-      />
-    </Suspense>
+    <PeriodRegionsClient 
+      period={period}
+      allRegions={allRegions}
+      allEvents={allEvents}
+      allPeople={allPeople}
+      timelinePeriods={allPeriods}
+      eventLocationNames={eventLocationNames}
+      dataMinYear={dataMinYear}
+      dataMaxYear={dataMaxYear}
+    />
   );
 }

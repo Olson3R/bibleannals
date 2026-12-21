@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useUrlParams } from '../../contexts/UrlParamsContext';
 
 interface NavLinkProps {
   href: string;
@@ -21,7 +21,7 @@ export function NavLink({
   additionalParams,
   preserveFilter = true 
 }: NavLinkProps) {
-  const searchParams = useSearchParams();
+  const searchParams = useUrlParams();
   
   // Build URL with preserved filter parameters
   const url = preserveFilter ? (() => {
@@ -47,9 +47,11 @@ export function NavLink({
     }
     
     // Combine href with query string
-    const separator = href.includes('?') ? '&' : '?';
+    // The query has to come before any #hash, or the browser reads it as part of the hash
+    const [path, hash] = href.split('#');
+    const separator = path.includes('?') ? '&' : '?';
     const queryString = currentParams.toString();
-    const finalUrl = queryString ? `${href}${separator}${queryString}` : href;
+    const finalUrl = queryString ? `${path}${separator}${queryString}${hash ? `#${hash}` : ''}` : href;
     return finalUrl;
   })() : href;
 

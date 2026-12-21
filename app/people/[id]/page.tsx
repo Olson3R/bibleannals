@@ -1,8 +1,8 @@
-import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
-import { loadTimelineData, getPersonById, getRegionById, getPersonFamilyGroup } from '../../utils/data-loader';
+import { loadTimelineData, getPersonById, getPersonFamilyGroup } from '../../utils/data-loader';
 import { getPersonPeriod } from '../../utils/period-detection';
+import { getLocationName } from '../../utils/location-resolver';
 import { generateMetaTags } from '../../utils/meta-tags';
 import { getPersonCrossReferences } from '../../utils/cross-references';
 import { PersonDetailClient } from './PersonDetailClient';
@@ -66,20 +66,18 @@ export default function PersonPage({ params }: PersonPageProps) {
 
   // Create location names mapping for events
   const eventLocationNames = Object.fromEntries(
-    crossRefs.relatedEvents.map(event => [event.id, getRegionById(event.location)?.name || event.location])
+    crossRefs.relatedEvents.map(event => [event.id, getLocationName(event.location)])
   );
 
   return (
-    <Suspense fallback={<div className="flex justify-center items-center min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200">Loading...</div>}>
-      <PersonDetailClient
-        person={person}
-        relatedPersons={crossRefs.relatedPeople}
-        relatedEvents={crossRefs.relatedEvents}
-        relatedRegions={crossRefs.relatedRegions}
-        eventLocationNames={eventLocationNames}
-        personPeriod={personPeriod}
-        familyGroup={familyGroup}
-      />
-    </Suspense>
+    <PersonDetailClient
+      person={person}
+      relatedPersons={crossRefs.relatedPeople}
+      relatedEvents={crossRefs.relatedEvents}
+      relatedRegions={crossRefs.relatedRegions}
+      eventLocationNames={eventLocationNames}
+      personPeriod={personPeriod}
+      familyGroup={familyGroup}
+    />
   );
 }
