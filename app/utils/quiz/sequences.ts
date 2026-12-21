@@ -33,7 +33,7 @@ export const EVENT_SEQUENCES: string[][] = [
   ],
   // The exodus to the judges
   [
-    'DEATH_OF_JOSEPH', 'HEBREW_MIDWIVES_DISOBEY', 'BIRTH_OF_MOSES', 'MOSES_HIDDEN_RIVER', 'MOSES_KILLS_EGYPTIAN',
+    'DEATH_OF_JOSEPH', 'HEBREW_MIDWIVES_DISOBEY', 'BIRTH_OF_MOSES', 'MOSES_KILLS_EGYPTIAN',
     'MOSES_MEETS_ZIPPORAH', 'BURNING_BUSH', 'MOSES_AARON_MEET', 'FIRST_MEETING_PHARAOH', 'PLAGUE_OF_BLOOD',
     'PLAGUE_OF_FROGS', 'PLAGUE_OF_LICE', 'PLAGUE_OF_FLIES', 'PLAGUE_OF_LIVESTOCK', 'PLAGUE_OF_BOILS', 'PLAGUE_OF_HAIL',
     'PLAGUE_OF_LOCUSTS', 'PLAGUE_OF_DARKNESS', 'PASSOVER', 'RED_SEA_CROSSING', 'SONG_OF_MOSES', 'BITTER_WATERS_MARAH',
@@ -64,7 +64,7 @@ export const EVENT_SEQUENCES: string[][] = [
   // Matthew and Mark, where they agree on the order, then Acts
   [
     'BIRTH_OF_JESUS', 'WISE_MEN_VISIT', 'FLIGHT_TO_EGYPT', 'JOHN_BAPTIST_MINISTRY', 'JOHN_BAPTIZES_JESUS',
-    'TEMPTATION_OF_JESUS', 'CALLING_DISCIPLES', 'CALMING_THE_STORM', 'CASTING_OUT_LEGION', 'HEALING_WOMAN_BLEEDING',
+    'TEMPTATION_OF_JESUS', 'JESUS_CALLS_DISCIPLES', 'CALMING_THE_STORM', 'CASTING_OUT_LEGION', 'HEALING_WOMAN_BLEEDING',
     'FEEDING_FIVE_THOUSAND', 'WALKING_ON_WATER', 'HEALING_SYROPHOENICIAN_DAUGHTER', 'JESUS_TRANSFIGURED',
     'HEALING_BLIND_BARTIMAEUS', 'TRIUMPHAL_ENTRY', 'LAST_SUPPER', 'GETHSEMANE', 'BETRAYAL_AND_ARREST', 'CRUCIFIXION',
     'RESURRECTION', 'ASCENSION', 'PENTECOST', 'STEPHEN_MARTYRED', 'SAUL_CONVERSION', 'JAMES_MARTYRED',
@@ -94,7 +94,6 @@ export const SEQUENCE_DETAILS: Record<string, { name?: string; reference?: strin
   BROTHERS_SECOND_TRIP: { name: 'Joseph Reveals Himself to His Brothers', reference: 'GEN.45.1-15' },
   DEATH_OF_JACOB: { reference: 'GEN.49.33' },
   BIRTH_OF_MOSES: { reference: 'EXO.2.1-2' },
-  MOSES_HIDDEN_RIVER: { reference: 'EXO.2.3-10' },
   FIRST_MEETING_PHARAOH: { name: 'Moses Tells Pharaoh to Let Israel Go', reference: 'EXO.5.1-5' },
   PLAGUE_OF_BLOOD: { name: 'Plague of Blood' },
   PLAGUE_OF_FROGS: { name: 'Plague of Frogs' },
@@ -125,7 +124,7 @@ export const SEQUENCE_DETAILS: Record<string, { name?: string; reference?: strin
   JOB_FRIENDS_ARRIVE: { reference: 'JOB.2.11-13' },
   JOB_RESTORATION: { reference: 'JOB.42.10-17' },
   JOHN_BAPTIST_MINISTRY: { name: 'John the Baptist Starts Preaching' },
-  CALLING_DISCIPLES: { name: 'Jesus Calls Peter and Andrew' },
+  JESUS_CALLS_DISCIPLES: { name: 'Jesus Calls Peter and Andrew' },
   RESURRECTION: { reference: 'MAT.28.1-10' },
   FIRST_MISSIONARY_JOURNEY: { name: 'Paul and Barnabas Preach in Cyprus', reference: 'ACT.13.4-12' },
   PAUL_SECOND_MISSIONARY_JOURNEY: { name: 'Paul Is Called to Macedonia', reference: 'ACT.16.9-10' },

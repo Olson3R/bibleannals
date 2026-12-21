@@ -1,14 +1,13 @@
+import { MERGED_EVENTS } from '../../app/data/merged-events';
 import { getEvents, getPassages, getPersons, getRegions, getTimelinePeriods } from '../../app/utils/data-loader';
 import { parseDateRange } from '../../app/utils/date-parsing';
-import { DUPLICATE_EVENTS } from '../../app/utils/quiz/curation';
 import { EVENT_SEQUENCES } from '../../app/utils/quiz/sequences';
-import { STORY_CHAPTERS, STORY_REPEATS } from '../../app/utils/story/chapters';
+import { ERA_LABELS, STORY_CHAPTERS } from '../../app/utils/story/chapters';
 import { DATE_DEBATES } from '../../app/utils/story/debates';
 import { exodusRoute, layOutPins } from '../../app/utils/story/map-pins';
 import { EVENT_PLACES, EXODUS_ROUTE, STORY_PLACES, placeOnMap } from '../../app/utils/story/places';
 import { buildStory } from '../../app/utils/story/story-data';
 import { filterStory, groupByBook, groupByChapter } from '../../app/utils/story/story-search';
-import { ERA_LABELS } from '../../app/utils/story/chapters';
 
 const events = getEvents();
 const story = buildStory({ events, persons: getPersons(), regions: getRegions(), passages: getPassages() });
@@ -16,11 +15,16 @@ const ids = STORY_CHAPTERS.flatMap(chapter => chapter.events);
 const start = (date: string) => parseDateRange(date.replace('–', '-')).startYear!;
 
 describe('story', () => {
-  test('tells every event once, leaving out only known repeats', () => {
-    const left = events.map(event => event.id).filter(id => !DUPLICATE_EVENTS.has(id) && !(id in STORY_REPEATS));
-    expect([...ids].sort()).toEqual(left.sort());
-    Object.values(STORY_REPEATS).forEach(id => expect(ids).toContain(id));
+  test('tells every event once', () => {
+    expect([...ids].sort()).toEqual(events.map(event => event.id).sort());
     expect(story.events).toHaveLength(ids.length);
+  });
+
+  test('merged events are gone, and each old address leads to a current event', () => {
+    Object.entries(MERGED_EVENTS).forEach(([old, current]) => {
+      expect(ids).not.toContain(old);
+      expect(ids).toContain(current);
+    });
   });
 
   test('dates never run backwards within a chapter, except the covenant, whose date is debated', () => {

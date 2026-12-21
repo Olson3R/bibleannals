@@ -235,7 +235,7 @@ biblical_events:
     date: "~2067 BC"
     date_source: "Traditional chronology - Abraham was 99 years old (Gen 17:1)"
     location: CANAAN
-    description: "God changes Abram's name to Abraham and establishes circumcision as a sign of the covenant"
+    description: "God changes Abram's name to Abraham and gives circumcision as the sign of His covenant"
     participants:
       - GOD_FATHER
       - ABRAHAM
@@ -575,7 +575,7 @@ biblical_events:
   - id: ISRAELITES_ENSLAVED
     name: Israelites Enslaved in Egypt
     date: "~1804-1446 BC"
-    date_source: "Ends with the Exodus (1446 BC)"
+    date_source: "Ends with the Exodus (1446 BC). The new pharaoh may have come to power later, about 1580 BC"
     location: EGYPT
     description: "A new pharaoh arises who doesn't know Joseph, and the Israelites are enslaved"
     participants: []
@@ -588,7 +588,7 @@ biblical_events:
     date: "~1526 BC"
     date_source: "Exodus 7:7 - Moses was 80 at the Exodus (1446 BC)"
     location: EGYPT
-    description: "Moses is born and hidden from Pharaoh's decree to kill Hebrew male babies"
+    description: "Moses' mother hides him from Pharaoh's decree in a basket by the river, where Pharaoh's daughter finds him"
     participants:
       - MOSES
       - AMRAM
@@ -600,22 +600,6 @@ biblical_events:
       - moses
     references:
       - EXO.2.1-10.KJV
-  - id: MOSES_FLEES_EGYPT
-    name: Moses Flees to Midian
-    date: "~1486 BC"
-    date_source: "Acts 7:23-30 - Moses was 40, and 40 years before the burning bush"
-    location: MIDIAN
-    description: "Moses kills an Egyptian and flees to Midian where he marries Zipporah"
-    participants:
-      - MOSES
-      - JETHRO
-      - ZIPPORAH
-    tags:
-      - biblical
-      - moses
-      - new-testament
-    references:
-      - EXO.2.11-25.KJV
   - id: BURNING_BUSH
     name: The Burning Bush
     date: "~1446 BC"
@@ -741,22 +725,6 @@ biblical_events:
       - moses
     references:
       - EXO.17.1-7.KJV
-  - id: TEN_COMMANDMENTS
-    name: The Ten Commandments Given
-    date: "~1446 BC"
-    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1446 BC)"
-    location: MOUNT_SINAI
-    description: "God gives Moses the Ten Commandments and the law on Mount Sinai"
-    participants:
-      - GOD_FATHER
-      - MOSES
-    tags:
-      - biblical
-      - law
-      - moses
-      - sin
-    references:
-      - EXO.19.1-20.21.KJV
   - id: GOLDEN_CALF
     name: The Golden Calf
     date: "~1446 BC"
@@ -1242,6 +1210,7 @@ biblical_events:
     description: "The prophet Nathan confronts David about his sin through a parable"
     participants:
       - DAVID
+      - NATHAN_PROPHET
     tags:
       - biblical
       - david
@@ -1300,7 +1269,7 @@ biblical_events:
     name: Solomon Requests Wisdom
     date: "~970 BC"
     location: GIBEON
-    description: "God appears to Solomon in a dream and grants his request for wisdom"
+    description: "God grants Solomon wisdom in a dream, and he shows it by judging between two mothers who claim the same child"
     participants:
       - SOLOMON
       - GOD_FATHER
@@ -1309,7 +1278,7 @@ biblical_events:
       - prophecy
       - solomon
     references:
-      - 1KI.3.1-15.KJV
+      - 1KI.3.1-28.KJV
   - id: SOLOMON_BUILDS_TEMPLE
     name: Solomon Builds the Temple
     date: "~966-959 BC"
@@ -1426,24 +1395,10 @@ biblical_events:
     references:
       - 1KI.22.41-50.KJV
       - 2CH.17.1-20.37.KJV
-  - id: ELIJAH_CHALLENGES_PROPHETS
-    name: Elijah Challenges the Prophets of Baal
-    date: "~860 BC"
-    date_source: "1 Kings 18:1 - in the third year of the drought (began about 863 BC)"
-    location: MOUNT_CARMEL
-    description: "Elijah defeats the prophets of Baal in a contest to prove who is the true God"
-    participants:
-      - ELIJAH
-      - GOD_FATHER
-    tags:
-      - biblical
-      - prophecy
-      - warfare
-    references:
-      - 1KI.18.16-46.KJV
   - id: ELIJAH_TAKEN_UP
     name: Elijah Taken Up to Heaven
     date: "~852 BC"
+    date_source: "2 Kings 2 - Elijah was taken up before Jehoshaphat's Moab campaign (2 Kings 3:11)"
     location: JORDAN_RIVER
     description: "Elijah is taken up to heaven in a whirlwind; Elisha receives a double portion of his spirit"
     participants:
@@ -1528,7 +1483,7 @@ biblical_events:
     name: Sennacherib Threatens Jerusalem
     date: "~701 BC"
     location: JERUSALEM
-    description: "God delivers Jerusalem from the Assyrian army under Sennacherib"
+    description: "Sennacherib of Assyria invades Judah and threatens Jerusalem, but God delivers the city"
     participants:
       - HEZEKIAH
       - ISAIAH
@@ -1537,7 +1492,7 @@ biblical_events:
       - biblical
       - warfare
     references:
-      - 2KI.19.1-37.KJV
+      - 2KI.18.13-19.37.KJV
   - id: JOSIAH_REFORMS
     name: Josiah's Reforms
     date: "~622 BC"
@@ -1670,7 +1625,7 @@ biblical_events:
     name: Esther Saves the Jews
     date: "~473 BC"
     location: SUSA
-    description: "Queen Esther risks her life to save the Jewish people from Haman's plot"
+    description: "Queen Esther risks her life to save the Jewish people from Haman's plot, which the feast of Purim remembers"
     participants:
       - ESTHER
       - MORDECAI
@@ -1840,7 +1795,7 @@ biblical_events:
     name: Jesus Calls His Disciples
     date: "~26-27 AD"
     location: GALILEE
-    description: "Jesus calls twelve men to be His apostles and follow Him"
+    description: "Jesus calls Peter, Andrew, James and John from their fishing nets, and later names twelve apostles"
     participants:
       - JESUS
       - PETER
@@ -1865,6 +1820,7 @@ biblical_events:
       - new-testament
     references:
       - MAT.4.18-22.KJV
+      - LUK.5.1-11.KJV
       - MAT.10.1-4.KJV
   - id: SERMON_ON_MOUNT
     name: Sermon on the Mount
@@ -2182,9 +2138,10 @@ biblical_events:
     name: Peter's Vision
     date: "~40 AD"
     location: JOPPA
-    description: "Peter receives a vision showing that the Gospel is for Gentiles too"
+    description: "Peter learns in a vision that the Gospel is for Gentiles too, and Cornelius and his household are baptized"
     participants:
       - PETER
+      - CORNELIUS
     tags:
       - apostolic
       - biblical
@@ -2393,17 +2350,6 @@ biblical_events:
       - noah
     references:
       - GEN.9.20-27.KJV
-  - id: BABEL_LANGUAGES_CONFUSED
-    name: Languages Confused at Babel
-    date: "~2247 BC"
-    location: BABYLON
-    description: "God confuses the languages and scatters the people across the earth"
-    participants:
-      - GOD_FATHER
-    tags:
-      - biblical
-    references:
-      - GEN.11.1-9.KJV
   - id: ABRAHAM_EGYPT
     name: Abraham Goes to Egypt
     date: "~2085 BC"
@@ -2488,20 +2434,6 @@ biblical_events:
       - birth
     references:
       - GEN.16.15-16.KJV
-  - id: CIRCUMCISION_COVENANT
-    name: Covenant of Circumcision
-    date: "~2067 BC"
-    location: CANAAN
-    description: "God establishes circumcision as the sign of His covenant with Abraham"
-    participants:
-      - GOD_FATHER
-      - ABRAHAM
-    tags:
-      - abraham
-      - biblical
-      - covenant
-    references:
-      - GEN.17.9-14.KJV
   - id: THREE_VISITORS
     name: Three Visitors Promise Isaac
     date: "~2067 BC"
@@ -2843,17 +2775,6 @@ biblical_events:
       - prophecy
     references:
       - GEN.40.1-23.KJV
-  - id: JOSEPH_SECOND_IN_COMMAND
-    name: Joseph Made Second in Command
-    date: "~1885 BC"
-    location: EGYPT
-    description: "Pharaoh makes Joseph second in command over all Egypt"
-    participants:
-      - JOSEPH
-    tags:
-      - biblical
-    references:
-      - GEN.41.37-44.KJV
   - id: SEVEN_YEARS_PLENTY
     name: Seven Years of Plenty Begin
     date: "~1884 BC"
@@ -3010,16 +2931,6 @@ biblical_events:
       - biblical
     references:
       - EXO.1.7.KJV
-  - id: NEW_PHARAOH_OPPRESSION
-    name: New Pharaoh Oppresses Israel
-    date: "~1580 BC"
-    location: EGYPT
-    description: "A new pharaoh who doesn't know Joseph begins to oppress the Israelites"
-    participants: []
-    tags:
-      - biblical
-    references:
-      - EXO.1.8-14.KJV
   - id: HEBREW_MIDWIVES_DISOBEY
     name: Hebrew Midwives Disobey Pharaoh
     date: "~1530 BC"
@@ -3032,27 +2943,12 @@ biblical_events:
       - sin
     references:
       - EXO.1.15-21.KJV
-  - id: MOSES_HIDDEN_RIVER
-    name: Moses Hidden in the River
-    date: "~1526 BC"
-    date_source: "Exodus 7:7 - Moses was 80 at the Exodus (1446 BC)"
-    location: EGYPT
-    description: "Moses' mother hides him in a basket in the river; Pharaoh's daughter finds him"
-    participants:
-      - MOSES
-      - JOCHEBED
-      - MIRIAM
-    tags:
-      - biblical
-      - moses
-    references:
-      - EXO.2.1-10.KJV
   - id: MOSES_KILLS_EGYPTIAN
     name: Moses Kills an Egyptian
     date: "~1486 BC"
     date_source: "Acts 7:23-30 - Moses was 40, and 40 years before the burning bush"
     location: EGYPT
-    description: "Moses kills an Egyptian who was beating a Hebrew slave"
+    description: "Moses kills an Egyptian who was beating a Hebrew slave, then flees from Pharaoh to Midian"
     participants:
       - MOSES
     tags:
@@ -3090,20 +2986,6 @@ biblical_events:
       - covenant
     references:
       - EXO.2.23-25.KJV
-  - id: MOSES_COMMISSIONED
-    name: Moses Commissioned by God
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
-    location: MOUNT_HOREB
-    description: "God commissions Moses to deliver Israel from Egyptian bondage"
-    participants:
-      - GOD_FATHER
-      - MOSES
-    tags:
-      - biblical
-      - moses
-    references:
-      - EXO.3.10-4.17.KJV
   - id: MOSES_AARON_MEET
     name: Moses and Aaron Meet
     date: "~1446 BC"
@@ -3440,20 +3322,6 @@ biblical_events:
       - moses
     references:
       - EXO.16.1-12.KJV
-  - id: QUAILS_PROVIDED
-    name: Quails Provided
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
-    location: WILDERNESS_OF_SIN
-    description: "God provides quails in the evening to satisfy Israel's desire for meat"
-    participants:
-      - GOD_FATHER
-      - MOSES
-    tags:
-      - biblical
-      - moses
-    references:
-      - EXO.16.13.KJV
   - id: SABBATH_MANNA
     name: Sabbath and Manna Rules
     date: "~1446 BC"
@@ -3485,19 +3353,6 @@ biblical_events:
       - moses
     references:
       - EXO.16.32-36.KJV
-  - id: ISRAEL_MURMURS_WATER
-    name: Israel Murmurs for Water
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
-    location: REPHIDIM
-    description: "Israel complains about lack of water and tempts the Lord"
-    participants:
-      - MOSES
-    tags:
-      - biblical
-      - moses
-    references:
-      - EXO.17.1-7.KJV
   - id: AMALEK_ATTACKS
     name: Amalek Attacks Israel
     date: "~1446 BC"
@@ -3733,20 +3588,6 @@ biblical_events:
       - EXO.34.29-35.KJV
 
   # Conquest Period Events
-  - id: JOSHUA_COMMISSIONED
-    name: Joshua Commissioned as Leader
-    date: "~1406 BC"
-    date_source: "Deuteronomy 1:3, 34:7 - the end of the fortieth year, when Moses was 120"
-    location: PLAINS_OF_MOAB
-    description: "God commissions Joshua to lead Israel into the promised land"
-    participants:
-      - JOSHUA
-      - GOD_FATHER
-    tags:
-      - biblical
-      - covenant
-    references:
-      - JOS.1.1-9.KJV
   - id: BATTLE_OF_AI
     name: Battle of Ai
     date: "~1406 BC"
@@ -3959,20 +3800,6 @@ biblical_events:
     references:
       - 1SA.13.1-15.KJV
       - 1SA.15.1-35.KJV
-  - id: DAVID_GOLIATH
-    name: David Defeats Goliath
-    date: "~1022 BC"
-    date_source: "Same event as David Kills Goliath, given the same date"
-    location: VALLEY_OF_ELAH
-    description: "Young David kills giant Goliath with a stone from his sling"
-    participants:
-      - DAVID
-    tags:
-      - biblical
-      - david
-      - warfare
-    references:
-      - 1SA.17.1-58.KJV
   - id: DAVID_JONATHAN_COVENANT
     name: David and Jonathan's Covenant
     date: "~1019 BC"
@@ -4001,66 +3828,6 @@ biblical_events:
       - david
     references:
       - 1SA.19.1-26.25.KJV
-  - id: DAVID_KING_ALL_ISRAEL
-    name: David Becomes King of All Israel
-    date: "~1003 BC"
-    location: HEBRON
-    description: "All tribes of Israel anoint David as king over united Israel"
-    participants:
-      - DAVID
-    tags:
-      - biblical
-      - david
-      - kingdom
-      - return
-    references:
-      - 2SA.5.1-5.KJV
-  - id: ARK_TO_JERUSALEM
-    name: Ark Brought to Jerusalem
-    date: "~1000 BC"
-    location: JERUSALEM
-    description: "David brings the ark of the covenant to Jerusalem with great celebration"
-    participants:
-      - DAVID
-    tags:
-      - biblical
-      - covenant
-      - david
-      - flood
-      - kingdom
-    references:
-      - 2SA.6.1-23.KJV
-  - id: DAVID_BATHSHEBA
-    name: David's Sin with Bathsheba
-    date: "~995 BC"
-    location: JERUSALEM
-    description: "David commits adultery with Bathsheba and arranges Uriah's death"
-    participants:
-      - DAVID
-      - BATHSHEBA
-    tags:
-      - biblical
-      - david
-      - death
-      - sin
-    references:
-      - 2SA.11.1-27.KJV
-  - id: NATHAN_CONFRONTS_DAVID
-    name: Nathan Confronts David
-    date: "~995 BC"
-    location: JERUSALEM
-    description: "Prophet Nathan confronts David about his sin using parable of the lamb"
-    participants:
-      - DAVID
-      - NATHAN_PROPHET
-    tags:
-      - biblical
-      - david
-      - prophecy
-      - sacrifice
-      - sin
-    references:
-      - 2SA.12.1-25.KJV
   - id: SOLOMON_CROWNED
     name: Solomon Crowned King
     date: "~970 BC"
@@ -4076,21 +3843,6 @@ biblical_events:
       - solomon
     references:
       - 1KI.1.28-53.KJV
-  - id: SOLOMONS_WISDOM
-    name: God Grants Solomon Wisdom
-    date: "~970 BC"
-    date_source: "Same event as Solomon Requests Wisdom, given the same date"
-    location: GIBEON
-    description: "God appears to Solomon in a dream and grants him great wisdom"
-    participants:
-      - SOLOMON
-      - GOD_FATHER
-    tags:
-      - biblical
-      - prophecy
-      - solomon
-    references:
-      - 1KI.3.1-28.KJV
   - id: TEMPLE_CONSTRUCTION_BEGINS
     name: Temple Construction Begins
     date: "~966 BC"
@@ -4105,19 +3857,6 @@ biblical_events:
     references:
       - 1KI.6.1.KJV
       - 2CH.3.1-2.KJV
-  - id: SOLOMONS_APOSTASY
-    name: Solomon's Apostasy
-    date: "~940 BC"
-    location: JERUSALEM
-    description: "Solomon's foreign wives turn his heart to worship other gods"
-    participants:
-      - SOLOMON
-    tags:
-      - biblical
-      - kingdom
-      - solomon
-    references:
-      - 1KI.11.1-13.KJV
   - id: JEROBOAM_GOLDEN_CALVES
     name: Jeroboam Makes Golden Calves
     date: "~930 BC"
@@ -4160,10 +3899,12 @@ biblical_events:
   - id: ELIJAH_CARMEL
     name: Elijah's Contest on Mount Carmel
     date: "~860 BC"
+    date_source: "1 Kings 18:1 - in the third year of the drought (began about 863 BC)"
     location: MOUNT_CARMEL
     description: "Elijah defeats 450 prophets of Baal in contest proving God's power"
     participants:
       - ELIJAH
+      - GOD_FATHER
     tags:
       - biblical
       - prophecy
@@ -4194,19 +3935,6 @@ biblical_events:
       - biblical
     references:
       - 1KI.19.19-21.KJV
-  - id: ELIJAH_TRANSLATED
-    name: Translation of Elijah
-    date: "~852 BC"
-    date_source: "2 Kings 2 - Elijah was taken up before Jehoshaphat's Moab campaign (2 Kings 3:11)"
-    location: JORDAN_RIVER
-    description: "Elijah is taken up to heaven in a whirlwind with chariots of fire"
-    participants:
-      - ELIJAH
-      - ELISHA
-    tags:
-      - biblical
-    references:
-      - 2KI.2.1-18.KJV
   - id: ELISHA_DOUBLE_PORTION
     name: Elisha Receives Double Portion
     date: "~852 BC"
@@ -4221,60 +3949,8 @@ biblical_events:
       - prophecy
     references:
       - 2KI.2.9-25.KJV
-  - id: SENNACHERIB_INVASION
-    name: Sennacherib Invades Judah
-    date: "~701 BC"
-    location: JERUSALEM
-    description: "Assyrian king Sennacherib besieges Jerusalem but God delivers the city"
-    participants:
-      - HEZEKIAH
-      - ISAIAH
-    tags:
-      - biblical
-      - kingdom
-    references:
-      - 2KI.18.13-19.37.KJV
-  - id: JERUSALEM_FALLS
-    name: Fall of Jerusalem
-    date: "~586 BC"
-    location: JERUSALEM
-    description: "Babylonians destroy Jerusalem and temple, taking people into exile"
-    participants:
-      - JEREMIAH
-    tags:
-      - biblical
-      - kingdom
-      - temple
-    references:
-      - 2KI.25.1-21.KJV
 
   # Exile and Return Period
-  - id: DANIEL_TRAINING
-    name: Daniel's Training in Babylon
-    date: "~605 BC"
-    location: BABYLON
-    description: "Daniel and friends are taken to Babylon and trained in royal court"
-    participants:
-      - DANIEL
-      - SHADRACH
-      - MESHACH
-      - ABEDNEGO
-    tags:
-      - biblical
-    references:
-      - DAN.1.1-21.KJV
-  - id: TEMPLE_FOUNDATION
-    name: Temple Foundation Laid
-    date: "~536 BC"
-    location: JERUSALEM
-    description: "Returning exiles lay foundation of second temple"
-    participants:
-      - ZERUBBABEL
-    tags:
-      - biblical
-      - temple
-    references:
-      - EZR.3.8-13.KJV
   - id: NEHEMIAH_RETURNS
     name: Nehemiah Returns
     date: "~444 BC"
@@ -4310,56 +3986,6 @@ biblical_events:
       - kingdom
     references:
       - EST.2.1-18.KJV
-  - id: PURIM_DELIVERANCE
-    name: Purim Deliverance
-    date: "~473 BC"
-    location: SUSA
-    description: "Esther and Mordecai save Jews from Haman's plot to destroy them"
-    participants:
-      - ESTHER
-      - MORDECAI
-    tags:
-      - biblical
-      - redemption
-    references:
-      - EST.7.1-10.3.KJV
-  - id: JESUS_PRESENTATION
-    name: Presentation of Jesus
-    date: "~4 BC"
-    location: JERUSALEM
-    description: "Jesus is presented at the temple; Simeon and Anna recognize him"
-    participants:
-      - JESUS
-      - MARY_MOTHER_OF_JESUS
-      - JOSEPH_HUSBAND_OF_MARY
-    tags:
-      - biblical
-      - christ
-      - incarnation
-      - jesus
-      - messiah
-      - temple
-    references:
-      - LUK.2.21-38.KJV
-  - id: JESUS_BOY_TEMPLE
-    name: Boy Jesus at Temple
-    date: "~8 AD"
-    location: JERUSALEM
-    description: "12-year-old Jesus stays behind at temple, amazing teachers with his understanding"
-    participants:
-      - JESUS
-      - MARY_MOTHER_OF_JESUS
-      - JOSEPH_HUSBAND_OF_MARY
-    tags:
-      - biblical
-      - christ
-      - incarnation
-      - jesus
-      - messiah
-      - new-testament
-      - temple
-    references:
-      - LUK.2.41-52.KJV
   - id: JOHN_BAPTIST_MINISTRY
     name: John Baptist Begins Ministry
     date: "~26 AD"
@@ -4373,45 +3999,6 @@ biblical_events:
       - new-testament
     references:
       - MAT.3.1-12.KJV
-  - id: BAPTISM_OF_JESUS
-    name: Baptism of Jesus
-    date: "~26 AD"
-    date_source: "Same event as Baptism of Jesus, given the same date"
-    location: JORDAN_RIVER
-    description: "Jesus is baptized by John; Holy Spirit descends like dove"
-    participants:
-      - JESUS
-      - JOHN_THE_BAPTIST
-    tags:
-      - biblical
-      - christ
-      - jesus
-      - messiah
-      - ministry
-      - new-testament
-    references:
-      - MAT.3.13-17.KJV
-  - id: CALLING_DISCIPLES
-    name: Calling of First Disciples
-    date: "~27 AD"
-    location: GALILEE
-    description: "Jesus calls Peter, Andrew, James, and John to follow him"
-    participants:
-      - JESUS
-      - PETER
-      - ANDREW
-      - JAMES_SON_OF_ZEBEDEE
-      - JOHN_THE_APOSTLE
-    tags:
-      - apostolic
-      - biblical
-      - christ
-      - jesus
-      - messiah
-      - ministry
-      - new-testament
-    references:
-      - MAT.4.18-22.KJV
   - id: WATER_TO_WINE
     name: Water Turned to Wine
     date: "~27 AD"
@@ -4446,28 +4033,6 @@ biblical_events:
       - new-testament
     references:
       - JHN.4.46-54.KJV
-  - id: CALLING_FISHERMEN
-    name: Calling the Fishermen
-    date: "~27 AD"
-    location: SEA_OF_GALILEE
-    description: "Jesus calls Peter, Andrew, James, and John to follow Him"
-    participants:
-      - JESUS
-      - PETER
-      - ANDREW
-      - JAMES_SON_OF_ZEBEDEE
-      - JOHN_THE_APOSTLE
-    tags:
-      - apostolic
-      - biblical
-      - christ
-      - jesus
-      - messiah
-      - ministry
-      - new-testament
-    references:
-      - MAT.4.18-22.KJV
-      - LUK.5.1-11.KJV
   - id: HEALING_LEPER
     name: Healing the Leper
     date: "~27 AD"
@@ -4802,22 +4367,6 @@ biblical_events:
       - new-testament
     references:
       - LUK.14.1-6.KJV
-  - id: CLEANSING_TEN_LEPERS
-    name: Cleansing Ten Lepers
-    date: "~30 AD"
-    location: SAMARIA
-    description: "Jesus cleanses ten lepers, only one Samaritan returns to thank Him"
-    participants:
-      - JESUS
-    tags:
-      - biblical
-      - christ
-      - jesus
-      - messiah
-      - new-testament
-      - sin
-    references:
-      - LUK.17.11-19.KJV
   - id: HEALING_SERVANTS_EAR
     name: Healing Malchus' Ear
     date: "~30 AD"
@@ -4837,89 +4386,6 @@ biblical_events:
     references:
       - LUK.22.50-51.KJV
       - JHN.18.10-11.KJV
-  - id: TRANSFIGURATION
-    name: Transfiguration of Jesus
-    date: "~29 AD"
-    location: MOUNT_OF_TRANSFIGURATION
-    description: "Jesus is transfigured before Peter, James, and John"
-    participants:
-      - JESUS
-      - PETER
-      - JAMES_SON_OF_ZEBEDEE
-      - JOHN_THE_APOSTLE
-    tags:
-      - apostolic
-      - biblical
-      - christ
-      - jesus
-      - messiah
-      - new-testament
-    references:
-      - MAT.17.1-13.KJV
-  - id: GETHSEMANE_PRAYER
-    name: Prayer in Gethsemane
-    date: "~30 AD"
-    location: GETHSEMANE
-    description: "Jesus prays in agony, sweating drops of blood before crucifixion"
-    participants:
-      - JESUS
-    tags:
-      - biblical
-      - christ
-      - jesus
-      - messiah
-      - new-testament
-    references:
-      - MAT.26.36-46.KJV
-  - id: ARREST_OF_JESUS
-    name: Arrest of Jesus
-    date: "~30 AD"
-    location: GETHSEMANE
-    description: "Jesus is betrayed by Judas and arrested by temple guards"
-    participants:
-      - JESUS
-      - JUDAS_ISCARIOT
-    tags:
-      - biblical
-      - christ
-      - jesus
-      - messiah
-      - new-testament
-      - temple
-    references:
-      - MAT.26.47-56.KJV
-  - id: PAUL_CONVERSION
-    name: Conversion of Paul
-    date: "~35 AD"
-    location: DAMASCUS_ROAD
-    description: "Saul is converted on road to Damascus, becoming apostle Paul"
-    participants:
-      - PAUL
-      - JESUS
-    tags:
-      - apostolic
-      - biblical
-      - christ
-      - jesus
-      - messiah
-      - new-testament
-    references:
-      - ACT.9.1-19.KJV
-  - id: PETERS_VISION_CORNELIUS
-    name: Peter's Vision and Cornelius
-    date: "~40 AD"
-    location: JOPPA
-    description: "Peter receives vision about Gentiles; baptizes Cornelius and his household"
-    participants:
-      - PETER
-      - CORNELIUS
-    tags:
-      - apostolic
-      - biblical
-      - new-testament
-      - prophecy
-    references:
-      - ACT.10.1-48.KJV
   - id: CHURCH_AT_ANTIOCH
     name: Church Established at Antioch
     date: "~42 AD"

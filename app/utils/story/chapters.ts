@@ -2,15 +2,6 @@
 // Many events share a year, so the order is set by hand from the Bible's own account.
 // A test checks that no event is missing and that dates never run backwards.
 
-/** Fuller copies of these are in the story, on top of the repeats the quiz already leaves out. */
-export const STORY_REPEATS: Record<string, string> = {
-  MOSES_HIDDEN_RIVER: 'BIRTH_OF_MOSES',
-  MOSES_FLEES_EGYPT: 'MOSES_KILLS_EGYPTIAN',
-  TEN_COMMANDMENTS: 'TEN_COMMANDMENTS_SPOKEN',
-  ISRAEL_MURMURS_WATER: 'WATER_FROM_ROCK',
-  CALLING_DISCIPLES: 'JESUS_CALLS_DISCIPLES',
-};
-
 /** Shorter era names, so the time bar stays easy to scan. */
 export const ERA_LABELS: Record<string, string> = {
   'creation-pre-flood-era': 'Creation',

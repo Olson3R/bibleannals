@@ -6,6 +6,7 @@ import { getLocationName } from '../../utils/location-resolver';
 import { getBibleUrl } from '../../utils/bible-urls';
 import { generateMetaTags } from '../../utils/meta-tags';
 import { getEventCrossReferences } from '../../utils/cross-references';
+import { MERGED_EVENTS } from '../../data/merged-events';
 import { EventDetailClient } from './EventDetailClient';
 import type { BiblicalPerson } from '../../types/biblical';
 
@@ -15,15 +16,16 @@ interface EventPageProps {
   };
 }
 
+/** The event at this address. A merged event's old address shows the one it became part of. */
+const findEvent = (id: string) => getEventById(MERGED_EVENTS[id] ?? id);
+
 export async function generateStaticParams() {
   const data = loadTimelineData();
-  return data.events.map((event) => ({
-    id: event.id,
-  }));
+  return [...data.events.map(({ id }) => id), ...Object.keys(MERGED_EVENTS)].map(id => ({ id }));
 }
 
 export async function generateMetadata({ params }: EventPageProps): Promise<Metadata> {
-  const event = getEventById(params.id);
+  const event = findEvent(params.id);
   
   if (!event) {
     return generateMetaTags({
@@ -45,13 +47,13 @@ export async function generateMetadata({ params }: EventPageProps): Promise<Meta
 }
 
 export default function EventPage({ params }: EventPageProps) {
-  const event = getEventById(params.id);
+  const event = findEvent(params.id);
   
   if (!event) {
     notFound();
   }
 
-  const eventPeriod = getEventPeriod(params.id);
+  const eventPeriod = getEventPeriod(event.id);
   
   // Resolve participants on server side
   const participants = event.participants.map(id => getPersonById(id)).filter((person): person is BiblicalPerson => Boolean(person));

@@ -5,7 +5,7 @@ import type { BiblicalEvent, BiblicalPerson, BiblicalRegion, TimelinePeriod } fr
 import { parseDateRange } from '../date-parsing';
 import { formatReference, getBookName } from '../bible-links';
 import {
-  AMBIGUOUS_NAMES, BOOK_GROUPS, BROAD_REGIONS, CAMEO_APPEARANCES, DUPLICATE_EVENTS, OVERLAPPING_PLACES, PARALLEL_BOOKS, PERSON_ALIASES,
+  AMBIGUOUS_NAMES, BOOK_GROUPS, BROAD_REGIONS, CAMEO_APPEARANCES, OVERLAPPING_PLACES, PARALLEL_BOOKS, PERSON_ALIASES,
   PLACE_ALIASES, UNCERTAIN_ERAS, UNRELIABLE_DATES, UNRELIABLE_PARENTS, UNRELIABLE_PLACES, UNRELIABLE_SPOUSES,
 } from './curation';
 import { QUIZ_BLANK } from './types';
@@ -102,7 +102,7 @@ function firstBibleReference(references: string[] | undefined): string | undefin
 
 export function buildQuestionPool(data: QuizSourceData): QuizQuestion[] {
   const { persons, regions, periods } = data;
-  const events = data.events.filter(event => !DUPLICATE_EVENTS.has(event.id));
+  const events = data.events;
   const people = persons.filter(person => person.id !== 'GOD_FATHER');
   const personById = new Map(persons.map(person => [person.id, person]));
   const { eras: personEras, known: knownEras } = buildPersonEras(data);

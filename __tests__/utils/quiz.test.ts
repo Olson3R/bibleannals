@@ -65,7 +65,7 @@ describe('question pool', () => {
     const personIds = new Set(data.persons.map(p => p.id));
     const regionIds = new Set(data.regions.map(r => r.id));
     const missing = [
-      ...[...curation.DUPLICATE_EVENTS, ...curation.UNRELIABLE_DATES, ...curation.UNRELIABLE_PLACES, ...Object.keys(curation.CAMEO_APPEARANCES)].filter(id => !eventIds.has(id)),
+      ...[...curation.UNRELIABLE_DATES, ...curation.UNRELIABLE_PLACES, ...Object.keys(curation.CAMEO_APPEARANCES)].filter(id => !eventIds.has(id)),
       ...[...curation.AMBIGUOUS_NAMES, ...curation.UNCERTAIN_ERAS, ...curation.UNRELIABLE_PARENTS, ...curation.UNRELIABLE_SPOUSES, ...Object.keys(curation.PERSON_ALIASES)].filter(id => !personIds.has(id)),
       ...[...curation.BROAD_REGIONS, ...curation.OVERLAPPING_PLACES.flat(), ...Object.keys(curation.PLACE_ALIASES)].filter(id => !regionIds.has(id)),
     ];
@@ -164,7 +164,7 @@ describe('time questions', () => {
 
   test('sequences only use known biblical events, once each', () => {
     EVENT_SEQUENCES.forEach(sequence => {
-      expect(sequence.filter(id => !eventById.has(id) || curation.DUPLICATE_EVENTS.has(id))).toEqual([]);
+      expect(sequence.filter(id => !eventById.has(id))).toEqual([]);
       expect(new Set(sequence).size).toBe(sequence.length);
       expect(sequence.length).toBeGreaterThanOrEqual(4);
     });

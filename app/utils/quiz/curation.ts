@@ -1,18 +1,6 @@
 // Hand-maintained rules that keep generated quiz questions fair. The timeline data
 // was not written with quizzes in mind, so a few entries need special handling.
 
-/** Second copies of an event already in the data; asking both would repeat a question. */
-export const DUPLICATE_EVENTS = new Set([
-  'ARK_TO_JERUSALEM', 'ARREST_OF_JESUS', 'BABEL_LANGUAGES_CONFUSED', 'BAPTISM_OF_JESUS',
-  'CALLING_FISHERMEN', 'CIRCUMCISION_COVENANT', 'CLEANSING_TEN_LEPERS', 'DANIEL_TRAINING',
-  'DAVID_BATHSHEBA', 'DAVID_GOLIATH', 'DAVID_KING_ALL_ISRAEL', 'ELIJAH_CHALLENGES_PROPHETS',
-  'ELIJAH_TRANSLATED', 'GETHSEMANE_PRAYER', 'JERUSALEM_FALLS', 'JESUS_BOY_TEMPLE',
-  'JESUS_PRESENTATION', 'JOSEPH_SECOND_IN_COMMAND', 'JOSHUA_COMMISSIONED', 'MOSES_COMMISSIONED',
-  'NATHAN_CONFRONTS_DAVID', 'NEW_PHARAOH_OPPRESSION', 'PAUL_CONVERSION', 'PETERS_VISION_CORNELIUS',
-  'PURIM_DELIVERANCE', 'QUAILS_PROVIDED', 'SENNACHERIB_INVASION', 'SOLOMONS_APOSTASY',
-  'SOLOMONS_WISDOM', 'TEMPLE_FOUNDATION', 'TRANSFIGURATION',
-]);
-
 /** Dates that disagree with the rest of the timeline, or that are widely disputed. */
 export const UNRELIABLE_DATES = new Set([
   'COVENANT_WITH_ABRAHAM', 'THE_EXODUS',
