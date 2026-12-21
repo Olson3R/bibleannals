@@ -38,25 +38,24 @@ export function EventDetailClient({
   }, []);
 
   // Simple function to create period timeline URL
-  const getPeriodTimelineUrl = (periodSlug: string) => `/#period-${periodSlug}`;
+  const getPeriodTimelineUrl = (periodSlug: string) => `/timeline/#period-${periodSlug}`;
 
   // Determine back URL based on where user came from
-  let backUrl = '/';
+  let backUrl = '/timeline/';
   let backButtonText = '← Back to Timeline';
   
   if (fromTimeline) {
     // Use the specific period the user navigated from, or fall back to computed period
     const periodToUse = timelinePeriodSlug || eventPeriod;
-    backUrl = periodToUse ? getPeriodTimelineUrl(periodToUse) : '/';
+    backUrl = periodToUse ? getPeriodTimelineUrl(periodToUse) : '/timeline/';
     backButtonText = '← Back to Timeline';
   } else if (fromPeriod && timelinePeriodSlug) {
     // User came from a specific period page
     backUrl = `/periods/${timelinePeriodSlug}`;
     backButtonText = '← Back to Period';
-  } else if (eventPeriod) {
-    // Default to earliest period this event belongs to
-    backUrl = `/periods/${eventPeriod}`;
-    backButtonText = '← Back to Period';
+  } else {
+    backUrl = `/#${event.id}`;
+    backButtonText = '← See It in the Story';
   }
 
   return (
@@ -72,6 +71,7 @@ export function EventDetailClient({
             <div className="flex gap-2">
               <NavLink
                 href={backUrl}
+                preserveFilter={fromTimeline || fromPeriod}
                 className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
               >
                 {backButtonText}

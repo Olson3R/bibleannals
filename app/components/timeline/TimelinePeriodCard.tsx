@@ -531,7 +531,7 @@ export function TimelinePeriodCard({
             <button
               onClick={(e) => {
                 e.preventDefault();
-                const url = `${window.location.origin}/#period-${periodSlug}`;
+                const url = `${window.location.origin}/timeline/#period-${periodSlug}`;
                 navigator.clipboard.writeText(url);
                 
                 // Show temporary feedback

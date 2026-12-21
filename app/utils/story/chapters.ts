@@ -1,4 +1,4 @@
-// The story told on /story: every event once, in reading order, under short headings.
+// The story told on the home page: every event once, in reading order, under short headings.
 // Many events share a year, so the order is set by hand from the Bible's own account.
 // A test checks that no event is missing and that dates never run backwards.
 

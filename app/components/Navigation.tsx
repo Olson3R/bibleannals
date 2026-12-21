@@ -11,7 +11,8 @@ export function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navItems = [
-    { href: '/', label: 'Timeline', description: 'Comprehensive biblical history with events, people, and regions' },
+    { href: '/', label: 'Story', description: 'The events of the Bible in order, with maps' },
+    { href: '/timeline', label: 'Timeline', description: 'Events, people, and regions by era' },
     { href: '/quiz', label: 'Quiz', description: 'Test your knowledge of biblical history' }
   ];
 

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { STORY_CHAPTERS, ERA_LABELS } from '../utils/story/chapters';
 import { STORY_PLACES, type StoryView } from '../utils/story/places';
@@ -78,7 +79,13 @@ export function StoryClient({ data, eras }: { data: StoryData; eras: StoryEra[] 
 
   useEffect(() => {
     const followAddress = () => {
-      const linked = events.find(event => event.id === window.location.hash.slice(1));
+      // The timeline used to be the home page, so its old links still arrive here.
+      const { search, hash } = window.location;
+      if (hash.startsWith('#period-') || /[?&](view|minYear|maxYear)=/.test(search)) {
+        window.location.replace(`/timeline/${search}${hash}`);
+        return;
+      }
+      const linked = events.find(event => event.id === hash.slice(1));
       if (!linked) return;
       setSelectedId(linked.id);
       setOpen(true);
@@ -137,11 +144,11 @@ export function StoryClient({ data, eras }: { data: StoryData; eras: StoryEra[] 
   const wide = view === 'Map';
   let lastEra = '';
   return (
-    <div className="flex flex-col bg-white text-[#14243B] dark:bg-gray-900 dark:text-gray-100 md:h-[calc(100dvh-4rem)] md:min-h-[560px]">
+    <div className="flex scroll-mt-16 flex-col bg-white text-[#14243B] dark:bg-gray-900 dark:text-gray-100 md:h-[calc(100dvh-4rem)] md:min-h-[560px]">
       <header className="flex flex-wrap items-center gap-x-5 gap-y-1.5 bg-[#123A6D] px-4 py-2 text-white md:px-5 md:py-3">
-        <h1 className={`${heading} text-xl md:text-2xl`}>The story</h1>
+        <h1 className={`${heading} text-xl md:text-2xl`}>The <span className="sr-only md:not-sr-only">Bible </span>story</h1>
         <input type="search" value={query} onChange={change => { setQuery(change.target.value); if (list.current) list.current.scrollTop = 0; }}
-          aria-label="Search the story" placeholder="Person, place, event or passage"
+          aria-label="Search the story" placeholder="Name, place or passage"
           className="h-11 min-w-0 flex-1 rounded-md bg-white px-3 text-base text-[#14243B] placeholder:text-[#5B6B82] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 md:basis-64" />
         <div role="group" aria-label="View" className="flex w-full gap-1 md:w-auto">
           {VIEWS.map(name => (
@@ -185,7 +192,11 @@ export function StoryClient({ data, eras }: { data: StoryData; eras: StoryEra[] 
               if (groupEra) lastEra = groupEra.slug;
               return (
                 <section key={group.title} aria-label={group.title}>
-                  {newEra && <p className={`px-4 pt-6 text-sm font-semibold md:px-5 ${muted}`}>{groupEra.name}, {groupEra.dateRange.replace('-', '–')}</p>}
+                  {newEra && (
+                    <p className={`px-4 pt-6 text-sm font-semibold md:px-5 ${muted}`}>
+                      <Link href={`/periods/${groupEra.slug}/`} prefetch={false} className="hover:underline">{groupEra.name}, {groupEra.dateRange.replace('-', '–')}</Link>
+                    </p>
+                  )}
                   <h2 className={`${heading} z-10 bg-white px-4 pb-1.5 pt-2.5 text-xl text-[#123A6D] dark:bg-gray-900 dark:text-blue-200 md:sticky md:top-0 md:px-5 ${wide ? '' : 'sticky top-[124px]'}`}>{group.title}</h2>
                   <ol>
                     {group.events.map((event, i) => {

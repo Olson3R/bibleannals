@@ -223,7 +223,7 @@ export function PeriodClient({ period, events: periodEvents, people: periodPeopl
               </button>
               
               <NavLink
-                href="/"
+                href="/timeline/"
                 className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
               >
                 ← Back to Timeline

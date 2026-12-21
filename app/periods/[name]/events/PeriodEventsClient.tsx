@@ -274,7 +274,7 @@ export function PeriodEventsClient({ period, allEvents, allPeople, eventLocation
                 </NavLink>
               )}
               <NavLink
-                href={fromTimeline ? `/#period-${period.slug}` : "/"}
+                href={fromTimeline ? `/timeline/#period-${period.slug}` : "/timeline/"}
                 className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
               >
                 {fromTimeline ? "← Back to Timeline" : "Timeline"}

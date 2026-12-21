@@ -39,16 +39,16 @@ export function RegionDetailClient({
   }, []);
 
   // Simple function to create period timeline URL
-  const getPeriodTimelineUrl = (periodSlug: string) => `/#period-${periodSlug}`;
+  const getPeriodTimelineUrl = (periodSlug: string) => `/timeline/#period-${periodSlug}`;
 
   // Determine back URL based on where user came from
-  let backUrl = '/';
+  let backUrl = '/timeline/';
   let backButtonText = '← Back to Timeline';
   
   if (fromTimeline) {
     // Use the specific period the user navigated from, or fall back to computed period
     const periodToUse = timelinePeriodSlug || regionPeriod;
-    backUrl = periodToUse ? getPeriodTimelineUrl(periodToUse) : '/';
+    backUrl = periodToUse ? getPeriodTimelineUrl(periodToUse) : '/timeline/';
     backButtonText = '← Back to Timeline';
   } else if (fromPeriod && timelinePeriodSlug) {
     // User came from a specific period page

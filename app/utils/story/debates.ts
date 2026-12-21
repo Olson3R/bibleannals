@@ -1,4 +1,4 @@
-// Dates people disagree about, with the main evidence. Shown beside the event on /story.
+// Dates people disagree about, with the main evidence. Shown beside the event on the home page.
 
 export interface DebateView { claim: string; reason: string }
 

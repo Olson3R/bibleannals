@@ -4,7 +4,7 @@ import { generateMetaTags } from './utils/meta-tags'
 
 export const metadata: Metadata = generateMetaTags({
   title: 'Page Not Found - Bible Annals',
-  description: 'The page you are looking for could not be found. Return to the main timeline to explore biblical history.',
+  description: 'The page you are looking for could not be found. Return to the home page to explore biblical history.',
   url: '/404/',
 })
 
@@ -28,7 +28,7 @@ export default function NotFound() {
             href="/"
             className="block w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200"
           >
-            🏠 Return to Timeline
+            🏠 Go to the home page
           </Link>
           
           <div className="grid grid-cols-2 gap-3">
