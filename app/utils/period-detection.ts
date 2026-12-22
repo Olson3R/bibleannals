@@ -47,10 +47,3 @@ export function getRegionPeriod(regionId: string): string | null {
   
   return null;
 }
-
-/**
- * Gets the URL fragment to scroll to a specific period on the timeline
- */
-export function getPeriodTimelineUrl(periodSlug: string): string {
-  return `/timeline/#period-${periodSlug}`;
-}

@@ -3,7 +3,6 @@ import "./globals.css";
 import { Navigation } from "./components/Navigation";
 import { Footer } from "./components/Footer";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import { UrlParamsProvider } from "./contexts/UrlParamsContext";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -29,13 +28,11 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <ThemeProvider>
-          <UrlParamsProvider>
-            <Navigation />
-            <main className="min-h-screen">
-              {children}
-            </main>
-            <Footer />
-          </UrlParamsProvider>
+          <Navigation />
+          <main className="min-h-screen">
+            {children}
+          </main>
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

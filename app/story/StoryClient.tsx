@@ -80,11 +80,17 @@ export function StoryClient({ data, eras }: { data: StoryData; eras: StoryEra[] 
 
   useEffect(() => {
     const followAddress = () => {
-      // The timeline used to be the home page, so its old links still arrive here.
+      // Links to the old timeline arrive here: #period-… opens that era, and its filters are dropped.
       const { search, hash } = window.location;
-      if (hash.startsWith('#period-') || /[?&](view|minYear|maxYear)=/.test(search)) {
-        window.location.replace(`/timeline/${search}${hash}`);
-        return;
+      const era = hash.match(/^#period-(.+)$/);
+      if (era || /[?&](view|minYear|maxYear|minEra|maxEra)=/.test(search)) {
+        const first = era && events.find(event => eraOf(event) === era[1]);
+        window.history.replaceState(null, '', era ? `/${first ? `#${first.id}` : ''}` : `/${hash}`);
+        if (first) {
+          setSelectedId(first.id);
+          setJump(count => count + 1);
+        }
+        if (era) return;
       }
       const linked = events.find(event => event.id === hash.slice(1));
       if (!linked) return;

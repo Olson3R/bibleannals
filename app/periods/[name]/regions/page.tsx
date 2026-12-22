@@ -1,74 +1,49 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Metadata } from 'next';
-import { generateMetaTags } from '../../../utils/meta-tags';
-import { getTimelinePeriods, getPeriodBySlug, getPeriodRegions, getEvents, getPersons } from '../../../utils/data-loader';
-import { getLocationName } from '../../../utils/location-resolver';
-import { calculateDateRangeFromPeriods } from '../../../utils/date-range';
-import { PeriodRegionsClient } from './PeriodRegionsClient';
+import { link, muted, rule } from '../../../story/styles';
+import { STORY_PLACES } from '../../../utils/story/places';
+import { getEra } from '../../../utils/story/era-data';
+import { Empty, EraShell } from '../../components/EraShell';
+import { eraMetadata, eraParams } from '../../components/era-meta';
 
-interface PeriodRegionsPageProps {
-  params: {
-    name: string;
-  };
-}
+interface Props { params: { name: string } }
 
-export async function generateStaticParams() {
-  const periods = getTimelinePeriods();
-  return periods.map((period) => ({
-    name: period.slug,
-  }));
-}
+export const generateStaticParams = eraParams;
+export const generateMetadata = ({ params }: Props) => eraMetadata(params.name, 'regions/');
 
-export function generateMetadata({ params }: PeriodRegionsPageProps): Metadata {
-  const period = getPeriodBySlug(params.name);
-
-  if (!period) {
-    return generateMetaTags({
-      title: 'Era Not Found - Bible Annals',
-      description: 'The requested era could not be found.',
-      url: `/periods/${params.name}/regions/`,
-    });
-  }
-
-  const regions = getPeriodRegions(period.name);
-  const examples = regions.slice(0, 4).map(item => item.name).join(', ');
-
-  return generateMetaTags({
-    title: `Places in ${period.name} (${period.dateRange}) - Bible Annals`,
-    description: `${regions.length} places from this era (${period.dateRange})${examples ? `, including ${examples}` : ''}.`,
-    url: `/periods/${period.slug}/regions/`,
-    keywords: ['bible timeline', period.name, 'biblical history'],
-  });
-}
-
-export default function PeriodRegionsPage({ params }: PeriodRegionsPageProps) {
-  const allPeriods = getTimelinePeriods();
-  const period = allPeriods.find(p => p.slug === params.name);
-  
-  if (!period) {
-    notFound();
-  }
-
-  const allRegions = getPeriodRegions(period.name);
-  const allEvents = getEvents();
-  const allPeople = getPersons();
-  const { minYear: dataMinYear, maxYear: dataMaxYear } = calculateDateRangeFromPeriods(allPeriods);
-
-  // Create a map of event IDs to resolved location names
-  const eventLocationNames = Object.fromEntries(
-    allEvents.map(event => [event.id, getLocationName(event.location)])
-  );
-
+export default function EraPlacesPage({ params }: Props) {
+  const era = getEra(params.name);
+  if (!era) notFound();
   return (
-    <PeriodRegionsClient 
-      period={period}
-      allRegions={allRegions}
-      allEvents={allEvents}
-      allPeople={allPeople}
-      timelinePeriods={allPeriods}
-      eventLocationNames={eventLocationNames}
-      dataMinYear={dataMinYear}
-      dataMaxYear={dataMaxYear}
-    />
+    <EraShell era={era} tab="regions/">
+      {era.places.length === 0 ? <Empty era={era} what="places" /> : (
+        <>
+          <p className={`mb-4 ${muted}`}>Most events first.</p>
+          <ul className="grid gap-x-8 md:grid-cols-2">
+            {era.places.map(place => (
+              <li key={place.id} className={`border-b py-3 ${rule}`}>
+                <h2 className="text-lg font-bold">
+                  {place.page ? <Link href={`/regions/${place.id}/`} prefetch={false} className="hover:text-[#A52E1B] hover:underline">{place.name}</Link> : place.name}
+                  <span className={`ml-2 text-sm font-normal ${muted}`}>{place.events.length} {place.events.length === 1 ? 'event' : 'events'}</span>
+                </h2>
+                {(place.within.length > 0 || STORY_PLACES[place.id]?.note) && (
+                  <p className={`text-sm ${muted}`}>
+                    {place.within.length > 0 && `In ${place.within.map(area => area.name).join(', in ')}. `}
+                    {STORY_PLACES[place.id]?.note}
+                  </p>
+                )}
+                {place.heldBy.length > 0 && <p className="text-sm">Held by {place.heldBy.join(', then ')}</p>}
+                <p className="mt-1 text-sm">
+                  {place.events.slice(0, 3).map((event, i) => (
+                    <span key={event.id}>{i > 0 && ', '}<Link href={`/#${event.id}`} prefetch={false} className={link}>{event.name}</Link></span>
+                  ))}
+                  {place.events.length > 3 && <span className={muted}> and {place.events.length - 3} more</span>}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </EraShell>
   );
 }

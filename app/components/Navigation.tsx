@@ -9,10 +9,11 @@ export function Navigation() {
   // Trailing slashes are on, so "/quiz/" and "/quiz" are the same page
   const pathname = usePathname().replace(/(.)\/$/, '$1');
   const [menuOpen, setMenuOpen] = useState(false);
+  // The era pages are part of the story.
+  const isActive = (href: string) => pathname === href || (href === '/' && pathname.startsWith('/periods'));
 
   const navItems = [
     { href: '/', label: 'Story', description: 'The events of the Bible in order, with maps' },
-    { href: '/timeline', label: 'Timeline', description: 'Events, people, and regions by era' },
     { href: '/quiz', label: 'Quiz', description: 'Test your knowledge of biblical history' }
   ];
 
@@ -30,7 +31,7 @@ export function Navigation() {
                   key={href}
                   href={href}
                   className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                    pathname === href
+                    isActive(href)
                       ? 'bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 border border-blue-300 dark:border-blue-600'
                       : 'text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800'
                   }`}
@@ -72,7 +73,7 @@ export function Navigation() {
                 href={href}
                 onClick={() => setMenuOpen(false)}
                 className={`block px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                  pathname === href
+                  isActive(href)
                     ? 'bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 border border-blue-300 dark:border-blue-600'
                     : 'text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800'
                 }`}

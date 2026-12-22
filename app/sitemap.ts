@@ -64,18 +64,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${baseUrl}/timeline/`,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
       url: `${baseUrl}/quiz/`,
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
-    // Timeline periods
+    // Eras
     ...timelinePeriods.map(period => ({
       url: `${baseUrl}/periods/${period.slug}/`,
       lastModified,

@@ -12,7 +12,7 @@ const ROW_TONES = [
 const year = (y: number) => (y < 0 ? `${-y} BC` : `${y} AD`);
 
 /** The powers and rulers over the event's place across its era, with a line at the event's year. */
-export function RulerStripView({ strip, at }: { strip: RulerStrip; at?: number }) {
+export function RulerStripView({ strip, at, caption = 'Who ruled here in this era' }: { strip: RulerStrip; at?: number; caption?: string }) {
   const span = strip.to - strip.from;
   const left = (y: number) => `${((y - strip.from) / span) * 100}%`;
   const width = (from: number, to: number) => `${((to - from) / span) * 100}%`;
@@ -20,7 +20,7 @@ export function RulerStripView({ strip, at }: { strip: RulerStrip; at?: number }
   return (
     <figure className="px-4 pb-3 pt-3 md:px-5">
       <figcaption className={`mb-1.5 flex justify-between gap-3 text-sm ${muted}`}>
-        <span className="font-semibold">Who ruled here in this era</span>
+        <span className="font-semibold">{caption}</span>
         <span>{yearsBetween(strip.from, strip.to)}</span>
       </figcaption>
       <div className="relative">
