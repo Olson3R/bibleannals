@@ -68,8 +68,8 @@ biblical_persons:
         reference: MAT.16.16.KJV
     birth_date: ~4 BC
     birth_date_source: "Traditional dating based on Herod's death and Luke's census"
-    death_date: ~30 AD
-    death_date_source: "Traditional dating based on Luke 3:23 and length of ministry"
+    death_date: "~31 AD"
+    death_date_source: "Crucified on Friday 27 April AD 31, after a ministry from AD 27 (Luke 3:23)"
     parents:
       - MARY_MOTHER_OF_JESUS
     foster_father: JOSEPH_HUSBAND_OF_MARY
@@ -89,9 +89,9 @@ biblical_persons:
       - fall
       - biblical
     age: 930y
-    birth_date: ~4004 BC
-    birth_date_source: "Ussher's Chronology - year of creation"
-    death_date: ~3074 BC
+    birth_date: "~3958 BC"
+    birth_date_source: "Genesis 5 and 11 - counted back from Abraham's birth (1950 BC), if the genealogies list every generation"
+    death_date: "~3028 BC"
     death_date_source: "Biblical record - lived 930 years (Gen 5:5)"
     created: true
     references:
@@ -256,9 +256,9 @@ biblical_persons:
       - oldest-man
       - biblical
     age: 969y
-    birth_date: ~3317 BC
+    birth_date: "~3271 BC"
     birth_date_source: "Genesis genealogy - calculated from patriarchal ages"
-    death_date: ~2348 BC
+    death_date: "~2302 BC"
     death_date_source: "Traditional chronology - died in the year of the flood"
     parents:
       - ENOCH
@@ -293,9 +293,9 @@ biblical_persons:
       - patriarch
       - biblical
     age: 950y
-    birth_date: ~2948 BC
+    birth_date: "~2902 BC"
     birth_date_source: "Genesis genealogy - 600 years before the flood (Gen 7:6)"
-    death_date: ~1998 BC
+    death_date: "~1952 BC"
     death_date_source: "Biblical record - lived 950 years (Gen 9:29)"
     parents:
       - LAMECH_FATHER_OF_NOAH
@@ -512,9 +512,9 @@ biblical_persons:
       - isaac-offering
       - biblical
     age: 175y
-    birth_date: 1951 BC
-    birth_date_source: "Traditional chronology - born when Terah was 70 (Gen 11:26)"
-    death_date: 1776 BC
+    birth_date: "~1950 BC"
+    birth_date_source: "Genesis 12:4 - 75 years old in 1875 BC, 430 years before the Exodus (Exodus 12:40, Galatians 3:17)"
+    death_date: "~1775 BC"
     death_date_source: "Biblical record - lived 175 years (Gen 25:7)"
     parents:
       - TERAH
@@ -588,9 +588,9 @@ biblical_persons:
       - peaceful
       - biblical
     age: 180y
-    birth_date: ~2066 BC
+    birth_date: "~1850 BC"
     birth_date_source: "Biblical record - born when Abraham was 100 (Gen 21:5)"
-    death_date: ~1886 BC
+    death_date: "~1670 BC"
     death_date_source: "Biblical record - lived 180 years (Gen 35:28)"
     parents:
       - ABRAHAM
@@ -726,9 +726,9 @@ biblical_persons:
       - name: Israel
         reference: GEN.32.28.KJV
     age: 147y
-    birth_date: ~2006 BC
+    birth_date: "~1790 BC"
     birth_date_source: "Biblical record - born when Isaac was 60 (Gen 25:26)"
-    death_date: ~1859 BC
+    death_date: "~1643 BC"
     death_date_source: "Biblical record - lived 147 years (Gen 47:28)"
     parents:
       - ISAAC
@@ -1884,9 +1884,9 @@ biblical_persons:
       - commandments
       - exodus
       - biblical
-    birth_date: ~1526 BC
-    birth_date_source: "Traditional chronology - 80 years before the Exodus (Ex 7:7)"
-    death_date: ~1406 BC
+    birth_date: "~1525 BC"
+    birth_date_source: "Exodus 7:7 - 80 years old at the Exodus (1445 BC)"
+    death_date: "~1405 BC"
     death_date_source: "Biblical record - died at 120 years (Deut 34:7)"
     age: 120y
     parents:
@@ -3361,10 +3361,8 @@ biblical_persons:
       - cush-son
       - rebel
       - biblical
-    birth_date: ~2800 BC
-    birth_date_source: "Traditional chronology - post-flood generation"
-    death_date: ~2700 BC
-    death_date_source: "Estimated based on traditional chronology"
+    birth_date: "~2200 BC"
+    birth_date_source: "Estimate - a grandson of Ham (Genesis 10:6-8), a few generations after the flood (2302 BC)"
     parents:
       - CUSH
     references:
@@ -5578,8 +5576,8 @@ ethnicities:
   - id: ANTEDILUVIAN
     name: Antediluvian
     description: Pre-flood humanity from Adam to Noah - the original human race before ethnic divisions
-    begin_date: 4004 BC
-    end_date: 2348 BC
+    begin_date: 3958 BC
+    end_date: 2302 BC
     tags:
       - pre-flood
       - original-humanity
@@ -5603,7 +5601,7 @@ ethnicities:
   - id: SEMITIC
     name: Semitic
     description: Descendants of Shem - including Hebrews, Arabs, and other Middle Eastern peoples
-    begin_date: 2348 BC
+    begin_date: 2302 BC
     end_date: Present
     tags:
       - post-flood
@@ -5627,7 +5625,7 @@ ethnicities:
   - id: HAMITIC
     name: Hamitic
     description: Descendants of Ham - African and some Middle Eastern peoples, including Egyptians and Canaanites
-    begin_date: 2348 BC
+    begin_date: 2302 BC
     end_date: Present
     tags:
       - post-flood
@@ -5652,7 +5650,7 @@ ethnicities:
   - id: JAPHETIC
     name: Japhetic
     description: Descendants of Japheth - Indo-European peoples, including Europeans and many Asian groups
-    begin_date: 2348 BC
+    begin_date: 2302 BC
     end_date: Present
     tags:
       - post-flood
@@ -5676,7 +5674,7 @@ ethnicities:
   - id: HEBREW
     name: Hebrew
     description: Descendants of Eber through Abraham - the chosen people, later called Israelites and Jews
-    begin_date: 2000 BC
+    begin_date: 1784 BC
     end_date: Present
     tags:
       - covenant-people
@@ -5702,7 +5700,7 @@ ethnicities:
   - id: ISRAELITE
     name: Israelite
     description: The twelve tribes descended from Jacob/Israel - God's chosen nation
-    begin_date: 1800 BC
+    begin_date: 1799 BC
     end_date: 586 BC
     tags:
       - twelve-tribes
@@ -5754,7 +5752,7 @@ ethnicities:
   - id: EGYPTIAN
     name: Egyptian
     description: Descendants of Mizraim (Ham) - the great civilization of the Nile River
-    begin_date: 2300 BC
+    begin_date: 2254 BC
     end_date: Present
     tags:
       - nile
@@ -5777,7 +5775,7 @@ ethnicities:
   - id: CANAANITE
     name: Canaanite
     description: Descendants of Canaan (Ham) - inhabitants of the Promised Land before Israel
-    begin_date: 2200 BC
+    begin_date: 2154 BC
     end_date: 1000 BC
     tags:
       - promised-land
@@ -5800,7 +5798,7 @@ ethnicities:
   - id: ARAMEAN
     name: Aramean
     description: Semitic people from northern Mesopotamia - relatives of the Hebrews
-    begin_date: 2000 BC
+    begin_date: 1784 BC
     end_date: 500 BC
     tags:
       - mesopotamia
@@ -5847,7 +5845,7 @@ ethnicities:
   - id: MOABITE
     name: Moabite
     description: Descendants of Lot through his daughter - neighbors and sometimes enemies of Israel
-    begin_date: 1800 BC
+    begin_date: 1799 BC
     end_date: 500 BC
     tags:
       - lot-descendants
@@ -5868,7 +5866,7 @@ ethnicities:
   - id: EDOMITE
     name: Edomite
     description: Descendants of Esau - brother nation to Israel, often antagonistic
-    begin_date: 1800 BC
+    begin_date: 1799 BC
     end_date: 400 BC
     tags:
       - esau-descendants
@@ -5890,7 +5888,7 @@ ethnicities:
   - id: MIDIANITE
     name: Midianite
     description: Descendants of Abraham through Keturah - desert nomads and traders
-    begin_date: 1900 BC
+    begin_date: 1684 BC
     end_date: 1000 BC
     tags:
       - abraham-descendants
@@ -5913,7 +5911,7 @@ ethnicities:
   - id: AMALEKITE
     name: Amalekite
     description: Nomadic descendants of Esau - persistent enemies of Israel
-    begin_date: 1700 BC
+    begin_date: 1699 BC
     end_date: 500 BC
     tags:
       - esau-descendants
@@ -5933,7 +5931,7 @@ ethnicities:
   - id: AMORITE
     name: Amorite
     description: Canaanite mountain dwellers - one of the major Canaanite groups
-    begin_date: 2000 BC
+    begin_date: 1784 BC
     end_date: 1000 BC
     tags:
       - canaanites
@@ -5954,7 +5952,7 @@ ethnicities:
   - id: HITTITE
     name: Hittite
     description: Indo-European people who established a great empire in Anatolia
-    begin_date: 1800 BC
+    begin_date: 1799 BC
     end_date: 1200 BC
     tags:
       - indo-european
@@ -5975,7 +5973,7 @@ ethnicities:
   - id: PHOENICIAN
     name: Phoenician
     description: Canaanite seafaring traders and colonizers of the Mediterranean
-    begin_date: 1500 BC
+    begin_date: 1499 BC
     end_date: 300 BC
     tags:
       - canaanites
@@ -5997,7 +5995,7 @@ ethnicities:
   - id: ASSYRIAN
     name: Assyrian
     description: Mesopotamian empire that conquered the northern kingdom of Israel
-    begin_date: 1400 BC
+    begin_date: 1399 BC
     end_date: 600 BC
     tags:
       - mesopotamia
@@ -6017,7 +6015,7 @@ ethnicities:
   - id: BABYLONIAN
     name: Babylonian
     description: Mesopotamian empire that conquered Judah and destroyed the temple
-    begin_date: 1800 BC
+    begin_date: 1799 BC
     end_date: 539 BC
     tags:
       - mesopotamia

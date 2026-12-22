@@ -4,8 +4,8 @@
 biblical_events:
   - id: CREATION_OF_WORLD
     name: Creation of the World
-    date: "~4004 BC"
-    date_source: "Ussher's Chronology - traditional biblical chronology placing creation at 4004 BC"
+    date: "~3958 BC"
+    date_source: "Genesis 5 and 11 - counted back from Abraham's birth (1950 BC), if the genealogies list every generation"
     location: EARTH
     description: "God creates the heavens and the earth in six days"
     participants:
@@ -19,8 +19,8 @@ biblical_events:
       - GEN.2.1-3.KJV
   - id: CREATION_OF_ADAM
     name: Creation of Adam
-    date: "~4004 BC"
-    date_source: "Ussher's Chronology - placed on the sixth day of creation"
+    date: "~3958 BC"
+    date_source: "Genesis genealogies - placed on the sixth day of creation"
     location: GARDEN_OF_EDEN
     description: "God forms man from the dust of the ground and breathes life into him"
     participants:
@@ -34,8 +34,8 @@ biblical_events:
       - GEN.2.7.KJV
   - id: CREATION_OF_EVE
     name: Creation of Eve
-    date: "~4004 BC"
-    date_source: "Ussher's Chronology - shortly after Adam's creation"
+    date: "~3958 BC"
+    date_source: "Genesis genealogies - shortly after Adam's creation"
     location: GARDEN_OF_EDEN
     description: "God creates woman from Adam's rib to be his companion"
     participants:
@@ -50,7 +50,7 @@ biblical_events:
       - GEN.2.21-22.KJV
   - id: THE_FALL
     name: The Fall of Man
-    date: "~4004 BC"
+    date: "~3958 BC"
     date_source: "Traditional chronology - shortly after creation"
     location: GARDEN_OF_EDEN
     description: "Adam and Eve disobey God by eating from the tree of knowledge of good and evil"
@@ -66,8 +66,8 @@ biblical_events:
       - GEN.3.1-24.KJV
   - id: CAIN_KILLS_ABEL
     name: Cain Murders Abel
-    date: "~3875 BC"
-    date_source: "Ussher's Chronology - calculated from Adam's age at Seth's birth"
+    date: "~3829 BC"
+    date_source: "Genesis genealogies - calculated from Adam's age at Seth's birth"
     location: FIELD
     description: "Cain kills his brother Abel out of jealousy over God's acceptance of Abel's sacrifice"
     participants:
@@ -83,7 +83,7 @@ biblical_events:
       - GEN.4.3-16.KJV
   - id: BIRTH_OF_SETH
     name: Birth of Seth
-    date: "~3874 BC"
+    date: "~3828 BC"
     date_source: "Biblical genealogy - Adam was 130 years old (Gen 5:3)"
     location: EARTH
     description: "God gives Adam and Eve another son to replace Abel"
@@ -99,7 +99,7 @@ biblical_events:
       - GEN.4.25.KJV
   - id: ENOCH_TRANSLATED
     name: Translation of Enoch
-    date: "~3017 BC"
+    date: "~2971 BC"
     date_source: "Genesis genealogy - calculated from patriarchal ages in Genesis 5"
     location: EARTH
     description: "Enoch walks with God and is taken up without experiencing death"
@@ -115,8 +115,8 @@ biblical_events:
       - HEB.11.5.KJV
   - id: THE_FLOOD
     name: The Great Flood
-    date: "~2348 BC"
-    date_source: "Ussher's Chronology - calculated from Genesis genealogies"
+    date: "~2302 BC"
+    date_source: "Genesis genealogies - calculated from Genesis genealogies"
     location: EARTH
     description: "God destroys the world with a flood, saving only Noah's family and the animals in the ark"
     participants:
@@ -136,7 +136,7 @@ biblical_events:
       - GEN.6.5-8.21.KJV
   - id: NOAH_BUILDS_ARK
     name: Noah Builds the Ark
-    date: "~2469-2349 BC"
+    date: "~2423-2303 BC"
     date_source: "Traditional chronology - 120 year construction period (Gen 6:3)"
     location: EARTH
     description: "Noah obeys God's command to build an ark to save his family and animals"
@@ -152,7 +152,7 @@ biblical_events:
       - GEN.6.14-22.KJV
   - id: RAINBOW_COVENANT
     name: God's Covenant with Noah
-    date: "~2347 BC"
+    date: "~2301 BC"
     date_source: "Genesis 8:13-9:17 - after Noah left the ark, the year after the flood began"
     location: MOUNT_ARARAT
     description: "God establishes a covenant with Noah, promising never to destroy the earth by flood again"
@@ -171,8 +171,8 @@ biblical_events:
   # Post-Flood Events
   - id: TOWER_OF_BABEL
     name: Tower of Babel
-    date: "~2247 BC"
-    date_source: "Ussher's Chronology - calculated from post-flood genealogies"
+    date: "~2201 BC"
+    date_source: "Genesis genealogies - calculated from post-flood genealogies"
     location: BABYLON
     description: "Humanity attempts to build a tower to reach heaven; God confuses their language and scatters them"
     participants:
@@ -183,8 +183,8 @@ biblical_events:
       - GEN.11.1-9.KJV
   - id: CALL_OF_ABRAHAM
     name: Call of Abraham
-    date: "~2091 BC"
-    date_source: "Traditional chronology - Abraham was 75 years old (Gen 12:4)"
+    date: "~1875 BC"
+    date_source: "Genesis 12:4 - Abraham was 75. The 430 years to the Exodus begin here (Exodus 12:40, Galatians 3:17)"
     location: UR_OF_CHALDEES
     description: "God calls Abram to leave his country and go to a land He will show him"
     participants:
@@ -197,8 +197,8 @@ biblical_events:
       - GEN.12.1-3.KJV
   - id: ABRAHAM_ENTERS_CANAAN
     name: Abraham Enters Canaan
-    date: "~2091 BC"
-    date_source: "Traditional chronology - same year as Abraham's call"
+    date: "~1875 BC"
+    date_source: "Genesis 12:4-5 - the same year as Abraham's call, when he was 75"
     location: CANAAN
     description: "Abraham arrives in the promised land and builds an altar to the Lord"
     participants:
@@ -215,8 +215,8 @@ biblical_events:
       - GEN.12.4-7.KJV
   - id: COVENANT_WITH_ABRAHAM
     name: God's Covenant with Abraham
-    date: "1876 BC"
-    date_source: "Calculated from Exodus 12:40 - 430 years before the Exodus (1446 BC)"
+    date: "~1866 BC"
+    date_source: "Genesis 15-16 - after Lot's rescue, and before Hagar was given to Abram ten years after he came to Canaan (Gen 16:3)"
     location: CANAAN
     description: "God makes a covenant with Abraham, promising to make him a great nation and that his descendants would leave Egypt after 430 years"
     participants:
@@ -232,8 +232,8 @@ biblical_events:
       - EXO.12.40.KJV
   - id: ABRAHAM_NAME_CHANGE
     name: Abraham's Name Changed
-    date: "~2067 BC"
-    date_source: "Traditional chronology - Abraham was 99 years old (Gen 17:1)"
+    date: "~1851 BC"
+    date_source: "Counted from Abraham's birth (1950 BC) - Abraham was 99 years old (Gen 17:1)"
     location: CANAAN
     description: "God changes Abram's name to Abraham and gives circumcision as the sign of His covenant"
     participants:
@@ -247,8 +247,8 @@ biblical_events:
       - GEN.17.1-27.KJV
   - id: SODOM_GOMORRAH_DESTROYED
     name: Destruction of Sodom and Gomorrah
-    date: "~2067 BC"
-    date_source: "Traditional chronology - shortly before Isaac's birth"
+    date: "~1851 BC"
+    date_source: "Counted from Abraham's birth (1950 BC) - shortly before Isaac's birth"
     location: SODOM_AND_GOMORRAH
     description: "God destroys the cities of Sodom and Gomorrah for their wickedness"
     participants:
@@ -263,8 +263,8 @@ biblical_events:
       - GEN.19.1-29.KJV
   - id: BIRTH_OF_ISAAC
     name: Birth of Isaac
-    date: "~2066 BC"
-    date_source: "Traditional chronology - Abraham was 100 years old (Gen 21:5)"
+    date: "~1850 BC"
+    date_source: "Counted from Abraham's birth (1950 BC) - Abraham was 100 years old (Gen 21:5)"
     location: CANAAN
     description: "Sarah gives birth to Isaac in her old age, fulfilling God's promise"
     participants:
@@ -280,8 +280,8 @@ biblical_events:
       - GEN.21.1-7.KJV
   - id: SACRIFICE_OF_ISAAC
     name: Sacrifice of Isaac
-    date: "~2041 BC"
-    date_source: "Traditional chronology - Isaac was a young man"
+    date: "~1825 BC"
+    date_source: "Counted from Abraham's birth (1950 BC) - Isaac was a young man"
     location: MOUNT_MORIAH
     description: "God tests Abraham by commanding him to sacrifice Isaac; provides a ram instead"
     participants:
@@ -296,7 +296,7 @@ biblical_events:
       - GEN.22.1-19.KJV
   - id: DEATH_OF_SARAH
     name: Death of Sarah
-    date: "~2029 BC"
+    date: "~1813 BC"
     date_source: "Biblical record - Sarah lived 127 years (Gen 23:1)"
     location: HEBRON
     description: "Sarah dies at age 127; Abraham purchases a burial place in the cave of Machpelah"
@@ -312,8 +312,8 @@ biblical_events:
       - GEN.23.1-20.KJV
   - id: ISAAC_MARRIES_REBEKAH
     name: Isaac Marries Rebekah
-    date: "~2026 BC"
-    date_source: "Traditional chronology - Isaac was 40 years old (Gen 25:20)"
+    date: "~1810 BC"
+    date_source: "Counted from Abraham's birth (1950 BC) - Isaac was 40 years old (Gen 25:20)"
     location: CANAAN
     description: "Abraham's servant finds Rebekah to be Isaac's wife"
     participants:
@@ -328,8 +328,8 @@ biblical_events:
       - GEN.24.1-67.KJV
   - id: BIRTH_OF_JACOB_ESAU
     name: Birth of Jacob and Esau
-    date: "~2006 BC"
-    date_source: "Traditional chronology - Isaac was 60 years old (Gen 25:26)"
+    date: "~1790 BC"
+    date_source: "Counted from Abraham's birth (1950 BC) - Isaac was 60 years old (Gen 25:26)"
     location: CANAAN
     description: "Isaac and Rebekah have twin sons: Esau and Jacob"
     participants:
@@ -345,8 +345,8 @@ biblical_events:
       - GEN.25.19-26.KJV
   - id: ESAU_SELLS_BIRTHRIGHT
     name: Esau Sells His Birthright
-    date: "~1980 BC"
-    date_source: "Traditional chronology - when the brothers were young men"
+    date: "~1764 BC"
+    date_source: "Counted from Abraham's birth (1950 BC) - when the brothers were young men"
     location: CANAAN
     description: "Esau sells his birthright to Jacob for a meal of lentils"
     participants:
@@ -359,8 +359,8 @@ biblical_events:
       - GEN.25.29-34.KJV
   - id: JACOB_DECEIVES_ISAAC
     name: Jacob Deceives Isaac
-    date: "~1929 BC"
-    date_source: "Traditional chronology - Jacob was 77 years old"
+    date: "~1713 BC"
+    date_source: "Counted from Abraham's birth (1950 BC) - Jacob was 77 years old"
     location: CANAAN
     description: "Jacob, with Rebekah's help, deceives Isaac and steals Esau's blessing"
     participants:
@@ -376,8 +376,8 @@ biblical_events:
       - GEN.27.1-45.KJV
   - id: JACOBS_LADDER
     name: Jacob's Ladder
-    date: "~1929 BC"
-    date_source: "Traditional chronology - during Jacob's flight to Haran"
+    date: "~1713 BC"
+    date_source: "Counted from Abraham's birth (1950 BC) - during Jacob's flight to Haran"
     location: BETHEL
     description: "Jacob dreams of a ladder reaching to heaven with angels ascending and descending"
     participants:
@@ -391,8 +391,8 @@ biblical_events:
       - GEN.28.10-22.KJV
   - id: JACOB_MEETS_RACHEL
     name: Jacob Meets Rachel
-    date: "~1929 BC"
-    date_source: "Traditional chronology - upon arrival in Haran"
+    date: "~1713 BC"
+    date_source: "Counted from Abraham's birth (1950 BC) - upon arrival in Haran"
     location: HARAN
     description: "Jacob arrives in Haran and meets Rachel at the well"
     participants:
@@ -406,8 +406,8 @@ biblical_events:
       - GEN.29.1-14.KJV
   - id: JACOB_MARRIES_LEAH_RACHEL
     name: Jacob Marries Leah and Rachel
-    date: "~1922 BC"
-    date_source: "Traditional chronology - after seven years of service"
+    date: "~1706 BC"
+    date_source: "Counted from Abraham's birth (1950 BC) - after seven years of service"
     location: HARAN
     description: "Jacob works 14 years for Laban to marry both Leah and Rachel"
     participants:
@@ -421,7 +421,7 @@ biblical_events:
       - GEN.29.15-30.KJV
   - id: BIRTH_OF_TWELVE_SONS
     name: Birth of Jacob's Twelve Sons
-    date: "~1922-1909 BC"
+    date: "~1706-1693 BC"
     date_source: "Biblical genealogy - during Jacob's years in Haran and return to Canaan"
     location: HARAN
     description: "Jacob's twelve sons are born, who become the fathers of the twelve tribes of Israel"
@@ -451,8 +451,8 @@ biblical_events:
       - GEN.35.16-18.KJV
   - id: JACOB_WRESTLES_ANGEL
     name: Jacob Wrestles with the Angel
-    date: "~1909 BC"
-    date_source: "Traditional chronology - during Jacob's return to Canaan"
+    date: "~1693 BC"
+    date_source: "Counted from Abraham's birth (1950 BC) - during Jacob's return to Canaan"
     location: PENIEL
     description: "Jacob wrestles with an angel all night and his name is changed to Israel"
     participants:
@@ -464,8 +464,8 @@ biblical_events:
       - GEN.32.22-32.KJV
   - id: JOSEPH_SOLD_INTO_SLAVERY
     name: Joseph Sold into Slavery
-    date: "~1898 BC"
-    date_source: "Traditional chronology - Joseph was 17 years old (Gen 37:2)"
+    date: "~1682 BC"
+    date_source: "Counted from Abraham's birth (1950 BC) - Joseph was 17 years old (Gen 37:2)"
     location: DOTHAN
     description: "Joseph's brothers sell him to Ishmaelite traders who take him to Egypt"
     participants:
@@ -487,7 +487,7 @@ biblical_events:
       - GEN.37.12-36.KJV
   - id: JOSEPH_IN_PRISON
     name: Joseph Imprisoned in Egypt
-    date: "~1888 BC"
+    date: "~1672 BC"
     location: EGYPT
     description: "Joseph is falsely accused by Potiphar's wife and imprisoned"
     participants:
@@ -498,7 +498,7 @@ biblical_events:
       - GEN.39.1-23.KJV
   - id: JOSEPH_INTERPRETS_DREAMS
     name: Joseph Interprets Pharaoh's Dreams
-    date: "~1885 BC"
+    date: "~1669 BC"
     location: EGYPT
     description: "Joseph interprets Pharaoh's dreams about seven years of plenty followed by seven years of famine"
     participants:
@@ -510,7 +510,7 @@ biblical_events:
       - GEN.41.1-57.KJV
   - id: JOSEPH_BECOMES_RULER
     name: Joseph Becomes Ruler of Egypt
-    date: "~1885 BC"
+    date: "~1669 BC"
     location: EGYPT
     description: "Pharaoh makes Joseph ruler over all Egypt to prepare for the coming famine"
     participants:
@@ -521,7 +521,7 @@ biblical_events:
       - GEN.41.37-57.KJV
   - id: JACOB_FAMILY_TO_EGYPT
     name: Jacob's Family Moves to Egypt
-    date: "~1876 BC"
+    date: "~1660 BC"
     location: EGYPT
     description: "Jacob and his entire family move to Egypt during the famine"
     participants:
@@ -545,7 +545,7 @@ biblical_events:
       - GEN.46.1-47.12.KJV
   - id: DEATH_OF_JACOB
     name: Death of Jacob
-    date: "~1859 BC"
+    date: "~1643 BC"
     location: EGYPT
     description: "Jacob blesses his sons and dies in Egypt at age 147"
     participants:
@@ -558,7 +558,7 @@ biblical_events:
       - GEN.49.1-50.14.KJV
   - id: DEATH_OF_JOSEPH
     name: Death of Joseph
-    date: "~1805 BC"
+    date: "~1589 BC"
     location: EGYPT
     description: "Joseph dies in Egypt at age 110, making his brothers promise to carry his bones to the promised land"
     participants:
@@ -574,8 +574,8 @@ biblical_events:
   # Egyptian Bondage and Exodus
   - id: ISRAELITES_ENSLAVED
     name: Israelites Enslaved in Egypt
-    date: "~1804-1446 BC"
-    date_source: "Ends with the Exodus (1446 BC). The new pharaoh may have come to power later, about 1580 BC"
+    date: "~1588-1445 BC"
+    date_source: "From Joseph's death (about 1589 BC) to the Exodus (1445 BC). Israel was in Egypt 215 years, half of the 430 counted from Abraham's call"
     location: EGYPT
     description: "A new pharaoh arises who doesn't know Joseph, and the Israelites are enslaved"
     participants: []
@@ -585,8 +585,8 @@ biblical_events:
       - EXO.1.8-14.KJV
   - id: BIRTH_OF_MOSES
     name: Birth of Moses
-    date: "~1526 BC"
-    date_source: "Exodus 7:7 - Moses was 80 at the Exodus (1446 BC)"
+    date: "~1525 BC"
+    date_source: "Exodus 7:7 - Moses was 80 at the Exodus (1445 BC)"
     location: EGYPT
     description: "Moses' mother hides him from Pharaoh's decree in a basket by the river, where Pharaoh's daughter finds him"
     participants:
@@ -602,8 +602,8 @@ biblical_events:
       - EXO.2.1-10.KJV
   - id: BURNING_BUSH
     name: The Burning Bush
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: MOUNT_HOREB
     description: "God appears to Moses in a burning bush and calls him to deliver Israel from Egypt"
     participants:
@@ -616,8 +616,8 @@ biblical_events:
       - EXO.3.1-4.17.KJV
   - id: MOSES_RETURNS_EGYPT
     name: Moses Returns to Egypt
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: EGYPT
     description: "Moses returns to Egypt with Aaron to demand that Pharaoh let the Israelites go"
     participants:
@@ -630,8 +630,8 @@ biblical_events:
       - EXO.4.18-31.KJV
   - id: TEN_PLAGUES
     name: The Ten Plagues of Egypt
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: EGYPT
     description: "God sends ten plagues upon Egypt to convince Pharaoh to release the Israelites"
     participants:
@@ -646,8 +646,8 @@ biblical_events:
       - EXO.7.14-12.30.KJV
   - id: PASSOVER
     name: The First Passover
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: EGYPT
     description: "God institutes the Passover and the angel of death passes over houses marked with lamb's blood"
     participants:
@@ -663,10 +663,10 @@ biblical_events:
       - EXO.12.1-30.KJV
   - id: THE_EXODUS
     name: The Exodus from Egypt
-    date: "1446 BC"
-    date_source: "Calculated from 1 Kings 6:1 - 480 years before Solomon's temple (966 BC)"
+    date: "1445 BC"
+    date_source: "Exodus 12:40, Galatians 3:17 - 430 years after Abraham's call (1875 BC); 1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after it"
     location: EGYPT
-    description: "The Israelites leave Egypt after 430 years from God's covenant with Abraham (1876-1446 BC)"
+    description: "The Israelites leave Egypt 430 years after God's promise to Abraham (1875-1445 BC)"
     participants:
       - MOSES
       - AARON
@@ -680,8 +680,8 @@ biblical_events:
       - 1KI.6.1.KJV
   - id: RED_SEA_CROSSING
     name: Crossing the Red Sea
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: RED_SEA
     description: "God parts the Red Sea allowing the Israelites to cross on dry ground; Egyptian army is destroyed"
     participants:
@@ -696,8 +696,8 @@ biblical_events:
       - EXO.14.1-31.KJV
   - id: MANNA_FROM_HEAVEN
     name: Manna from Heaven
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: WILDERNESS_OF_SIN
     description: "God provides manna and quails to feed the Israelites in the wilderness"
     participants:
@@ -712,8 +712,8 @@ biblical_events:
       - EXO.16.1-36.KJV
   - id: WATER_FROM_ROCK
     name: Water from the Rock
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: REPHIDIM
     description: "Moses strikes the rock and water flows out to give drink to the people"
     participants:
@@ -727,8 +727,8 @@ biblical_events:
       - EXO.17.1-7.KJV
   - id: GOLDEN_CALF
     name: The Golden Calf
-    date: "~1446 BC"
-    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1446 BC)"
+    date: "~1445 BC"
+    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1445 BC)"
     location: MOUNT_SINAI
     description: "While Moses is on the mountain, the people make a golden calf to worship"
     participants:
@@ -741,7 +741,7 @@ biblical_events:
       - EXO.32.1-35.KJV
   - id: TABERNACLE_BUILT
     name: The Tabernacle Built
-    date: "~1445 BC"
+    date: "~1444 BC"
     date_source: "Exodus 40:17 - set up in the first month of the second year"
     location: WILDERNESS
     description: "The Israelites build the tabernacle according to God's specifications"
@@ -756,7 +756,7 @@ biblical_events:
       - EXO.35.1-40.38.KJV
   - id: SPIES_SENT_TO_CANAAN
     name: Twelve Spies Sent to Canaan
-    date: "~1445 BC"
+    date: "~1444 BC"
     date_source: "Numbers 10:11, 13:1-3 - sent in the second year, after leaving Sinai"
     location: KADESH_BARNEA
     description: "Twelve spies are sent to scout the promised land; only Joshua and Caleb give a good report"
@@ -772,8 +772,8 @@ biblical_events:
       - NUM.13.1-14.45.KJV
   - id: FORTY_YEARS_WILDERNESS
     name: Forty Years in the Wilderness
-    date: "~1446-1406 BC"
-    date_source: "Numbers 14:33, Joshua 5:6 - forty years, from the Exodus (1446 BC)"
+    date: "~1445-1405 BC"
+    date_source: "Numbers 14:33, Joshua 5:6 - forty years, from the Exodus (1445 BC)"
     location: WILDERNESS
     description: "Because of unbelief, Israel wanders in the wilderness for 40 years"
     participants:
@@ -787,8 +787,8 @@ biblical_events:
       - NUM.14.26-35.KJV
   - id: DEATH_OF_AARON
     name: Death of Aaron
-    date: "~1407 BC"
-    date_source: "Numbers 33:38 - in the fortieth year after the Exodus (1446 BC)"
+    date: "~1406 BC"
+    date_source: "Numbers 33:38 - in the fortieth year after the Exodus (1445 BC)"
     location: MOUNT_HOR
     description: "Aaron dies on Mount Hor at age 123; Eleazar becomes high priest"
     participants:
@@ -803,7 +803,7 @@ biblical_events:
       - NUM.20.22-29.KJV
   - id: BRONZE_SERPENT
     name: The Bronze Serpent
-    date: "~1407 BC"
+    date: "~1406 BC"
     date_source: "Numbers 21:4 - soon after Aaron's death"
     location: WILDERNESS
     description: "God sends fiery serpents; Moses makes a bronze serpent for healing"
@@ -818,7 +818,7 @@ biblical_events:
       - NUM.21.4-9.KJV
   - id: DEATH_OF_MOSES
     name: Death of Moses
-    date: "~1406 BC"
+    date: "~1405 BC"
     date_source: "Deuteronomy 1:3, 34:7 - the end of the fortieth year, when Moses was 120"
     location: MOUNT_NEBO
     description: "Moses dies on Mount Nebo at age 120 after viewing the promised land"
@@ -836,7 +836,7 @@ biblical_events:
   # Conquest of Canaan
   - id: JOSHUA_BECOMES_LEADER
     name: Joshua Becomes Leader
-    date: "~1406 BC"
+    date: "~1405 BC"
     date_source: "Deuteronomy 1:3, 34:7 - the end of the fortieth year, when Moses was 120"
     location: PLAINS_OF_MOAB
     description: "Joshua is commissioned as Moses' successor to lead Israel into the promised land"
@@ -853,7 +853,7 @@ biblical_events:
       - JOS.1.1-9.KJV
   - id: CROSSING_JORDAN
     name: Crossing the Jordan River
-    date: "~1406 BC"
+    date: "~1405 BC"
     date_source: "Joshua 4:19, 5:6 - after forty years in the wilderness"
     location: JORDAN_RIVER
     description: "God parts the Jordan River and Israel crosses into the promised land"
@@ -868,7 +868,7 @@ biblical_events:
       - JOS.3.1-4.24.KJV
   - id: FALL_OF_JERICHO
     name: Fall of Jericho
-    date: "~1406 BC"
+    date: "~1405 BC"
     date_source: "Joshua 4:19, 5:6 - after forty years in the wilderness"
     location: JERICHO
     description: "The walls of Jericho fall after Israel marches around the city for seven days"
@@ -881,7 +881,7 @@ biblical_events:
       - JOS.6.1-27.KJV
   - id: SIN_OF_ACHAN
     name: Sin of Achan
-    date: "~1406 BC"
+    date: "~1405 BC"
     date_source: "Joshua 4:19, 5:6 - after forty years in the wilderness"
     location: AI
     description: "Israel is defeated at Ai because of Achan's sin in taking forbidden items from Jericho"
@@ -896,8 +896,8 @@ biblical_events:
       - JOS.7.1-26.KJV
   - id: CONQUEST_OF_CANAAN
     name: Conquest of Canaan
-    date: "~1406-1399 BC"
-    date_source: "Joshua 14:7-10 - Caleb speaks 45 years after the spies were sent (1445 BC)"
+    date: "~1405-1398 BC"
+    date_source: "Joshua 14:7-10 - Caleb speaks 45 years after the spies were sent (1444 BC)"
     location: CANAAN
     description: "Joshua leads Israel in conquering the promised land"
     participants:
@@ -911,7 +911,7 @@ biblical_events:
       - JOS.21.43-45.KJV
   - id: DEATH_OF_JOSHUA
     name: Death of Joshua
-    date: "~1382 BC"
+    date: "~1381 BC"
     date_source: "Estimate - the Bible gives his age (110, Joshua 24:29) but no year. Moved with the conquest."
     location: CANAAN
     description: "Joshua dies at age 110 after leading Israel to conquer most of the promised land"
@@ -928,7 +928,7 @@ biblical_events:
   # Period of Judges
   - id: PERIOD_OF_JUDGES_BEGINS
     name: Period of Judges Begins
-    date: "~1382-1050 BC"
+    date: "~1381-1050 BC"
     date_source: "From Joshua's death (Judges 2:8-11) to Saul becoming king"
     location: CANAAN
     description: "Israel enters a cycle of sin, oppression, crying out to God, and deliverance through judges"
@@ -1472,7 +1472,7 @@ biblical_events:
       - 2KI.17.1-23.KJV
   - id: HEZEKIAH_REFORMS
     name: Hezekiah's Reforms
-    date: "~715 BC"
+    date: "~716 BC"
     location: JERUSALEM
     description: "King Hezekiah destroys idols and restores proper worship in Judah"
     participants:
@@ -1640,7 +1640,7 @@ biblical_events:
       - EZR.6.13-22.KJV
   - id: EZRA_RETURNS
     name: Ezra Returns to Jerusalem
-    date: "~458 BC"
+    date: "~457 BC"
     location: JERUSALEM
     description: "Ezra the scribe leads a second group of exiles back to Jerusalem"
     participants:
@@ -1801,7 +1801,7 @@ biblical_events:
       - LUK.2.41-52.KJV
   - id: JOHN_BAPTIZES_JESUS
     name: Baptism of Jesus
-    date: "~26 AD"
+    date: "~27 AD"
     location: JORDAN_RIVER
     description: "John baptizes Jesus; the Holy Spirit descends and the Father speaks from heaven"
     participants:
@@ -1819,7 +1819,7 @@ biblical_events:
       - MAT.3.13-17.KJV
   - id: TEMPTATION_OF_JESUS
     name: Temptation of Jesus
-    date: "~26 AD"
+    date: "~27 AD"
     location: WILDERNESS
     description: "Jesus is tempted by Satan in the wilderness for 40 days but does not sin"
     participants:
@@ -1836,7 +1836,7 @@ biblical_events:
       - MAT.4.1-11.KJV
   - id: JESUS_CALLS_DISCIPLES
     name: Jesus Calls His Disciples
-    date: "~26-27 AD"
+    date: "~27-28 AD"
     location: GALILEE
     description: "Jesus calls Peter, Andrew, James and John from their fishing nets, and later names twelve apostles"
     participants:
@@ -1867,7 +1867,7 @@ biblical_events:
       - MAT.10.1-4.KJV
   - id: SERMON_ON_MOUNT
     name: Sermon on the Mount
-    date: "~27 AD"
+    date: "~28 AD"
     location: GALILEE
     description: "Jesus preaches the Sermon on the Mount, including the Beatitudes and Lord's Prayer"
     participants:
@@ -1883,7 +1883,7 @@ biblical_events:
       - MAT.5.1-7.29.KJV
   - id: JESUS_TRANSFIGURED
     name: Transfiguration of Jesus
-    date: "~29 AD"
+    date: "~30 AD"
     location: MOUNT_OF_TRANSFIGURATION
     description: "Jesus is transfigured before Peter, James, and John; Moses and Elijah appear"
     participants:
@@ -1905,7 +1905,7 @@ biblical_events:
       - MAT.17.1-13.KJV
   - id: TRIUMPHAL_ENTRY
     name: Triumphal Entry into Jerusalem
-    date: "~30 AD"
+    date: "~31 AD"
     location: JERUSALEM
     description: "Jesus enters Jerusalem riding on a donkey while crowds shout 'Hosanna'"
     participants:
@@ -1920,7 +1920,7 @@ biblical_events:
       - MAT.21.1-11.KJV
   - id: CLEANSING_TEMPLE
     name: Cleansing of the Temple
-    date: "~30 AD"
+    date: "~31 AD"
     location: JERUSALEM
     description: "Jesus drives out the money changers from the temple"
     participants:
@@ -1938,7 +1938,7 @@ biblical_events:
       - MAT.21.12-17.KJV
   - id: LAST_SUPPER
     name: The Last Supper
-    date: "~30 AD"
+    date: "~31 AD"
     location: JERUSALEM
     description: "Jesus institutes the Lord's Supper and washes His disciples' feet"
     participants:
@@ -1968,7 +1968,7 @@ biblical_events:
       - JHN.13.1-30.KJV
   - id: GETHSEMANE
     name: Prayer in Gethsemane
-    date: "~30 AD"
+    date: "~31 AD"
     location: GETHSEMANE
     description: "Jesus prays in agony in the Garden of Gethsemane before His crucifixion"
     participants:
@@ -1987,7 +1987,7 @@ biblical_events:
       - MAT.26.36-46.KJV
   - id: BETRAYAL_AND_ARREST
     name: Betrayal and Arrest of Jesus
-    date: "~30 AD"
+    date: "~31 AD"
     location: GETHSEMANE
     description: "Judas betrays Jesus with a kiss; Jesus is arrested"
     participants:
@@ -2005,7 +2005,7 @@ biblical_events:
       - MAT.26.47-56.KJV
   - id: CRUCIFIXION
     name: Crucifixion of Jesus
-    date: "~30 AD"
+    date: "31 AD"
     location: GOLGOTHA
     description: "Jesus is crucified between two thieves and dies for the sins of the world"
     participants:
@@ -2029,7 +2029,7 @@ biblical_events:
       - JHN.19.17-37.KJV
   - id: RESURRECTION
     name: Resurrection of Jesus
-    date: "~30 AD"
+    date: "~31 AD"
     location: JERUSALEM
     description: "Jesus rises from the dead on the third day, conquering sin and death"
     participants:
@@ -2051,7 +2051,7 @@ biblical_events:
       - JHN.20.1-31.KJV
   - id: ROAD_TO_EMMAUS
     name: Road to Emmaus
-    date: "~30 AD"
+    date: "~31 AD"
     location: EMMAUS
     description: "Jesus appears to two disciples on the road to Emmaus"
     participants:
@@ -2067,7 +2067,7 @@ biblical_events:
       - LUK.24.13-35.KJV
   - id: GREAT_COMMISSION
     name: The Great Commission
-    date: "~30 AD"
+    date: "~31 AD"
     location: GALILEE
     description: "Jesus commands His disciples to make disciples of all nations"
     participants:
@@ -2095,7 +2095,7 @@ biblical_events:
       - MAT.28.16-20.KJV
   - id: ASCENSION
     name: Ascension of Jesus
-    date: "~30 AD"
+    date: "~31 AD"
     location: MOUNT_OF_OLIVES
     description: "Jesus ascends to heaven forty days after His resurrection"
     participants:
@@ -2124,7 +2124,7 @@ biblical_events:
       - ACT.1.1-11.KJV
   - id: PENTECOST
     name: Day of Pentecost
-    date: "~30 AD"
+    date: "~31 AD"
     location: JERUSALEM
     description: "The Holy Spirit comes upon the disciples; Peter preaches and 3,000 are saved"
     participants:
@@ -2286,7 +2286,7 @@ biblical_events:
   # Additional Old Testament Events
   - id: CAIN_BUILDS_CITY
     name: Cain Builds First City
-    date: "~3800 BC"
+    date: "~3754 BC"
     location: EARTH
     description: "Cain builds the first city and names it after his son Enoch"
     participants:
@@ -2298,7 +2298,7 @@ biblical_events:
       - GEN.4.17.KJV
   - id: SONS_OF_GOD_MARRY
     name: Sons of God Marry Daughters of Men
-    date: "~3000 BC"
+    date: "~2954 BC"
     location: EARTH
     description: "The sons of God take wives from the daughters of men, leading to corruption"
     participants:
@@ -2310,7 +2310,7 @@ biblical_events:
       - GEN.6.1-4.KJV
   - id: GOD_GRIEVES
     name: God Grieves Over Man's Wickedness
-    date: "~2469 BC"
+    date: "~2423 BC"
     date_source: "Genesis 6:5-14 - before Noah was told to build the ark"
     location: EARTH
     description: "God sees the wickedness of man and grieves that He made man on earth"
@@ -2323,7 +2323,7 @@ biblical_events:
       - GEN.6.5-7.KJV
   - id: NOAH_ANIMALS_ENTER_ARK
     name: Animals Enter the Ark
-    date: "~2348 BC"
+    date: "~2302 BC"
     location: EARTH
     description: "God brings animals to Noah and they enter the ark two by two and seven by seven"
     participants:
@@ -2337,7 +2337,7 @@ biblical_events:
       - GEN.7.1-16.KJV
   - id: FLOOD_WATERS_RECEDE
     name: Flood Waters Recede
-    date: "~2347 BC"
+    date: "~2301 BC"
     location: MOUNT_ARARAT
     description: "The flood waters recede and the ark rests on Mount Ararat"
     participants:
@@ -2350,7 +2350,7 @@ biblical_events:
       - GEN.8.1-4.KJV
   - id: NOAH_SENDS_DOVE
     name: Noah Sends Out the Dove
-    date: "~2347 BC"
+    date: "~2301 BC"
     location: MOUNT_ARARAT
     description: "Noah sends out a dove to see if the waters have receded from the earth"
     participants:
@@ -2363,7 +2363,7 @@ biblical_events:
       - GEN.8.8-12.KJV
   - id: NOAH_ALTAR
     name: Noah Builds an Altar
-    date: "~2347 BC"
+    date: "~2301 BC"
     location: MOUNT_ARARAT
     description: "Noah builds an altar and offers burnt offerings to the Lord"
     participants:
@@ -2379,7 +2379,7 @@ biblical_events:
       - GEN.8.20-22.KJV
   - id: NOAH_DRUNK
     name: Noah's Drunkenness
-    date: "~2340 BC"
+    date: "~2294 BC"
     location: CANAAN
     description: "Noah becomes drunk and Ham sees his nakedness, leading to a curse on Canaan"
     participants:
@@ -2396,7 +2396,7 @@ biblical_events:
       - GEN.9.20-27.KJV
   - id: ABRAHAM_EGYPT
     name: Abraham Goes to Egypt
-    date: "~2085 BC"
+    date: "~1869 BC"
     location: EGYPT
     description: "Abraham goes to Egypt due to famine and tells them Sarah is his sister"
     participants:
@@ -2409,7 +2409,7 @@ biblical_events:
       - GEN.12.10-20.KJV
   - id: ABRAHAM_LOT_SEPARATE
     name: Abraham and Lot Separate
-    date: "~2083 BC"
+    date: "~1867 BC"
     location: CANAAN
     description: "Abraham and Lot separate due to strife between their herdsmen"
     participants:
@@ -2422,7 +2422,7 @@ biblical_events:
       - GEN.13.1-18.KJV
   - id: ABRAHAM_RESCUES_LOT
     name: Abraham Rescues Lot
-    date: "~2082 BC"
+    date: "~1866 BC"
     location: CANAAN
     description: "Abraham rescues Lot from the kings who captured him in battle"
     participants:
@@ -2438,7 +2438,7 @@ biblical_events:
       - GEN.14.1-16.KJV
   - id: MELCHIZEDEK_BLESSES
     name: Melchizedek Blesses Abraham
-    date: "~2082 BC"
+    date: "~1866 BC"
     location: JERUSALEM
     description: "Melchizedek, king of Salem and priest of God, blesses Abraham"
     participants:
@@ -2452,7 +2452,7 @@ biblical_events:
       - GEN.14.17-24.KJV
   - id: HAGAR_FLEES
     name: Hagar Flees from Sarah
-    date: "~2080 BC"
+    date: "~1864 BC"
     location: WILDERNESS
     description: "Hagar flees from Sarah's harsh treatment and encounters an angel"
     participants:
@@ -2465,7 +2465,7 @@ biblical_events:
       - GEN.16.1-16.KJV
   - id: BIRTH_OF_ISHMAEL
     name: Birth of Ishmael
-    date: "~2080 BC"
+    date: "~1864 BC"
     location: CANAAN
     description: "Hagar gives birth to Ishmael when Abraham is 86 years old"
     participants:
@@ -2480,7 +2480,7 @@ biblical_events:
       - GEN.16.15-16.KJV
   - id: THREE_VISITORS
     name: Three Visitors Promise Isaac
-    date: "~2067 BC"
+    date: "~1851 BC"
     location: HEBRON
     description: "Three visitors promise Abraham that Sarah will have a son within a year"
     participants:
@@ -2495,7 +2495,7 @@ biblical_events:
       - GEN.18.1-15.KJV
   - id: ABRAHAM_INTERCEDES
     name: Abraham Intercedes for Sodom
-    date: "~2067 BC"
+    date: "~1851 BC"
     location: HEBRON
     description: "Abraham intercedes with God for the righteous in Sodom and Gomorrah"
     participants:
@@ -2508,7 +2508,7 @@ biblical_events:
       - GEN.18.16-33.KJV
   - id: ANGELS_VISIT_LOT
     name: Angels Visit Lot
-    date: "~2067 BC"
+    date: "~1851 BC"
     location: SODOM_AND_GOMORRAH
     description: "Two angels visit Lot in Sodom to warn him of the coming destruction"
     participants:
@@ -2522,7 +2522,7 @@ biblical_events:
       - GEN.19.1-14.KJV
   - id: LOTS_WIFE_SALT
     name: Lot's Wife Becomes Salt
-    date: "~2067 BC"
+    date: "~1851 BC"
     location: SODOM_AND_GOMORRAH
     description: "Lot's wife looks back at the burning cities and becomes a pillar of salt"
     participants:
@@ -2533,7 +2533,7 @@ biblical_events:
       - GEN.19.15-26.KJV
   - id: ABRAHAM_ABIMELECH
     name: Abraham and Abimelech
-    date: "~2066 BC"
+    date: "~1850 BC"
     location: GERAR
     description: "Abraham tells Abimelech that Sarah is his sister; God protects Sarah"
     participants:
@@ -2546,7 +2546,7 @@ biblical_events:
       - GEN.20.1-18.KJV
   - id: HAGAR_ISHMAEL_EXPELLED
     name: Hagar and Ishmael Expelled
-    date: "~2063 BC"
+    date: "~1847 BC"
     location: WILDERNESS
     description: "Sarah demands that Abraham send away Hagar and Ishmael"
     participants:
@@ -2561,7 +2561,7 @@ biblical_events:
       - GEN.21.8-21.KJV
   - id: ABRAHAM_COVENANT_ABIMELECH
     name: Abraham's Covenant with Abimelech
-    date: "~2063 BC"
+    date: "~1847 BC"
     location: BEERSHEBA
     description: "Abraham makes a covenant with Abimelech over the well at Beersheba"
     participants:
@@ -2574,7 +2574,7 @@ biblical_events:
       - GEN.21.22-34.KJV
   - id: ISAAC_WELLS
     name: Isaac Digs Wells
-    date: "~1990 BC"
+    date: "~1774 BC"
     location: GERAR
     description: "Isaac digs wells in the valley of Gerar and has disputes with the Philistines"
     participants:
@@ -2585,7 +2585,7 @@ biblical_events:
       - GEN.26.12-33.KJV
   - id: ESAU_MARRIAGES
     name: Esau's Marriages
-    date: "~1966 BC"
+    date: "~1750 BC"
     location: CANAAN
     description: "Esau marries Hittite women, causing grief to Isaac and Rebekah"
     participants:
@@ -2599,7 +2599,7 @@ biblical_events:
       - GEN.26.34-35.KJV
   - id: JACOB_FLEES_ESAU
     name: Jacob Flees from Esau
-    date: "~1929 BC"
+    date: "~1713 BC"
     location: CANAAN
     description: "Jacob flees to Haran to escape Esau's anger over the stolen blessing"
     participants:
@@ -2614,7 +2614,7 @@ biblical_events:
       - GEN.27.41-28.5.KJV
   - id: JACOB_SERVES_LABAN
     name: Jacob Serves Laban
-    date: "~1922-1909 BC"
+    date: "~1706-1693 BC"
     location: HARAN
     description: "Jacob serves Laban for 20 years, 14 years for his wives and 6 for cattle"
     participants:
@@ -2626,7 +2626,7 @@ biblical_events:
       - GEN.29.15-30.43.KJV
   - id: RACHEL_STEALS_IDOLS
     name: Rachel Steals Household Gods
-    date: "~1909 BC"
+    date: "~1693 BC"
     location: HARAN
     description: "Rachel steals her father's household gods when Jacob's family leaves"
     participants:
@@ -2640,7 +2640,7 @@ biblical_events:
       - GEN.31.14-35.KJV
   - id: LABAN_PURSUES_JACOB
     name: Laban Pursues Jacob
-    date: "~1909 BC"
+    date: "~1693 BC"
     location: GILEAD
     description: "Laban pursues Jacob for seven days but God warns him in a dream"
     participants:
@@ -2655,7 +2655,7 @@ biblical_events:
       - GEN.31.22-42.KJV
   - id: JACOB_ESAU_RECONCILE
     name: Jacob and Esau Reconcile
-    date: "~1909 BC"
+    date: "~1693 BC"
     location: PENIEL
     description: "Jacob and Esau meet and reconcile after 20 years of separation"
     participants:
@@ -2667,7 +2667,7 @@ biblical_events:
       - GEN.33.1-20.KJV
   - id: DINAH_DEFILED
     name: Dinah Defiled by Shechem
-    date: "~1908 BC"
+    date: "~1692 BC"
     location: SHECHEM
     description: "Shechem defiles Dinah; Simeon and Levi take revenge on the city"
     participants:
@@ -2681,7 +2681,7 @@ biblical_events:
       - GEN.34.1-31.KJV
   - id: DEATH_OF_RACHEL
     name: Death of Rachel
-    date: "~1888 BC"
+    date: "~1672 BC"
     location: BETHLEHEM
     description: "Rachel dies giving birth to Benjamin near Bethlehem"
     participants:
@@ -2695,7 +2695,7 @@ biblical_events:
       - GEN.35.16-20.KJV
   - id: DEATH_OF_ISAAC
     name: Death of Isaac
-    date: "~1886 BC"
+    date: "~1670 BC"
     location: HEBRON
     description: "Isaac dies at age 180; Jacob and Esau bury him"
     participants:
@@ -2709,7 +2709,7 @@ biblical_events:
       - GEN.35.27-29.KJV
   - id: JOB_TRIALS_BEGIN
     name: Job's Trials Begin
-    date: "~1880 BC"
+    date: "~1664 BC"
     location: UZ
     description: "Satan is permitted to test Job's faith through loss of wealth, family, and health"
     participants:
@@ -2724,7 +2724,7 @@ biblical_events:
       - JOB.1.1-2.13.KJV
   - id: JOB_FRIENDS_ARRIVE
     name: Job's Friends Arrive
-    date: "~1880 BC"
+    date: "~1664 BC"
     location: UZ
     description: "Eliphaz, Bildad, and Zophar come to comfort Job in his affliction"
     participants:
@@ -2740,7 +2740,7 @@ biblical_events:
       - JOB.2.11-3.26.KJV
   - id: GOD_SPEAKS_TO_JOB
     name: God Speaks to Job from the Whirlwind
-    date: "~1880 BC"
+    date: "~1664 BC"
     location: UZ
     description: "God answers Job out of the whirlwind, revealing His power and wisdom"
     participants:
@@ -2755,7 +2755,7 @@ biblical_events:
       - JOB.38.1-42.6.KJV
   - id: JOB_RESTORATION
     name: Job's Restoration
-    date: "~1880 BC"
+    date: "~1664 BC"
     location: UZ
     description: "God restores Job's health, wealth, and family, blessing his latter end more than his beginning"
     participants:
@@ -2770,7 +2770,7 @@ biblical_events:
       - JOB.42.7-17.KJV
   - id: JOSEPH_DREAMS
     name: Joseph's Dreams
-    date: "~1898 BC"
+    date: "~1682 BC"
     location: CANAAN
     description: "Joseph dreams that his sheaves and stars bow down to him"
     participants:
@@ -2783,7 +2783,7 @@ biblical_events:
       - GEN.37.5-11.KJV
   - id: JUDAH_TAMAR
     name: Judah and Tamar
-    date: "~1888 BC"
+    date: "~1672 BC"
     location: CANAAN
     description: "Tamar disguises herself and bears twins to Judah"
     participants:
@@ -2797,7 +2797,7 @@ biblical_events:
       - GEN.38.1-30.KJV
   - id: JOSEPH_POTIPHARS_WIFE
     name: Joseph and Potiphar's Wife
-    date: "~1888 BC"
+    date: "~1672 BC"
     date_source: "Genesis 39:20 - the accusation led straight to prison"
     location: EGYPT
     description: "Potiphar's wife tries to seduce Joseph; he refuses and is falsely accused"
@@ -2809,7 +2809,7 @@ biblical_events:
       - GEN.39.6-20.KJV
   - id: JOSEPH_BUTLER_BAKER
     name: Joseph Interprets Dreams in Prison
-    date: "~1887 BC"
+    date: "~1671 BC"
     location: EGYPT
     description: "Joseph interprets the dreams of Pharaoh's butler and baker"
     participants:
@@ -2821,7 +2821,7 @@ biblical_events:
       - GEN.40.1-23.KJV
   - id: SEVEN_YEARS_PLENTY
     name: Seven Years of Plenty Begin
-    date: "~1884 BC"
+    date: "~1668 BC"
     location: EGYPT
     description: "Seven years of great abundance begin in Egypt under Joseph's management"
     participants:
@@ -2832,7 +2832,7 @@ biblical_events:
       - GEN.41.47-49.KJV
   - id: JOSEPH_MARRIES_ASENATH
     name: Joseph Marries Asenath
-    date: "~1884 BC"
+    date: "~1668 BC"
     location: EGYPT
     description: "Joseph marries Asenath, daughter of the priest of On"
     participants:
@@ -2845,7 +2845,7 @@ biblical_events:
       - GEN.41.45.KJV
   - id: BIRTH_OF_MANASSEH
     name: Birth of Manasseh
-    date: "~1883 BC"
+    date: "~1667 BC"
     location: EGYPT
     description: "Joseph's first son Manasseh is born to Asenath"
     participants:
@@ -2859,7 +2859,7 @@ biblical_events:
       - GEN.41.50-51.KJV
   - id: BIRTH_OF_EPHRAIM
     name: Birth of Ephraim
-    date: "~1882 BC"
+    date: "~1666 BC"
     location: EGYPT
     description: "Joseph's second son Ephraim is born to Asenath"
     participants:
@@ -2873,7 +2873,7 @@ biblical_events:
       - GEN.41.52.KJV
   - id: SEVEN_YEARS_FAMINE
     name: Seven Years of Famine Begin
-    date: "~1877 BC"
+    date: "~1661 BC"
     location: EGYPT
     description: "Seven years of severe famine begin throughout all lands"
     participants:
@@ -2884,7 +2884,7 @@ biblical_events:
       - GEN.41.53-57.KJV
   - id: BROTHERS_FIRST_TRIP
     name: Joseph's Brothers' First Trip to Egypt
-    date: "~1876 BC"
+    date: "~1660 BC"
     location: EGYPT
     description: "Ten of Joseph's brothers come to Egypt to buy grain; Joseph tests them"
     participants:
@@ -2905,7 +2905,7 @@ biblical_events:
       - GEN.42.1-38.KJV
   - id: BROTHERS_SECOND_TRIP
     name: Joseph's Brothers' Second Trip to Egypt
-    date: "~1876 BC"
+    date: "~1660 BC"
     date_source: "Genesis 45:9-46:7 - Jacob moved to Egypt straight after this trip"
     location: EGYPT
     description: "The brothers return to Egypt with Benjamin; Joseph reveals himself"
@@ -2919,7 +2919,7 @@ biblical_events:
       - GEN.43.1-45.28.KJV
   - id: ISRAEL_BLESSES_PHARAOH
     name: Israel Blesses Pharaoh
-    date: "~1876 BC"
+    date: "~1660 BC"
     location: EGYPT
     description: "Jacob blesses Pharaoh when he is presented to him"
     participants:
@@ -2930,7 +2930,7 @@ biblical_events:
       - GEN.47.7-10.KJV
   - id: JACOB_BLESSES_SONS
     name: Jacob Blesses His Sons
-    date: "~1859 BC"
+    date: "~1643 BC"
     location: EGYPT
     description: "Jacob gives prophetic blessings to each of his twelve sons"
     participants:
@@ -2955,7 +2955,7 @@ biblical_events:
       - GEN.49.1-28.KJV
   - id: JACOB_BURIED_CANAAN
     name: Jacob Buried in Canaan
-    date: "~1859 BC"
+    date: "~1643 BC"
     location: HEBRON
     description: "Joseph and his brothers bury Jacob in the cave of Machpelah in Canaan"
     participants:
@@ -2967,7 +2967,7 @@ biblical_events:
       - GEN.50.1-14.KJV
   - id: ISRAELITES_MULTIPLY
     name: Israelites Multiply in Egypt
-    date: "~1805-1580 BC"
+    date: "~1589-1530 BC"
     location: EGYPT
     description: "The children of Israel multiply greatly and become mighty in Egypt"
     participants: []
@@ -2977,7 +2977,7 @@ biblical_events:
       - EXO.1.7.KJV
   - id: HEBREW_MIDWIVES_DISOBEY
     name: Hebrew Midwives Disobey Pharaoh
-    date: "~1530 BC"
+    date: "~1529 BC"
     date_source: "Shortly before Moses' birth (Ex 1:15-2:2)"
     location: EGYPT
     description: "Hebrew midwives fear God and refuse to kill Hebrew male babies"
@@ -2989,7 +2989,7 @@ biblical_events:
       - EXO.1.15-21.KJV
   - id: MOSES_KILLS_EGYPTIAN
     name: Moses Kills an Egyptian
-    date: "~1486 BC"
+    date: "~1485 BC"
     date_source: "Acts 7:23-30 - Moses was 40, and 40 years before the burning bush"
     location: EGYPT
     description: "Moses kills an Egyptian who was beating a Hebrew slave, then flees from Pharaoh to Midian"
@@ -3003,7 +3003,7 @@ biblical_events:
       - EXO.2.11-15.KJV
   - id: MOSES_MEETS_ZIPPORAH
     name: Moses Meets Zipporah
-    date: "~1486 BC"
+    date: "~1485 BC"
     date_source: "Acts 7:23-30 - Moses was 40, and 40 years before the burning bush"
     location: MIDIAN
     description: "Moses helps Jethro's daughters at a well and marries Zipporah"
@@ -3019,8 +3019,8 @@ biblical_events:
       - EXO.2.16-22.KJV
   - id: GOD_REMEMBERS_COVENANT
     name: God Remembers His Covenant
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: HEAVEN
     description: "God hears the groaning of Israel and remembers His covenant"
     participants:
@@ -3032,8 +3032,8 @@ biblical_events:
       - EXO.2.23-25.KJV
   - id: MOSES_AARON_MEET
     name: Moses and Aaron Meet
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: MOUNT_HOREB
     description: "God sends Aaron to meet Moses in the wilderness"
     participants:
@@ -3046,8 +3046,8 @@ biblical_events:
       - EXO.4.27-31.KJV
   - id: FIRST_MEETING_PHARAOH
     name: First Meeting with Pharaoh
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: EGYPT
     description: "Moses and Aaron first approach Pharaoh to request Israel's release"
     participants:
@@ -3060,8 +3060,8 @@ biblical_events:
       - EXO.5.1-23.KJV
   - id: ISRAELITES_MAKE_BRICKS
     name: Israelites Must Make Bricks Without Straw
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: EGYPT
     description: "Pharaoh increases Israel's burden by requiring bricks without providing straw"
     participants:
@@ -3074,8 +3074,8 @@ biblical_events:
       - EXO.5.6-21.KJV
   - id: PLAGUE_OF_BLOOD
     name: First Plague - Water Turned to Blood
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: EGYPT
     description: "Aaron strikes the Nile with his rod and all water in Egypt turns to blood"
     participants:
@@ -3089,8 +3089,8 @@ biblical_events:
       - EXO.7.14-25.KJV
   - id: PLAGUE_OF_FROGS
     name: Second Plague - Frogs
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: EGYPT
     description: "God sends frogs to cover the land of Egypt"
     participants:
@@ -3104,8 +3104,8 @@ biblical_events:
       - EXO.8.1-15.KJV
   - id: PLAGUE_OF_LICE
     name: Third Plague - Lice
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: EGYPT
     description: "Aaron strikes the dust and it becomes lice throughout Egypt"
     participants:
@@ -3119,8 +3119,8 @@ biblical_events:
       - EXO.8.16-19.KJV
   - id: PLAGUE_OF_FLIES
     name: Fourth Plague - Flies
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: EGYPT
     description: "God sends swarms of flies but spares the land of Goshen where Israel dwells"
     participants:
@@ -3135,8 +3135,8 @@ biblical_events:
       - EXO.8.20-32.KJV
   - id: PLAGUE_OF_LIVESTOCK
     name: Fifth Plague - Death of Livestock
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: EGYPT
     description: "God kills all Egyptian livestock but spares the livestock of Israel"
     participants:
@@ -3151,8 +3151,8 @@ biblical_events:
       - EXO.9.1-7.KJV
   - id: PLAGUE_OF_BOILS
     name: Sixth Plague - Boils
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: EGYPT
     description: "Moses throws ashes toward heaven and painful boils break out on Egyptians"
     participants:
@@ -3167,8 +3167,8 @@ biblical_events:
       - EXO.9.8-12.KJV
   - id: PLAGUE_OF_HAIL
     name: Seventh Plague - Hail
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: EGYPT
     description: "God sends devastating hail mixed with fire upon Egypt"
     participants:
@@ -3182,8 +3182,8 @@ biblical_events:
       - EXO.9.13-35.KJV
   - id: PLAGUE_OF_LOCUSTS
     name: Eighth Plague - Locusts
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: EGYPT
     description: "God brings locusts that devour everything remaining after the hail"
     participants:
@@ -3197,8 +3197,8 @@ biblical_events:
       - EXO.10.1-20.KJV
   - id: PLAGUE_OF_DARKNESS
     name: Ninth Plague - Darkness
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: EGYPT
     description: "God brings thick darkness over Egypt for three days"
     participants:
@@ -3213,8 +3213,8 @@ biblical_events:
       - EXO.10.21-29.KJV
   - id: TENTH_PLAGUE_ANNOUNCED
     name: Tenth Plague Announced
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: EGYPT
     description: "Moses announces that all firstborn in Egypt will die at midnight"
     participants:
@@ -3227,8 +3227,8 @@ biblical_events:
       - EXO.11.1-10.KJV
   - id: FIRSTBORN_SLAIN
     name: Firstborn of Egypt Slain
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: EGYPT
     description: "At midnight God strikes down all firstborn in Egypt but passes over Israel"
     participants:
@@ -3240,8 +3240,8 @@ biblical_events:
       - EXO.12.29-30.KJV
   - id: ISRAEL_PLUNDERS_EGYPT
     name: Israel Plunders Egypt
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: EGYPT
     description: "Egyptians give Israel silver, gold, and clothing as they leave"
     participants:
@@ -3253,8 +3253,8 @@ biblical_events:
       - EXO.12.35-36.KJV
   - id: PHARAOH_PURSUES
     name: Pharaoh Pursues Israel
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: EGYPT
     description: "Pharaoh changes his mind and pursues Israel with his army"
     participants:
@@ -3267,8 +3267,8 @@ biblical_events:
       - EXO.14.5-9.KJV
   - id: ISRAEL_FEARS_EGYPTIANS
     name: Israel Fears the Egyptians
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: RED_SEA
     description: "Israel sees the Egyptian army approaching and fears greatly"
     participants:
@@ -3281,8 +3281,8 @@ biblical_events:
       - EXO.14.10-14.KJV
   - id: PILLAR_OF_CLOUD
     name: Pillar of Cloud Protects Israel
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: RED_SEA
     description: "The pillar of cloud moves between Israel and the Egyptian army"
     participants:
@@ -3296,8 +3296,8 @@ biblical_events:
       - EXO.14.19-20.KJV
   - id: EGYPTIAN_ARMY_DESTROYED
     name: Egyptian Army Destroyed
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: RED_SEA
     description: "The sea returns and destroys Pharaoh's entire army"
     participants:
@@ -3312,8 +3312,8 @@ biblical_events:
       - EXO.14.26-31.KJV
   - id: SONG_OF_MOSES
     name: Song of Moses and Miriam
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: RED_SEA
     description: "Moses and Miriam lead Israel in a song of victory"
     participants:
@@ -3327,8 +3327,8 @@ biblical_events:
       - EXO.15.1-21.KJV
   - id: BITTER_WATERS_MARAH
     name: Bitter Waters at Marah
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: MARAH
     description: "Israel finds bitter water at Marah; God makes it sweet"
     participants:
@@ -3341,8 +3341,8 @@ biblical_events:
       - EXO.15.22-27.KJV
   - id: TWELVE_WELLS_ELIM
     name: Twelve Wells at Elim
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: ELIM
     description: "Israel camps at Elim where there are twelve wells and seventy palm trees"
     participants:
@@ -3354,8 +3354,8 @@ biblical_events:
       - EXO.15.27.KJV
   - id: ISRAEL_MURMURS_FOOD
     name: Israel Murmurs for Food
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: WILDERNESS_OF_SIN
     description: "Israel complains about lack of food and remembers the meat of Egypt"
     participants:
@@ -3368,8 +3368,8 @@ biblical_events:
       - EXO.16.1-12.KJV
   - id: SABBATH_MANNA
     name: Sabbath and Manna Rules
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: WILDERNESS_OF_SIN
     description: "God establishes the Sabbath through the provision of manna"
     participants:
@@ -3384,8 +3384,8 @@ biblical_events:
       - EXO.16.22-30.KJV
   - id: MANNA_PRESERVED
     name: Manna Preserved in Golden Pot
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: WILDERNESS
     description: "Aaron places a pot of manna before the Testimony to be kept"
     participants:
@@ -3399,8 +3399,8 @@ biblical_events:
       - EXO.16.32-36.KJV
   - id: AMALEK_ATTACKS
     name: Amalek Attacks Israel
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: REPHIDIM
     description: "Amalek attacks Israel; Joshua leads the battle while Moses holds up his hands"
     participants:
@@ -3415,8 +3415,8 @@ biblical_events:
       - EXO.17.8-16.KJV
   - id: JETHRO_VISITS
     name: Jethro Visits Moses
-    date: "~1446 BC"
-    date_source: "1 Kings 6:1 - the Exodus was 480 years before Solomon's temple (966 BC)"
+    date: "~1445 BC"
+    date_source: "1 Kings 6:1 - the temple (966 BC) was begun in the 480th year after the Exodus (1445 BC)"
     location: MOUNT_SINAI
     description: "Jethro brings Moses' wife and sons and advises him about delegation"
     participants:
@@ -3430,8 +3430,8 @@ biblical_events:
       - EXO.18.1-27.KJV
   - id: ISRAEL_ARRIVES_SINAI
     name: Israel Arrives at Mount Sinai
-    date: "~1446 BC"
-    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1446 BC)"
+    date: "~1445 BC"
+    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1445 BC)"
     location: MOUNT_SINAI
     description: "Israel arrives at Mount Sinai exactly three months after leaving Egypt"
     participants:
@@ -3444,8 +3444,8 @@ biblical_events:
       - EXO.19.1-2.KJV
   - id: GOD_PROPOSES_COVENANT
     name: God Proposes Covenant with Israel
-    date: "~1446 BC"
-    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1446 BC)"
+    date: "~1445 BC"
+    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1445 BC)"
     location: MOUNT_SINAI
     description: "God offers to make Israel a kingdom of priests and holy nation"
     participants:
@@ -3460,8 +3460,8 @@ biblical_events:
       - EXO.19.3-8.KJV
   - id: ISRAEL_PREPARES
     name: Israel Prepares to Meet God
-    date: "~1446 BC"
-    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1446 BC)"
+    date: "~1445 BC"
+    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1445 BC)"
     location: MOUNT_SINAI
     description: "Moses sanctifies the people for three days to prepare to meet God"
     participants:
@@ -3473,8 +3473,8 @@ biblical_events:
       - EXO.19.9-15.KJV
   - id: GOD_DESCENDS_SINAI
     name: God Descends on Mount Sinai
-    date: "~1446 BC"
-    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1446 BC)"
+    date: "~1445 BC"
+    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1445 BC)"
     location: MOUNT_SINAI
     description: "God descends on Mount Sinai in fire, smoke, and earthquake"
     participants:
@@ -3488,8 +3488,8 @@ biblical_events:
       - EXO.19.16-25.KJV
   - id: TEN_COMMANDMENTS_SPOKEN
     name: Ten Commandments Spoken
-    date: "~1446 BC"
-    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1446 BC)"
+    date: "~1445 BC"
+    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1445 BC)"
     location: MOUNT_SINAI
     description: "God speaks the Ten Commandments directly to all Israel"
     participants:
@@ -3503,8 +3503,8 @@ biblical_events:
       - EXO.20.1-21.KJV
   - id: CIVIL_LAWS_GIVEN
     name: Civil Laws Given
-    date: "~1446 BC"
-    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1446 BC)"
+    date: "~1445 BC"
+    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1445 BC)"
     location: MOUNT_SINAI
     description: "God gives Moses detailed civil and ceremonial laws"
     participants:
@@ -3518,8 +3518,8 @@ biblical_events:
       - EXO.21.1-23.33.KJV
   - id: COVENANT_RATIFIED
     name: Covenant Ratified with Blood
-    date: "~1446 BC"
-    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1446 BC)"
+    date: "~1445 BC"
+    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1445 BC)"
     location: MOUNT_SINAI
     description: "Moses ratifies the covenant by sprinkling blood on the people"
     participants:
@@ -3533,8 +3533,8 @@ biblical_events:
       - EXO.24.1-11.KJV
   - id: MOSES_FORTY_DAYS
     name: Moses on Mountain Forty Days
-    date: "~1446 BC"
-    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1446 BC)"
+    date: "~1445 BC"
+    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1445 BC)"
     location: MOUNT_SINAI
     description: "Moses goes up on the mountain for forty days and nights"
     participants:
@@ -3547,8 +3547,8 @@ biblical_events:
       - EXO.24.12-18.KJV
   - id: TABERNACLE_INSTRUCTIONS
     name: Tabernacle Instructions Given
-    date: "~1446 BC"
-    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1446 BC)"
+    date: "~1445 BC"
+    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1445 BC)"
     location: MOUNT_SINAI
     description: "God gives Moses detailed instructions for building the tabernacle"
     participants:
@@ -3562,8 +3562,8 @@ biblical_events:
       - EXO.25.1-31.18.KJV
   - id: MOSES_BREAKS_TABLETS
     name: Moses Breaks the Stone Tablets
-    date: "~1446 BC"
-    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1446 BC)"
+    date: "~1445 BC"
+    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1445 BC)"
     location: MOUNT_SINAI
     description: "Moses breaks the stone tablets when he sees the golden calf"
     participants:
@@ -3575,8 +3575,8 @@ biblical_events:
       - EXO.32.15-20.KJV
   - id: LEVITES_SLAY_IDOLATERS
     name: Levites Slay the Idolaters
-    date: "~1446 BC"
-    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1446 BC)"
+    date: "~1445 BC"
+    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1445 BC)"
     location: MOUNT_SINAI
     description: "The Levites kill about 3,000 men who worshipped the golden calf"
     participants:
@@ -3589,8 +3589,8 @@ biblical_events:
       - EXO.32.25-29.KJV
   - id: MOSES_INTERCEDES
     name: Moses Intercedes for Israel
-    date: "~1446 BC"
-    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1446 BC)"
+    date: "~1445 BC"
+    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1445 BC)"
     location: MOUNT_SINAI
     description: "Moses intercedes for Israel and God spares the nation from destruction"
     participants:
@@ -3604,8 +3604,8 @@ biblical_events:
       - EXO.32.30-35.KJV
   - id: NEW_TABLETS_WRITTEN
     name: New Tablets Written
-    date: "~1446 BC"
-    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1446 BC)"
+    date: "~1445 BC"
+    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1445 BC)"
     location: MOUNT_SINAI
     description: "Moses makes new stone tablets and God writes the commandments again"
     participants:
@@ -3619,8 +3619,8 @@ biblical_events:
       - EXO.34.1-28.KJV
   - id: MOSES_FACE_SHINES
     name: Moses' Face Shines
-    date: "~1446 BC"
-    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1446 BC)"
+    date: "~1445 BC"
+    date_source: "Exodus 19:1 - Israel reached Sinai in the third month after leaving Egypt (1445 BC)"
     location: MOUNT_SINAI
     description: "Moses' face shines with God's glory; he must wear a veil"
     participants:
@@ -3634,7 +3634,7 @@ biblical_events:
   # Conquest Period Events
   - id: BATTLE_OF_AI
     name: Battle of Ai
-    date: "~1406 BC"
+    date: "~1405 BC"
     date_source: "Joshua 4:19, 5:6 - after forty years in the wilderness"
     location: AI
     description: "Israel defeats Ai after dealing with Achan's sin"
@@ -4039,7 +4039,7 @@ biblical_events:
       - EST.2.1-18.KJV
   - id: JOHN_BAPTIST_MINISTRY
     name: John Baptist Begins Ministry
-    date: "~26 AD"
+    date: "~27 AD"
     location: JORDAN_RIVER
     description: "John the Baptist begins preaching repentance and baptizing"
     participants:
@@ -4052,7 +4052,7 @@ biblical_events:
       - MAT.3.1-12.KJV
   - id: WATER_TO_WINE
     name: Water Turned to Wine
-    date: "~27 AD"
+    date: "~28 AD"
     location: CANA
     description: "Jesus performs His first miracle by turning water into wine at a wedding"
     participants:
@@ -4070,7 +4070,7 @@ biblical_events:
       - JHN.2.1-11.KJV
   - id: HEALING_NOBLEMAN_SON
     name: Healing the Nobleman's Son
-    date: "~27 AD"
+    date: "~28 AD"
     location: CAPERNAUM
     description: "Jesus heals a nobleman's son from a distance with just His word"
     participants:
@@ -4086,7 +4086,7 @@ biblical_events:
       - JHN.4.46-54.KJV
   - id: HEALING_LEPER
     name: Healing the Leper
-    date: "~27 AD"
+    date: "~28 AD"
     location: GALILEE
     description: "Jesus cleanses a leper who kneels before Him in faith"
     participants:
@@ -4102,7 +4102,7 @@ biblical_events:
       - MAT.8.1-4.KJV
   - id: HEALING_CENTURIONS_SERVANT
     name: Healing the Centurion's Servant
-    date: "~28 AD"
+    date: "~29 AD"
     location: CAPERNAUM
     description: "Jesus heals a centurion's servant, praising the centurion's great faith"
     participants:
@@ -4119,7 +4119,7 @@ biblical_events:
       - MAT.8.5-13.KJV
   - id: HEALING_PARALYTIC
     name: Healing the Paralytic
-    date: "~28 AD"
+    date: "~29 AD"
     location: CAPERNAUM
     description: "Jesus heals a paralytic lowered through the roof, first forgiving his sins"
     participants:
@@ -4136,7 +4136,7 @@ biblical_events:
       - MRK.2.1-12.KJV
   - id: RAISING_WIDOWS_SON
     name: Raising the Widow's Son
-    date: "~28 AD"
+    date: "~29 AD"
     location: NAIN
     description: "Jesus raises a widow's only son from the dead, having compassion on her"
     participants:
@@ -4153,7 +4153,7 @@ biblical_events:
       - LUK.7.11-17.KJV
   - id: CALMING_THE_STORM
     name: Calming the Storm
-    date: "~28 AD"
+    date: "~29 AD"
     location: SEA_OF_GALILEE
     description: "Jesus calms a fierce storm, demonstrating His power over nature"
     participants:
@@ -4168,7 +4168,7 @@ biblical_events:
       - MAT.8.23-27.KJV
   - id: HEALING_BLIND_MAN_BETHSAIDA
     name: Healing Blind Man at Bethsaida
-    date: "~29 AD"
+    date: "~30 AD"
     location: BETHSAIDA
     description: "Jesus heals a blind man in two stages using spittle and touch"
     participants:
@@ -4185,7 +4185,7 @@ biblical_events:
       - MRK.8.22-26.KJV
   - id: WALKING_ON_WATER
     name: Walking on Water
-    date: "~29 AD"
+    date: "~30 AD"
     location: SEA_OF_GALILEE
     description: "Jesus walks on water to reach His disciples in their boat"
     participants:
@@ -4204,7 +4204,7 @@ biblical_events:
       - MAT.14.22-33.KJV
   - id: FEEDING_FIVE_THOUSAND
     name: Feeding the Five Thousand
-    date: "~29 AD"
+    date: "~30 AD"
     location: GALILEE
     description: "Jesus miraculously feeds 5000 people with five loaves and two fish"
     participants:
@@ -4219,7 +4219,7 @@ biblical_events:
       - MAT.14.13-21.KJV
   - id: PARABLE_GOOD_SAMARITAN
     name: Parable of the Good Samaritan
-    date: "~29 AD"
+    date: "~30 AD"
     location: JUDEA
     description: "Jesus teaches about loving one's neighbor through the parable of the Good Samaritan"
     participants:
@@ -4235,7 +4235,7 @@ biblical_events:
       - LUK.10.25-37.KJV
   - id: PARABLE_PRODIGAL_SON
     name: Parable of the Prodigal Son
-    date: "~29 AD"
+    date: "~30 AD"
     location: PEREA
     description: "Jesus tells the parable of the prodigal son to illustrate God's forgiveness"
     participants:
@@ -4250,7 +4250,7 @@ biblical_events:
       - LUK.15.11-32.KJV
   - id: RAISING_LAZARUS
     name: Raising of Lazarus
-    date: "~30 AD"
+    date: "~31 AD"
     location: BETHANY
     description: "Jesus raises Lazarus from the dead after four days in the tomb"
     participants:
@@ -4270,7 +4270,7 @@ biblical_events:
       - JHN.11.1-44.KJV
   - id: HEALING_TEN_LEPERS
     name: Healing the Ten Lepers
-    date: "~30 AD"
+    date: "~31 AD"
     location: SAMARIA
     description: "Jesus heals ten lepers, but only one returns to thank Him"
     participants:
@@ -4286,7 +4286,7 @@ biblical_events:
       - LUK.17.11-19.KJV
   - id: HEALING_BLIND_BARTIMAEUS
     name: Healing Blind Bartimaeus
-    date: "~30 AD"
+    date: "~31 AD"
     location: JERICHO
     description: "Jesus heals blind Bartimaeus who cried out for mercy"
     participants:
@@ -4302,7 +4302,7 @@ biblical_events:
       - MRK.10.46-52.KJV
   - id: HEALING_WITHERED_HAND
     name: Healing the Man with Withered Hand
-    date: "~28 AD"
+    date: "~29 AD"
     location: SYNAGOGUE
     description: "Jesus heals a man with a withered hand on the Sabbath"
     participants:
@@ -4319,7 +4319,7 @@ biblical_events:
       - MRK.3.1-6.KJV
   - id: HEALING_WOMAN_BLEEDING
     name: Healing Woman with Issue of Blood
-    date: "~29 AD"
+    date: "~30 AD"
     location: GALILEE
     description: "Woman with 12-year bleeding issue is healed by touching Jesus' garment"
     participants:
@@ -4336,7 +4336,7 @@ biblical_events:
       - MRK.5.25-34.KJV
   - id: HEALING_DEAF_MUTE
     name: Healing the Deaf and Mute Man
-    date: "~29 AD"
+    date: "~30 AD"
     location: DECAPOLIS
     description: "Jesus heals a deaf man with speech impediment"
     participants:
@@ -4352,7 +4352,7 @@ biblical_events:
       - MRK.7.31-37.KJV
   - id: CASTING_OUT_LEGION
     name: Casting Out Legion of Demons
-    date: "~28 AD"
+    date: "~29 AD"
     location: GADARA
     description: "Jesus casts legion of demons from a man into swine"
     participants:
@@ -4369,7 +4369,7 @@ biblical_events:
       - LUK.8.26-39.KJV
   - id: HEALING_BLIND_BORN
     name: Healing Man Born Blind
-    date: "~29 AD"
+    date: "~30 AD"
     location: JERUSALEM
     description: "Jesus heals a man born blind by making clay with spittle"
     participants:
@@ -4387,7 +4387,7 @@ biblical_events:
       - JHN.9.1-41.KJV
   - id: HEALING_SYROPHOENICIAN_DAUGHTER
     name: Healing Syrophoenician Woman's Daughter
-    date: "~29 AD"
+    date: "~30 AD"
     location: TYRE_AND_SIDON
     description: "Jesus heals a Gentile woman's daughter possessed by demon"
     participants:
@@ -4404,7 +4404,7 @@ biblical_events:
       - MRK.7.24-30.KJV
   - id: HEALING_DROPSICAL_MAN
     name: Healing Man with Dropsy
-    date: "~29 AD"
+    date: "~30 AD"
     location: PHARISEE_HOUSE
     description: "Jesus heals a man with dropsy on the Sabbath"
     participants:
@@ -4420,7 +4420,7 @@ biblical_events:
       - LUK.14.1-6.KJV
   - id: HEALING_SERVANTS_EAR
     name: Healing Malchus' Ear
-    date: "~30 AD"
+    date: "~31 AD"
     location: GETHSEMANE
     description: "Jesus heals the ear of the high priest's servant cut off by Peter"
     participants:
@@ -4439,7 +4439,7 @@ biblical_events:
       - JHN.18.10-11.KJV
   - id: JESUS_BEFORE_PILATE
     name: "Jesus Before Pilate"
-    date: "~30 AD"
+    date: "~31 AD"
     location: JERUSALEM
     description: "Pilate questions Jesus, sends him to Herod, then gives him up to be crucified"
     participants:

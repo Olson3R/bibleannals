@@ -9,7 +9,7 @@ biblical_regions:
     description: The world created by God in six days
     location: "The universe and world"
     time_period: "Creation to present"
-    estimated_dates: "~4004 BC onwards"
+    estimated_dates: "~3958 BC onwards"
     population_estimate: "Varies by period"
     government_type: "Divine sovereignty"
     notable_people:
@@ -28,7 +28,7 @@ biblical_regions:
     description: Paradise where humanity was created and placed
     location: "East of Eden, near rivers Pishon, Gihon, Hiddekel, Euphrates"
     time_period: "Creation to Fall"
-    estimated_dates: "~4004 BC"
+    estimated_dates: "~3958 BC"
     population_estimate: "2 people"
     government_type: "Divine rule"
     notable_people:
@@ -48,7 +48,7 @@ biblical_regions:
     description: Where Cain killed Abel in the first murder
     location: "Outside the Garden of Eden"
     time_period: "Early post-Fall period"
-    estimated_dates: "~3900 BC"
+    estimated_dates: "~3854 BC"
     population_estimate: "Very small"
     government_type: "Patriarchal"
     notable_people:
@@ -65,7 +65,7 @@ biblical_regions:
     description: "Land of wandering, east of Eden where Cain dwelt"
     location: "East of Eden"
     time_period: "After Cain's murder of Abel"
-    estimated_dates: "~3900 BC onwards"
+    estimated_dates: "~3854 BC onwards"
     population_estimate: "Growing from Cain's family"
     government_type: "Tribal/family"
     notable_people:
@@ -83,7 +83,7 @@ biblical_regions:
     description: "Where Noah's ark rested after the flood"
     location: "Armenia/Turkey region"
     time_period: "Post-flood settlement"
-    estimated_dates: "~2348 BC"
+    estimated_dates: "~2302 BC"
     population_estimate: "8 people (Noah's family)"
     government_type: "Patriarchal"
     notable_people:
@@ -105,7 +105,7 @@ biblical_regions:
     description: "City in Mesopotamia; site of Tower of Babel and later empire"
     location: "Mesopotamia/Babylonia"
     time_period: "Early post-flood through biblical history"
-    estimated_dates: "~2247 BC onwards"
+    estimated_dates: "~2201 BC onwards"
     population_estimate: "Growing from small settlement to major empire"
     government_type: "City-state, later empire"
     notable_people:
@@ -131,7 +131,7 @@ biblical_regions:
     description: "Abraham's birthplace and early home"
     location: "Southern Mesopotamia"
     time_period: "Patriarchal period"
-    estimated_dates: "~2100-2000 BC"
+    estimated_dates: "~1950-1875 BC"
     population_estimate: "Major city"
     government_type: "City-state/kingdom"
     notable_people:
@@ -152,7 +152,7 @@ biblical_regions:
     description: "City where Terah settled and died; Jacob lived with Laban"
     location: "Northern Mesopotamia"
     time_period: "Patriarchal period"
-    estimated_dates: "~2100-1900 BC"
+    estimated_dates: "~1900-1693 BC"
     population_estimate: "Significant city"
     government_type: "City-state"
     notable_people:
@@ -178,7 +178,7 @@ biblical_regions:
     description: "Region where Abraham's family lived"
     location: "Mesopotamia/Syria"
     time_period: "Patriarchal period"
-    estimated_dates: "~2100-1700 BC"
+    estimated_dates: "~1810-1693 BC"
     population_estimate: "Extended family groups"
     government_type: "Tribal/family"
     notable_people:
@@ -202,7 +202,7 @@ biblical_regions:
     description: "The Promised Land given to Abraham's descendants"
     location: "Between Mediterranean and Jordan River"
     time_period: "Patriarchal period through conquest"
-    estimated_dates: "~2000-1400 BC"
+    estimated_dates: "~1875-1405 BC"
     population_estimate: "Multiple tribes and nations"
     government_type: "City-states and tribal kingdoms"
     notable_people:
@@ -233,7 +233,7 @@ biblical_regions:
     description: "Wicked cities destroyed by God for their sins"
     location: "Jordan valley/Dead Sea region"
     time_period: "Patriarchal period"
-    estimated_dates: "~2000-1905 BC"
+    estimated_dates: "~1875-1851 BC"
     population_estimate: "Major cities"
     government_type: "City-states with kings"
     notable_people:
@@ -253,7 +253,7 @@ biblical_regions:
     description: "Where Abraham offered Isaac; later site of Solomon's temple"
     location: "Jerusalem area"
     time_period: "Patriarchal period through temple period"
-    estimated_dates: "~1900 BC onwards"
+    estimated_dates: "~1825 BC onwards"
     population_estimate: "Varies"
     government_type: "Sacred site"
     notable_people:
@@ -275,7 +275,7 @@ biblical_regions:
     description: "Abraham's main dwelling place in Canaan; David's first capital"
     location: "Hill country of Judah"
     time_period: "Patriarchal period onwards"
-    estimated_dates: "~1900 BC onwards"
+    estimated_dates: "~1867 BC onwards"
     population_estimate: "City with surrounding area"
     government_type: "Hittite city-state, later Israelite"
     notable_people:
@@ -300,7 +300,7 @@ biblical_regions:
     description: "Southern boundary of promised land; well of the oath"
     location: "Southern Canaan/Negev"
     time_period: "Patriarchal period onwards"
-    estimated_dates: "~1900 BC onwards"
+    estimated_dates: "~1847 BC onwards"
     population_estimate: "Small city/settlement"
     government_type: "Patriarchal territory"
     notable_people:
@@ -321,7 +321,7 @@ biblical_regions:
     description: "House of God, where Jacob saw the ladder to heaven"
     location: "Central Canaan"
     time_period: "Patriarchal period onwards"
-    estimated_dates: "~1764 BC onwards"
+    estimated_dates: "~1875 BC onwards"
     population_estimate: "Small town"
     government_type: "Canaanite city, later Israelite"
     notable_people:
@@ -340,7 +340,7 @@ biblical_regions:
     description: "Central Canaanite city; first altar in Canaan"
     location: "Central Canaan"
     time_period: "Patriarchal period onwards"
-    estimated_dates: "~1900 BC onwards"
+    estimated_dates: "~1875 BC onwards"
     population_estimate: "Significant city"
     government_type: "Hivite city-state"
     notable_people:
@@ -362,7 +362,7 @@ biblical_regions:
     description: "Where Jacob wrestled with the angel and was renamed Israel"
     location: "East of Jordan River"
     time_period: "Patriarchal period"
-    estimated_dates: "~1739 BC"
+    estimated_dates: "~1693 BC"
     population_estimate: "Small area"
     government_type: "Wilderness"
     notable_people:
@@ -380,7 +380,7 @@ biblical_regions:
     description: "Where Joseph's brothers sold him into slavery"
     location: "Northern Canaan"
     time_period: "Patriarchal period"
-    estimated_dates: "~1707 BC"
+    estimated_dates: "~1682 BC"
     population_estimate: "Small town"
     government_type: "Local"
     notable_people:
@@ -397,7 +397,7 @@ biblical_regions:
     description: "Land of the Nile, place of bondage and refuge"
     location: "Northeast Africa along Nile River"
     time_period: "Throughout biblical history"
-    estimated_dates: "~2000 BC - 400 AD"
+    estimated_dates: "~1869 BC - 400 AD"
     population_estimate: "Millions"
     government_type: "Pharaonic kingdom/empire"
     notable_people:
@@ -425,7 +425,7 @@ biblical_regions:
     description: "Region where Israelites settled in Egypt"
     location: "Eastern Nile Delta"
     time_period: "Joseph's time through Exodus"
-    estimated_dates: "~1706-1446 BC"
+    estimated_dates: "~1660-1445 BC"
     population_estimate: "70 to 2+ million Israelites"
     government_type: "Egyptian province"
     notable_people:
@@ -447,7 +447,7 @@ biblical_regions:
     description: "Where Moses fled and married Zipporah; wilderness region"
     location: "Arabian Peninsula/Sinai region"
     time_period: "Exodus period"
-    estimated_dates: "~1486-1446 BC"
+    estimated_dates: "~1485-1445 BC"
     population_estimate: "Midianite tribes"
     government_type: "Tribal"
     notable_people:
@@ -467,7 +467,7 @@ biblical_regions:
     description: "Mountain where God appeared to Moses in burning bush; also called Sinai"
     location: "Sinai Peninsula"
     time_period: "Exodus period"
-    estimated_dates: "~1446 BC"
+    estimated_dates: "~1445 BC"
     population_estimate: "Moses alone, later Israelites"
     government_type: "Sacred mountain"
     notable_people:
@@ -487,7 +487,7 @@ biblical_regions:
     description: "Body of water God parted for Israelites during Exodus"
     location: "Between Egypt and Sinai"
     time_period: "Exodus"
-    estimated_dates: "~1446 BC"
+    estimated_dates: "~1445 BC"
     population_estimate: "2+ million Israelites"
     government_type: "Natural boundary"
     notable_people:
@@ -505,7 +505,7 @@ biblical_regions:
     description: "Where God provided manna from heaven"
     location: "Sinai Peninsula"
     time_period: "Wilderness wanderings"
-    estimated_dates: "~1446 BC"
+    estimated_dates: "~1445 BC"
     population_estimate: "2+ million Israelites"
     government_type: "Theocracy"
     notable_people:
@@ -523,7 +523,7 @@ biblical_regions:
     description: "Where Moses struck the rock for water; battle with Amalek"
     location: "Sinai Peninsula"
     time_period: "Wilderness wanderings"
-    estimated_dates: "~1446 BC"
+    estimated_dates: "~1445 BC"
     population_estimate: "2+ million Israelites"
     government_type: "Theocracy"
     notable_people:
@@ -542,7 +542,7 @@ biblical_regions:
     description: "Where God gave the Ten Commandments and the Law"
     location: "Sinai Peninsula"
     time_period: "Exodus and wanderings"
-    estimated_dates: "~1446-1445 BC"
+    estimated_dates: "~1445-1444 BC"
     population_estimate: "2+ million Israelites"
     government_type: "Theocracy under Moses"
     notable_people:
@@ -563,7 +563,7 @@ biblical_regions:
     description: "Desert where Israelites wandered 40 years"
     location: "Sinai Peninsula and surrounding areas"
     time_period: "Wilderness wanderings"
-    estimated_dates: "~1446-1406 BC"
+    estimated_dates: "~1445-1405 BC"
     population_estimate: "2+ million Israelites"
     government_type: "Theocracy"
     notable_people:
@@ -583,7 +583,7 @@ biblical_regions:
     description: "Oasis where Israel camped and spied the land"
     location: "Northern Sinai/southern Canaan border"
     time_period: "Wilderness wanderings"
-    estimated_dates: "~1445-1407 BC"
+    estimated_dates: "~1444-1406 BC"
     population_estimate: "2+ million Israelites"
     government_type: "Theocracy"
     notable_people:
@@ -605,7 +605,7 @@ biblical_regions:
     description: "Where Aaron died and was buried"
     location: "Near Edom border"
     time_period: "Wilderness wanderings"
-    estimated_dates: "~1407 BC"
+    estimated_dates: "~1406 BC"
     population_estimate: "Israelites passing through"
     government_type: "Theocracy"
     notable_people:
@@ -625,7 +625,7 @@ biblical_regions:
     description: "Where Moses died viewing the promised land"
     location: "Moab, overlooking Jordan Valley"
     time_period: "End of wilderness period"
-    estimated_dates: "~1406 BC"
+    estimated_dates: "~1405 BC"
     population_estimate: "Moses alone with God"
     government_type: "Transition to Joshua's leadership"
     notable_people:
@@ -644,7 +644,7 @@ biblical_regions:
     description: "Where Joshua was commissioned and Moses gave final instructions"
     location: "East of Jordan River"
     time_period: "End of wilderness period"
-    estimated_dates: "~1406 BC"
+    estimated_dates: "~1405 BC"
     population_estimate: "2+ million Israelites"
     government_type: "Transition period"
     notable_people:
@@ -664,7 +664,7 @@ biblical_regions:
     description: "River that separated Israelites from promised land"
     location: "Flows from Sea of Galilee to Dead Sea"
     time_period: "Conquest and beyond"
-    estimated_dates: "~1406 BC onwards"
+    estimated_dates: "~1405 BC onwards"
     population_estimate: "Crossing point for nation"
     government_type: "Natural boundary"
     notable_people:
@@ -688,7 +688,7 @@ biblical_regions:
     description: "First city conquered in Canaan; city of palm trees"
     location: "Jordan Valley"
     time_period: "Conquest period onwards"
-    estimated_dates: "~1406 BC onwards"
+    estimated_dates: "~1405 BC onwards"
     population_estimate: "Fortified city"
     government_type: "Canaanite city-state, later Israelite"
     notable_people:
@@ -708,7 +708,7 @@ biblical_regions:
     description: "City where Israel was defeated due to Achan's sin"
     location: "Central Canaan"
     time_period: "Conquest period"
-    estimated_dates: "~1406 BC"
+    estimated_dates: "~1405 BC"
     population_estimate: "Small city"
     government_type: "Canaanite city-state"
     notable_people:
@@ -746,7 +746,7 @@ biblical_regions:
     description: "Where the tabernacle was located during judges period"
     location: "Central Canaan/Ephraim territory"
     time_period: "Judges period"
-    estimated_dates: "~1400-1050 BC"
+    estimated_dates: "~1399-1050 BC"
     population_estimate: "Religious center"
     government_type: "Religious center"
     notable_people:
@@ -806,7 +806,7 @@ biblical_regions:
     description: "City of David; birthplace of Jesus; house of bread"
     location: "Judea, south of Jerusalem"
     time_period: "Throughout biblical history"
-    estimated_dates: "~1400 BC - 100 AD"
+    estimated_dates: "~1399 BC - 100 AD"
     population_estimate: "Small town"
     government_type: "Davidic city, Roman jurisdiction"
     notable_people:
@@ -871,7 +871,7 @@ biblical_regions:
     description: "Capital city; site of temple; holy city; city of David"
     location: "Central hill country"
     time_period: "Jebusite city to New Testament"
-    estimated_dates: "~2000 BC - 70 AD"
+    estimated_dates: "~1866 BC - 70 AD"
     population_estimate: "Growing from thousands to hundreds of thousands"
     government_type: "City-state, then Israelite capital"
     notable_people:
@@ -960,7 +960,7 @@ biblical_regions:
     description: "Southern tribal territory, largest tribe; southern kingdom"
     location: "Southern Canaan"
     time_period: "Conquest through exile"
-    estimated_dates: "~1400-586 BC"
+    estimated_dates: "~1399-586 BC"
     population_estimate: "Hundreds of thousands"
     government_type: "Tribal, then kingdom"
     notable_people:
@@ -1009,7 +1009,7 @@ biblical_regions:
     description: "Northern region, Jesus' primary ministry area"
     location: "Northern Palestine"
     time_period: "Throughout biblical history"
-    estimated_dates: "~1400 BC - 100 AD"
+    estimated_dates: "~1399 BC - 100 AD"
     population_estimate: "Mixed populations"
     government_type: "Tribal territories, later Roman province"
     notable_people:
@@ -1163,7 +1163,7 @@ biblical_regions:
     description: "Garden where Jesus prayed before crucifixion"
     location: "Mount of Olives, near Jerusalem"
     time_period: "New Testament period"
-    estimated_dates: "~30 AD"
+    estimated_dates: "~31 AD"
     population_estimate: "Jesus and disciples"
     government_type: "Private garden"
     notable_people:
@@ -1184,7 +1184,7 @@ biblical_regions:
     description: "Hill where Jesus was crucified; place of the skull"
     location: "Outside Jerusalem"
     time_period: "New Testament period"
-    estimated_dates: "~30 AD"
+    estimated_dates: "~31 AD"
     population_estimate: "Execution site"
     government_type: "Roman execution ground"
     notable_people:
@@ -1203,7 +1203,7 @@ biblical_regions:
     description: "Village where Jesus appeared to disciples after resurrection"
     location: "Near Jerusalem"
     time_period: "New Testament period"
-    estimated_dates: "~30 AD"
+    estimated_dates: "~31 AD"
     population_estimate: "Small village"
     government_type: "Roman jurisdiction"
     notable_people:
@@ -1221,7 +1221,7 @@ biblical_regions:
     description: "Where Jesus ascended to heaven after resurrection"
     location: "East of Jerusalem"
     time_period: "New Testament period"
-    estimated_dates: "~30 AD"
+    estimated_dates: "~31 AD"
     population_estimate: "Jesus and disciples"
     government_type: "Natural landmark"
     notable_people:
@@ -1408,7 +1408,7 @@ biblical_regions:
     description: "Hill country east of the Jordan, given to Reuben, Gad and half of Manasseh"
     location: "East of the Jordan River"
     time_period: "Patriarchs through the kingdoms"
-    estimated_dates: "~1900-732 BC"
+    estimated_dates: "~1693-732 BC"
     notable_people:
       - JACOB
       - LABAN
@@ -1466,7 +1466,7 @@ biblical_regions:
     description: "Kingdom on the plateau east of the Dead Sea, home of Ruth"
     location: "East of the Dead Sea"
     time_period: "Wilderness through the exile"
-    estimated_dates: "~1400-582 BC"
+    estimated_dates: "~1399-582 BC"
     notable_people:
       - EGLON
       - MESHA
@@ -1481,7 +1481,7 @@ biblical_regions:
     description: "Coastal plain of the five Philistine cities"
     location: "Southern Mediterranean coast"
     time_period: "Patriarchs through the kingdoms"
-    estimated_dates: "~2100-604 BC"
+    estimated_dates: "~1850-604 BC"
     notable_people:
       - GOLIATH
       - SAMSON
@@ -1549,7 +1549,7 @@ biblical_regions:
     description: "Land on the upper Tigris, heart of the Assyrian Empire"
     location: "Northern Mesopotamia (modern Iraq)"
     time_period: "Post-flood through the kingdoms"
-    estimated_dates: "~2000-612 BC"
+    estimated_dates: "~2200-612 BC"
     notable_people:
       - SENNACHERIB
       - JONAH
@@ -1618,7 +1618,7 @@ biblical_regions:
     description: "Spring of bitter water that God made sweet"
     location: "Wilderness of Shur, Sinai"
     time_period: "Exodus"
-    estimated_dates: "~1446 BC"
+    estimated_dates: "~1445 BC"
     notable_people:
       - MOSES
     references:
@@ -1629,7 +1629,7 @@ biblical_regions:
     description: "Oasis with twelve wells and seventy palm trees"
     location: "Sinai Peninsula"
     time_period: "Exodus"
-    estimated_dates: "~1446 BC"
+    estimated_dates: "~1445 BC"
     notable_people:
       - MOSES
     references:
@@ -1641,7 +1641,7 @@ biblical_regions:
     description: "Town of King Abimelech, where Abraham and Isaac stayed"
     location: "South-west of Beersheba"
     time_period: "Patriarchs"
-    estimated_dates: "~2066-1990 BC"
+    estimated_dates: "~1850-1774 BC"
     notable_people:
       - ABRAHAM
       - ISAAC
@@ -1655,7 +1655,7 @@ biblical_regions:
     description: "Philistine city where Samson died"
     location: "Southern Mediterranean coast"
     time_period: "Judges through New Testament"
-    estimated_dates: "~1400 BC - 100 AD"
+    estimated_dates: "~1399 BC - 100 AD"
     notable_people:
       - SAMSON
     references:
@@ -1722,7 +1722,7 @@ biblical_regions:
     description: "City where Solomon asked God for wisdom"
     location: "North-west of Jerusalem, in Benjamin"
     time_period: "Conquest through kingdom"
-    estimated_dates: "~1406-950 BC"
+    estimated_dates: "~1405-950 BC"
     notable_people:
       - JOSHUA
       - SOLOMON
@@ -1751,7 +1751,7 @@ biblical_regions:
     description: "Israel's first camp in Canaan, where Saul was made and later rejected as king"
     location: "Near Jericho, in the Jordan Valley"
     time_period: "Conquest and early kingdom"
-    estimated_dates: "~1406-1025 BC"
+    estimated_dates: "~1405-1025 BC"
     notable_people:
       - JOSHUA
       - SAMUEL
@@ -1851,7 +1851,7 @@ biblical_regions:
     description: "Capital of Assyria, which repented at the preaching of Jonah"
     location: "On the Tigris River (modern Mosul, Iraq)"
     time_period: "Post-flood through the kingdoms"
-    estimated_dates: "~2000-612 BC"
+    estimated_dates: "~2200-612 BC"
     notable_people:
       - JONAH
       - SENNACHERIB
@@ -1865,7 +1865,7 @@ biblical_regions:
     description: "Homeland of Job"
     location: "Probably east or south-east of Canaan, near Edom"
     time_period: "Patriarchs"
-    estimated_dates: "~1880 BC"
+    estimated_dates: "~1664 BC"
     notable_people:
       - JOB
       - ELIPHAZ

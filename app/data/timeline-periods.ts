@@ -6,7 +6,7 @@ export const timelinePeriods: TimelinePeriod[] = [
   {
     name: "Creation & Pre-Flood Era",
     slug: "creation-pre-flood-era",
-    dateRange: "4004-2348 BC",
+    dateRange: "3958-2302 BC",
     description: "From Creation to Noah's Flood",
     colorIndex: 0, // Emerald - Creation & Nature
     primaryBooks: ["Genesis 1-8"]
@@ -14,7 +14,7 @@ export const timelinePeriods: TimelinePeriod[] = [
   {
     name: "Post-Flood & Patriarchs",
     slug: "post-flood-patriarchs",
-    dateRange: "2348-1805 BC",
+    dateRange: "2302-1589 BC",
     description: "From Noah to Joseph's death",
     colorIndex: 1, // Blue - Waters & Covenant
     primaryBooks: ["Genesis 9-50"]
@@ -22,7 +22,7 @@ export const timelinePeriods: TimelinePeriod[] = [
   {
     name: "Egyptian Bondage",
     slug: "egyptian-bondage",
-    dateRange: "1804-1446 BC",
+    dateRange: "1588-1445 BC",
     description: "Israel enslaved in Egypt",
     colorIndex: 2, // Amber - Desert & Bondage
     primaryBooks: ["Exodus 1-11"]
@@ -30,7 +30,7 @@ export const timelinePeriods: TimelinePeriod[] = [
   {
     name: "Wilderness & Conquest",
     slug: "wilderness-conquest",
-    dateRange: "1446-1382 BC",
+    dateRange: "1445-1381 BC",
     description: "Exodus and conquest of Canaan",
     colorIndex: 3, // Orange - Journey & Wilderness
     primaryBooks: ["Exodus 12-40", "Leviticus", "Numbers", "Deuteronomy", "Joshua"]
@@ -38,7 +38,7 @@ export const timelinePeriods: TimelinePeriod[] = [
   {
     name: "Judges Period",
     slug: "judges-period",
-    dateRange: "1382-1050 BC",
+    dateRange: "1381-1050 BC",
     description: "Time of the Judges",
     colorIndex: 4, // Purple - Judges & Transition
     primaryBooks: ["Judges", "Ruth", "1 Samuel 1-7"]

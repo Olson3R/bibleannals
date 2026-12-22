@@ -126,12 +126,12 @@ reigns:
   - ruler: MOSES
     power: ISRAEL_TRIBES
     title: Leader
-    dates: "~1446-1406 BC"
+    dates: "~1445-1405 BC"
     references: [EXO.3.10.KJV, DEU.34.5.KJV]
   - ruler: JOSHUA
     power: ISRAEL_TRIBES
     title: Leader
-    dates: "~1406-1382 BC"
+    dates: "~1405-1381 BC"
     references: [JOS.1.1-2.KJV, JOS.24.29.KJV]
   - ruler: OTHNIEL
     power: ISRAEL_TRIBES
@@ -252,8 +252,8 @@ reigns:
   - {ruler: AMAZIAH, power: JUDAH_KINGDOM, title: King, dates: "~796-767 BC", references: [2KI.14.1-2.KJV]}
   - {ruler: AZARIAH, power: JUDAH_KINGDOM, title: King, dates: "~767-740 BC", references: [2KI.15.1-2.KJV], note: "Also called Uzziah. His reign is counted from about 792 BC, shared with his father at first."}
   - {ruler: JOTHAM, power: JUDAH_KINGDOM, title: King, dates: "~740-732 BC", references: [2KI.15.32-33.KJV], note: "He ruled for his father Azariah from about 750 BC, when Azariah became a leper (2 Kings 15:5)."}
-  - {ruler: AHAZ, power: JUDAH_KINGDOM, title: King, dates: "~732-715 BC", references: [2KI.16.1-2.KJV]}
-  - {ruler: HEZEKIAH, power: JUDAH_KINGDOM, title: King, dates: "~715-686 BC", references: [2KI.18.1-2.KJV]}
+  - {ruler: AHAZ, power: JUDAH_KINGDOM, title: King, dates: "~732-716 BC", references: [2KI.16.1-2.KJV]}
+  - {ruler: HEZEKIAH, power: JUDAH_KINGDOM, title: King, dates: "~716-686 BC", references: [2KI.18.1-2.KJV]}
   - {ruler: MANASSEH_KING_OF_JUDAH, power: JUDAH_KINGDOM, title: King, dates: "~686-642 BC", references: [2KI.21.1.KJV], note: "His fifty-five years are counted from about 697 BC, shared with Hezekiah at first."}
   - {ruler: AMON, power: JUDAH_KINGDOM, title: King, dates: "~642-640 BC", references: [2KI.21.19.KJV]}
   - {ruler: JOSIAH, power: JUDAH_KINGDOM, title: King, dates: "~640-609 BC", references: [2KI.22.1.KJV]}
@@ -375,7 +375,7 @@ reigns:
   - {ruler: ARETAS_IV, power: NABATAEA, title: King of the Nabataeans, dates: "9 BC-40 AD", references: [2CO.11.32.KJV]}
 
   # High priests
-  - {ruler: AARON, power: HIGH_PRIESTHOOD, title: High priest, dates: "~1446-1407 BC", references: [EXO.28.1.KJV, NUM.20.28.KJV]}
+  - {ruler: AARON, power: HIGH_PRIESTHOOD, title: High priest, dates: "~1445-1406 BC", references: [EXO.28.1.KJV, NUM.20.28.KJV]}
   - {ruler: ANNAS, power: HIGH_PRIESTHOOD, title: High priest, dates: "6-15 AD", references: [LUK.3.2.KJV, JHN.18.13.KJV], note: "Removed by Rome in 15 AD, but still called high priest while his son-in-law Caiaphas held the office."}
   - {name: "Ishmael, Eleazar and Simon", power: HIGH_PRIESTHOOD, title: High priests, dates: "15-18 AD", source: history}
   - {ruler: CAIAPHAS, power: HIGH_PRIESTHOOD, title: High priest, dates: "18-36 AD", references: [MAT.26.3.KJV, JHN.18.13.KJV]}
@@ -386,8 +386,8 @@ control:
   - {land: JERUSALEM, power: CANAANITES, dates: "~2100-1003 BC", references: [GEN.14.18.KJV, JOS.15.63.KJV], note: "Salem, then the Jebusite city of Jebus, until David took it."}
 
   # Judah and Judea
-  - {land: JUDAH, power: CANAANITES, dates: "~2100-1406 BC", references: [JOS.12.7-24.KJV]}
-  - {land: JUDAH, power: ISRAEL_TRIBES, dates: "~1406-1050 BC", references: [JOS.15.1.KJV]}
+  - {land: JUDAH, power: CANAANITES, dates: "~2100-1405 BC", references: [JOS.12.7-24.KJV]}
+  - {land: JUDAH, power: ISRAEL_TRIBES, dates: "~1405-1050 BC", references: [JOS.15.1.KJV]}
   - {land: JUDAH, power: ISRAEL_UNITED, dates: "~1050-930 BC", references: [1SA.11.15.KJV]}
   - {land: JUDAH, power: JUDAH_KINGDOM, dates: "~930-586 BC", references: [1KI.12.17.KJV]}
   - {land: JUDAH, power: BABYLON_EMPIRE, dates: "~586-539 BC", references: [2KI.25.21-22.KJV]}
@@ -399,8 +399,8 @@ control:
   - {land: JUDAH, power: ROME, dates: "63 BC-395 AD", references: [LUK.2.1.KJV]}
 
   # Samaria and the northern hill country
-  - {land: SAMARIA, power: CANAANITES, dates: "~2100-1406 BC", references: [GEN.12.6.KJV]}
-  - {land: SAMARIA, power: ISRAEL_TRIBES, dates: "~1406-1050 BC", references: [JOS.17.1.KJV]}
+  - {land: SAMARIA, power: CANAANITES, dates: "~2100-1405 BC", references: [GEN.12.6.KJV]}
+  - {land: SAMARIA, power: ISRAEL_TRIBES, dates: "~1405-1050 BC", references: [JOS.17.1.KJV]}
   - {land: SAMARIA, power: ISRAEL_UNITED, dates: "~1050-930 BC", references: [1SA.11.15.KJV]}
   - {land: SAMARIA, power: ISRAEL_NORTH, dates: "~930-722 BC", references: [1KI.12.20.KJV]}
   - {land: SAMARIA, power: ASSYRIA_EMPIRE, dates: "~722-612 BC", references: [2KI.17.6.KJV, 2KI.17.24.KJV]}
@@ -414,8 +414,8 @@ control:
   - {land: SAMARIA, power: ROME, dates: "63 BC-395 AD", references: [JHN.4.4.KJV]}
 
   # Galilee
-  - {land: GALILEE, power: CANAANITES, dates: "~2100-1406 BC", references: [JOS.11.1.KJV]}
-  - {land: GALILEE, power: ISRAEL_TRIBES, dates: "~1406-1050 BC", references: [JOS.19.10.KJV]}
+  - {land: GALILEE, power: CANAANITES, dates: "~2100-1405 BC", references: [JOS.11.1.KJV]}
+  - {land: GALILEE, power: ISRAEL_TRIBES, dates: "~1405-1050 BC", references: [JOS.19.10.KJV]}
   - {land: GALILEE, power: ISRAEL_UNITED, dates: "~1050-930 BC"}
   - {land: GALILEE, power: ISRAEL_NORTH, dates: "~930-732 BC", references: [1KI.15.20.KJV]}
   - {land: GALILEE, power: ASSYRIA_EMPIRE, dates: "~732-612 BC", references: [2KI.15.29.KJV]}
@@ -429,8 +429,8 @@ control:
   - {land: GALILEE, power: ROME, dates: "63 BC-395 AD", references: [LUK.3.1.KJV]}
 
   # Gilead and Perea, east of the Jordan
-  - {land: GILEAD, power: CANAANITES, dates: "~2100-1406 BC", references: [NUM.21.21-24.KJV], note: "Ruled by the Amorite kings Sihon and Og before Israel came."}
-  - {land: GILEAD, power: ISRAEL_TRIBES, dates: "~1406-1050 BC", references: [NUM.32.33.KJV]}
+  - {land: GILEAD, power: CANAANITES, dates: "~2100-1405 BC", references: [NUM.21.21-24.KJV], note: "Ruled by the Amorite kings Sihon and Og before Israel came."}
+  - {land: GILEAD, power: ISRAEL_TRIBES, dates: "~1405-1050 BC", references: [NUM.32.33.KJV]}
   - {land: GILEAD, power: ISRAEL_UNITED, dates: "~1050-930 BC"}
   - {land: GILEAD, power: ISRAEL_NORTH, dates: "~930-732 BC"}
   - {land: GILEAD, power: ASSYRIA_EMPIRE, dates: "~732-612 BC", references: [2KI.15.29.KJV]}
@@ -443,8 +443,8 @@ control:
   - {land: GILEAD, power: ROME, dates: "63 BC-395 AD", source: history}
 
   # Lands around Israel
-  - {land: CANAAN, power: CANAANITES, dates: "~2100-1406 BC", references: [GEN.12.6.KJV]}
-  - {land: CANAAN, power: ISRAEL_TRIBES, dates: "~1406-1050 BC", references: [JOS.21.43.KJV]}
+  - {land: CANAAN, power: CANAANITES, dates: "~2100-1405 BC", references: [GEN.12.6.KJV]}
+  - {land: CANAAN, power: ISRAEL_TRIBES, dates: "~1405-1050 BC", references: [JOS.21.43.KJV]}
   - {land: CANAAN, power: ISRAEL_UNITED, dates: "~1050-930 BC"}
   - {land: PHILISTINE_TERRITORY, power: PHILISTINES, dates: "~2100-604 BC", references: [GEN.26.1.KJV, 1SA.6.17.KJV], note: "Genesis calls Abimelech of Gerar king of the Philistines. Outside the Bible the Philistines are known from about 1200 BC."}
   - {land: PHILISTINE_TERRITORY, power: BABYLON_EMPIRE, dates: "~604-539 BC", references: [JER.47.1.KJV], source: history}
