@@ -763,6 +763,7 @@ biblical_events:
     participants:
       - MOSES
       - JOSHUA
+      - CALEB
     tags:
       - biblical
       - covenant
@@ -1080,6 +1081,7 @@ biblical_events:
     participants:
       - DAVID
       - SAUL
+      - GOLIATH
     tags:
       - biblical
       - david
@@ -1460,7 +1462,9 @@ biblical_events:
     date: "~722 BC"
     location: SAMARIA
     description: "The Assyrians conquer the northern kingdom of Israel and exile the people"
-    participants: []
+    participants:
+      - HOSHEA_KING_OF_ISRAEL
+      - SHALMANESER_V
     tags:
       - biblical
       - kingdom
@@ -1488,6 +1492,7 @@ biblical_events:
       - HEZEKIAH
       - ISAIAH
       - GOD_FATHER
+      - SENNACHERIB
     tags:
       - biblical
       - warfare
@@ -1535,6 +1540,23 @@ biblical_events:
       - biblical
     references:
       - DAN.1.1-21.KJV
+  - id: NEBUCHADNEZZAR_DREAM
+    name: "Daniel Explains the King's Dream"
+    date: "~603 BC"
+    date_source: "Daniel 2:1 - the second year of Nebuchadnezzar's reign"
+    location: BABYLON
+    description: "Daniel tells Nebuchadnezzar his dream of a great image and what it means"
+    participants:
+      - DANIEL
+      - NEBUCHADNEZZAR
+      - GOD_FATHER
+    tags:
+      - biblical
+      - exile
+      - prophecy
+      - dream
+    references:
+      - DAN.2.1-49.KJV
   - id: FIERY_FURNACE
     name: Fiery Furnace
     date: "~594 BC"
@@ -1549,6 +1571,22 @@ biblical_events:
       - biblical
     references:
       - DAN.3.1-30.KJV
+  - id: WRITING_ON_THE_WALL
+    name: "The Writing on the Wall"
+    date: "~539 BC"
+    date_source: "Daniel 5:30-31 - the night Babylon fell to the Medes and Persians"
+    location: BABYLON
+    description: "A hand writes on the wall at Belshazzar's feast, Daniel reads the judgment, and Babylon falls that night"
+    participants:
+      - DANIEL
+      - BELSHAZZAR
+    tags:
+      - biblical
+      - exile
+      - prophecy
+      - judgment
+    references:
+      - DAN.5.1-31.KJV
   - id: DANIEL_LIONS_DEN
     name: Daniel in the Lions' Den
     date: "~539 BC"
@@ -1557,6 +1595,7 @@ biblical_events:
     participants:
       - DANIEL
       - GOD_FATHER
+      - DARIUS_THE_MEDE
     tags:
       - biblical
     references:
@@ -1568,6 +1607,7 @@ biblical_events:
     description: "King Cyrus of Persia allows the Jews to return to Jerusalem and rebuild the temple"
     participants:
       - ZERUBBABEL
+      - CYRUS
     tags:
       - biblical
       - kingdom
@@ -1629,6 +1669,7 @@ biblical_events:
     participants:
       - ESTHER
       - MORDECAI
+      - AHASUERUS
     tags:
       - biblical
       - redemption
@@ -1711,6 +1752,7 @@ biblical_events:
     participants:
       - JESUS
       - MARY_MOTHER_OF_JESUS
+      - HEROD_THE_GREAT
     tags:
       - biblical
       - christ
@@ -1728,6 +1770,7 @@ biblical_events:
       - JESUS
       - MARY_MOTHER_OF_JESUS
       - JOSEPH_HUSBAND_OF_MARY
+      - HEROD_THE_GREAT
     tags:
       - biblical
       - christ
@@ -1969,6 +2012,7 @@ biblical_events:
       - JESUS
       - MARY_MOTHER_OF_JESUS
       - JOHN_THE_APOSTLE
+      - MARY_MAGDALENE
     tags:
       - apostolic
       - atonement
@@ -3607,7 +3651,9 @@ biblical_events:
     date: "~1374 BC"
     location: CANAAN
     description: "Othniel delivers Israel from Mesopotamian oppression"
-    participants: []
+    participants:
+      - OTHNIEL
+      - CHUSHAN_RISHATHAIM
     tags:
       - biblical
     references:
@@ -3617,7 +3663,9 @@ biblical_events:
     date: "~1316 BC"
     location: MOAB
     description: "Left-handed judge Ehud kills Moabite king Eglon and delivers Israel"
-    participants: []
+    participants:
+      - EHUD
+      - EGLON
     tags:
       - biblical
       - kingdom
@@ -3670,7 +3718,8 @@ biblical_events:
     date: "~1129 BC"
     location: SHECHEM
     description: "Gideon's son Abimelech kills his brothers and becomes king"
-    participants: []
+    participants:
+      - ABIMELECH_SON_OF_GIDEON
     tags:
       - biblical
       - kingdom
@@ -3682,7 +3731,8 @@ biblical_events:
     date: "~1088 BC"
     location: GILEAD
     description: "Jephthah makes a rash vow and sacrifices his daughter after defeating Ammonites"
-    participants: []
+    participants:
+      - JEPHTHAH
     tags:
       - biblical
       - sacrifice
@@ -3981,6 +4031,7 @@ biblical_events:
     participants:
       - ESTHER
       - MORDECAI
+      - AHASUERUS
     tags:
       - biblical
       - kingdom
@@ -4386,6 +4437,24 @@ biblical_events:
     references:
       - LUK.22.50-51.KJV
       - JHN.18.10-11.KJV
+  - id: JESUS_BEFORE_PILATE
+    name: "Jesus Before Pilate"
+    date: "~30 AD"
+    location: JERUSALEM
+    description: "Pilate questions Jesus, sends him to Herod, then gives him up to be crucified"
+    participants:
+      - JESUS
+      - PONTIUS_PILATE
+      - HEROD_ANTIPAS
+    tags:
+      - biblical
+      - jesus
+      - trial
+      - new-testament
+    references:
+      - MAT.27.11-26.KJV
+      - LUK.23.1-25.KJV
+      - JHN.18.28-40.KJV
   - id: CHURCH_AT_ANTIOCH
     name: Church Established at Antioch
     date: "~42 AD"
@@ -4407,6 +4476,7 @@ biblical_events:
     description: "James, brother of John, is killed by sword under Herod Agrippa"
     participants:
       - JAMES_SON_OF_ZEBEDEE
+      - HEROD_AGRIPPA_I
     tags:
       - apostolic
       - biblical
@@ -4421,6 +4491,7 @@ biblical_events:
     description: "Peter is imprisoned by Herod but miraculously freed by an angel"
     participants:
       - PETER
+      - HEROD_AGRIPPA_I
     tags:
       - apostolic
       - biblical
@@ -4448,6 +4519,7 @@ biblical_events:
     description: "Paul exercises right as Roman citizen to appeal to Caesar"
     participants:
       - PAUL
+      - FESTUS
     tags:
       - abraham
       - apostolic
@@ -4472,28 +4544,28 @@ biblical_events:
     date_source: "Historical records - Roman historian Josephus and Tacitus document the siege and destruction"
     location: JERUSALEM
     description: "Roman armies under Titus destroy Jerusalem and the Second Temple, ending the Jewish revolt"
-    participants: []
+    participants:
+      - TITUS_EMPEROR
     tags:
       - post-biblical
       - apostolic-age
       - persecution
       - prophecy-fulfillment
     references: []
-
   - id: PERSECUTION_UNDER_NERO
     name: Persecution under Nero
     date: "64-68 AD"
     date_source: "Historical records - Roman historians Tacitus and Suetonius document Nero's persecution"
     location: ROME
     description: "Emperor Nero blames Christians for the Great Fire of Rome, beginning systematic persecution"
-    participants: []
+    participants:
+      - NERO
     tags:
       - post-biblical
       - apostolic-age
       - persecution
       - martyrdom
     references: []
-
   - id: DEATH_OF_PETER
     name: Death of Apostle Peter
     date: "~64 AD"
@@ -4531,7 +4603,7 @@ biblical_events:
     location: EPHESUS
     description: "John, the last surviving apostle, dies peacefully in Ephesus after writing his Gospel and letters"
     participants:
-      - JOHN
+      - JOHN_THE_APOSTLE
     tags:
       - post-biblical
       - apostolic-age
@@ -4546,14 +4618,14 @@ biblical_events:
     date_source: "Historical records - documented by Eusebius and Lactantius"
     location: ROMAN_EMPIRE
     description: "The Great Persecution - most severe and systematic persecution of Christians in Roman Empire"
-    participants: []
+    participants:
+      - DIOCLETIAN
     tags:
       - post-biblical
       - early-church
       - persecution
       - martyrdom
     references: []
-
   - id: COUNCIL_OF_JERUSALEM_POST_BIBLICAL
     name: Later Council Meetings
     date: "140-200 AD"
@@ -4590,21 +4662,22 @@ biblical_events:
     date_source: "Historical records - imperial proclamation documented by Lactantius and Eusebius"
     location: MILAN
     description: "Constantine and Licinius grant religious tolerance throughout the Roman Empire"
-    participants: []
+    participants:
+      - CONSTANTINE_THE_GREAT
     tags:
       - post-biblical
       - imperial-christianity
       - constantine
       - religious-freedom
     references: []
-
   - id: COUNCIL_OF_NICAEA
     name: Council of Nicaea
     date: "325 AD"
     date_source: "Historical records - documented by Eusebius and other contemporary historians"
     location: NICAEA
     description: "First ecumenical council convened by Constantine to address Arianism and establish the Nicene Creed"
-    participants: []
+    participants:
+      - CONSTANTINE_THE_GREAT
     tags:
       - post-biblical
       - imperial-christianity
@@ -4612,7 +4685,6 @@ biblical_events:
       - doctrine
       - constantine
     references: []
-
   - id: FALL_OF_ROME
     name: Fall of Rome
     date: "476 AD"
@@ -4710,7 +4782,8 @@ biblical_events:
     date_source: "Historical records - documented by Luther himself and contemporary witnesses"
     location: WITTENBERG
     description: "Martin Luther posts his 95 Theses challenging papal authority and indulgences"
-    participants: []
+    participants:
+      - MARTIN_LUTHER
     tags:
       - post-biblical
       - protestant-reformation
@@ -4718,14 +4791,14 @@ biblical_events:
       - reformation
       - protest
     references: []
-
   - id: DIET_OF_WORMS
     name: Diet of Worms
     date: "1521 AD"
     date_source: "Historical records - imperial proceedings documented by multiple witnesses"
     location: WORMS
     description: "Luther refuses to recant his teachings before Holy Roman Emperor Charles V"
-    participants: []
+    participants:
+      - MARTIN_LUTHER
     tags:
       - post-biblical
       - protestant-reformation
@@ -4733,7 +4806,6 @@ biblical_events:
       - imperial
       - defiance
     references: []
-
   - id: PEACE_OF_WESTPHALIA
     name: Peace of Westphalia
     date: "1648 AD"
@@ -4802,7 +4874,8 @@ biblical_events:
     date_source: "Historical records - Carey's own writings and Baptist Missionary Society documents"
     location: INDIA
     description: "William Carey, 'Father of Modern Missions,' begins missionary work in India"
-    participants: []
+    participants:
+      - WILLIAM_CAREY
     tags:
       - post-biblical
       - modern-missions
@@ -4810,14 +4883,14 @@ biblical_events:
       - india
       - missionary
     references: []
-
   - id: HUDSON_TAYLOR_CHINA
     name: Hudson Taylor to China
     date: "1853 AD"
     date_source: "Historical records - Taylor's writings and China Inland Mission documents"
     location: CHINA
     description: "Hudson Taylor begins missionary work in China, founding China Inland Mission"
-    participants: []
+    participants:
+      - HUDSON_TAYLOR
     tags:
       - post-biblical
       - modern-missions
@@ -4825,7 +4898,6 @@ biblical_events:
       - china
       - missionary
     references: []
-
   - id: BIBLE_SOCIETIES
     name: Formation of Bible Societies
     date: "1804-1850 AD"
@@ -4848,7 +4920,8 @@ biblical_events:
     date_source: "Historical records - documented by participants at Azusa Street Revival"
     location: LOS_ANGELES
     description: "Pentecostal revival begins at Azusa Street, emphasizing gifts of the Holy Spirit"
-    participants: []
+    participants:
+      - WILLIAM_SEYMOUR
     tags:
       - post-biblical
       - 20th-century
@@ -4856,7 +4929,6 @@ biblical_events:
       - revival
       - holy-spirit
     references: []
-
   - id: WORLD_COUNCIL_OF_CHURCHES
     name: World Council of Churches
     date: "1948 AD"
@@ -4878,7 +4950,8 @@ biblical_events:
     date_source: "Historical records - Lausanne Covenant and Congress documents"
     location: LAUSANNE
     description: "Lausanne Congress on World Evangelization launches global missions strategy"
-    participants: []
+    participants:
+      - BILLY_GRAHAM
     tags:
       - post-biblical
       - 20th-century

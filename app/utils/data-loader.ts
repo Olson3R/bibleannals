@@ -1,7 +1,7 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import yaml from 'js-yaml';
-import type { BiblicalPerson, BiblicalEvent, BiblicalRegion, TimelinePeriod, FamilyGroup } from '../types/biblical';
+import type { BiblicalPerson, BiblicalEvent, BiblicalRegion, TimelinePeriod, FamilyGroup, RulersData } from '../types/biblical';
 import { timelinePeriods } from '../data/timeline-periods';
 
 export interface ScripturePassage {
@@ -18,6 +18,17 @@ export interface ScripturePassage {
 export function getPassages(): ScripturePassage[] {
   const file = readFileSync(join(process.cwd(), 'data', 'passages.yaml'), 'utf-8');
   return (yaml.load(file) as { passages: ScripturePassage[] }).passages;
+}
+
+let cachedRulers: RulersData | null = null;
+
+/** Who ruled each land and when, from data/rulers.yaml. */
+export function getRulersData(): RulersData {
+  if (!cachedRulers) {
+    const file = readFileSync(join(process.cwd(), 'data', 'rulers.yaml'), 'utf-8');
+    cachedRulers = yaml.load(file) as RulersData;
+  }
+  return cachedRulers;
 }
 
 let cachedData: {

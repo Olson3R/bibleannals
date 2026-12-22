@@ -1,0 +1,506 @@
+# Who ruled the lands of the Bible, and when.
+#
+# powers:  kingdoms, empires and offices.
+# reigns:  who led a power. A reign with "over" ruled only those lands within it, such as a
+#          governor or a Herod under Rome; one without "over" led the whole power.
+#          "ruler" names a person in people.yaml; "name" is used instead for a line of rulers
+#          or one that has no page of their own.
+# control: which power held each land, and when. A place takes the entries of the nearest
+#          area above it (part_of in regions.yaml) that has any.
+# source:  bible (the default) when Scripture names the ruler or the rule; history when only
+#          other records do. Dates follow the site's chronology, with Thiele's dates for the
+#          kings of Israel and Judah, and are approximate before about 700 BC.
+
+powers:
+  - id: CANAANITES
+    name: Canaanite cities
+    kind: city-states
+    description: "Cities of Canaan, each with its own king, such as Salem and Jebus (Jerusalem)"
+    references: [GEN.14.18.KJV, JOS.12.7-24.KJV]
+  - id: ISRAEL_TRIBES
+    name: Israel under Moses, Joshua and the judges
+    kind: tribes
+    description: "The twelve tribes, led by Moses and Joshua, then by judges raised up in times of trouble"
+    references: [JDG.2.16.KJV, JDG.21.25.KJV]
+  - id: ISRAEL_UNITED
+    name: Kingdom of Israel
+    kind: kingdom
+    description: "The united kingdom of Saul, David and Solomon"
+    references: [1SA.10.24.KJV, 1KI.4.1.KJV]
+  - id: ISRAEL_NORTH
+    name: Kingdom of Israel (northern)
+    kind: kingdom
+    description: "The ten northern tribes after the kingdom divided, with Samaria as capital from Omri on"
+    references: [1KI.12.20.KJV, 2KI.17.6.KJV]
+  - id: JUDAH_KINGDOM
+    name: Kingdom of Judah
+    kind: kingdom
+    description: "The southern kingdom ruled by David's line from Jerusalem"
+    references: [1KI.12.21.KJV, 2KI.25.21.KJV]
+  - id: PHILISTINES
+    name: Philistines
+    kind: city-states
+    description: "Gaza, Ashkelon, Ashdod, Gath and Ekron, each ruled by a lord"
+    references: [JOS.13.3.KJV, 1SA.6.17.KJV]
+  - id: PHOENICIANS
+    name: Tyre and Sidon
+    kind: city-states
+    description: "Trading cities on the coast north of Israel"
+    references: [1KI.5.1.KJV, EZK.27.3.KJV]
+  - id: ARAM
+    name: Aram (Syria)
+    kind: kingdom
+    description: "Kingdom ruled from Damascus, often at war with Israel"
+    references: [1KI.20.1.KJV, 2KI.16.9.KJV]
+  - id: MOAB_KINGDOM
+    name: Moab
+    kind: kingdom
+    description: "Kingdom east of the Dead Sea"
+    references: [NUM.22.4.KJV, 2KI.3.4.KJV]
+  - id: EGYPT_KINGDOM
+    name: Egypt
+    kind: kingdom
+    description: "Kingdom of the pharaohs along the Nile"
+    references: [GEN.12.15.KJV, 2KI.23.29.KJV]
+  - id: ASSYRIA_EMPIRE
+    name: Assyria
+    kind: empire
+    description: "Empire ruled from Nineveh, which ended the northern kingdom of Israel"
+    references: [2KI.17.6.KJV, NAM.3.7.KJV]
+  - id: BABYLON_EMPIRE
+    name: Babylon
+    kind: empire
+    description: "Empire of the Chaldeans, which took Judah into exile"
+    references: [2KI.24.1.KJV, DAN.1.1.KJV]
+  - id: PERSIA_EMPIRE
+    name: Persia
+    kind: empire
+    description: "Empire of the Medes and Persians, which let the exiles return"
+    references: [EZR.1.1.KJV, DAN.5.28.KJV]
+  - id: MACEDON
+    name: Alexander's empire
+    kind: empire
+    description: "Alexander the Great's conquest of the Persian Empire, foretold as the kingdom of Grecia"
+    references: [DAN.8.21.KJV]
+    source: history
+  - id: PTOLEMIES
+    name: Ptolemaic kingdom
+    kind: kingdom
+    description: "Greek kings of Egypt descended from Alexander's general Ptolemy"
+    references: [DAN.11.5.KJV]
+    source: history
+  - id: SELEUCIDS
+    name: Seleucid kingdom
+    kind: kingdom
+    description: "Greek kings of Syria descended from Alexander's general Seleucus"
+    references: [DAN.11.6.KJV]
+    source: history
+  - id: HASMONEANS
+    name: Hasmonean kingdom
+    kind: kingdom
+    description: "Jewish kingdom of the Maccabees' descendants, between the testaments"
+    source: history
+  - id: ROME
+    name: Rome
+    kind: empire
+    description: "The Roman Republic, then the empire of the Caesars"
+    references: [LUK.2.1.KJV, JHN.19.12.KJV]
+  - id: NABATAEA
+    name: Nabataea
+    kind: kingdom
+    description: "Arab kingdom south and east of the Dead Sea, ruled from Petra"
+    references: [2CO.11.32.KJV]
+  - id: PARTHIA
+    name: Parthia
+    kind: empire
+    description: "Empire east of the Euphrates that ruled Babylon in New Testament times"
+    references: [ACT.2.9.KJV]
+  - id: HIGH_PRIESTHOOD
+    name: High priest
+    kind: office
+    description: "Head of the priests, and in Roman times leader of the council at Jerusalem"
+    references: [EXO.28.1.KJV, JHN.18.13.KJV]
+
+reigns:
+  # Israel before the kings
+  - ruler: MOSES
+    power: ISRAEL_TRIBES
+    title: Leader
+    dates: "~1446-1406 BC"
+    references: [EXO.3.10.KJV, DEU.34.5.KJV]
+  - ruler: JOSHUA
+    power: ISRAEL_TRIBES
+    title: Leader
+    dates: "~1406-1382 BC"
+    references: [JOS.1.1-2.KJV, JOS.24.29.KJV]
+  - ruler: OTHNIEL
+    power: ISRAEL_TRIBES
+    title: Judge
+    dates: "~1374-1334 BC"
+    references: [JDG.3.9-11.KJV]
+    note: "The land had rest forty years, and then Othniel died."
+  - ruler: EHUD
+    power: ISRAEL_TRIBES
+    title: Judge
+    dates: "~1316 BC"
+    references: [JDG.3.15-30.KJV]
+    note: "The land then had rest eighty years. The Bible does not say how long Ehud judged."
+  - ruler: DEBORAH
+    power: ISRAEL_TRIBES
+    title: Judge
+    dates: "~1209-1169 BC"
+    references: [JDG.4.4.KJV, JDG.5.31.KJV]
+  - ruler: GIDEON
+    power: ISRAEL_TRIBES
+    title: Judge
+    dates: "~1169-1129 BC"
+    references: [JDG.6.11-14.KJV, JDG.8.28.KJV]
+  - ruler: ABIMELECH_SON_OF_GIDEON
+    power: ISRAEL_TRIBES
+    title: King at Shechem
+    over: [SAMARIA]
+    dates: "~1129-1126 BC"
+    references: [JDG.9.6.KJV, JDG.9.22.KJV]
+  - ruler: JEPHTHAH
+    power: ISRAEL_TRIBES
+    title: Judge
+    dates: "~1088-1082 BC"
+    references: [JDG.11.11.KJV, JDG.12.7.KJV]
+  - ruler: ELI
+    power: ISRAEL_TRIBES
+    title: Judge and priest
+    dates: "~1118-1078 BC"
+    references: [1SA.4.18.KJV]
+  - ruler: SAMSON
+    power: ISRAEL_TRIBES
+    title: Judge
+    dates: "~1065-1045 BC"
+    references: [JDG.15.20.KJV, JDG.16.31.KJV]
+  - ruler: SAMUEL
+    power: ISRAEL_TRIBES
+    title: Judge
+    dates: "~1078-1050 BC"
+    references: [1SA.7.15.KJV]
+    note: "Samuel judged Israel all his life, alongside Saul once Saul was king."
+
+  # Kings who oppressed Israel under the judges
+  - ruler: CHUSHAN_RISHATHAIM
+    power: ARAM
+    title: King of Mesopotamia, ruling over Israel
+    over: [CANAAN, JUDAH, SAMARIA, GALILEE, GILEAD]
+    dates: "~1382-1374 BC"
+    references: [JDG.3.8.KJV]
+    note: "Israel served him eight years."
+  - ruler: EGLON
+    power: MOAB_KINGDOM
+    title: King of Moab
+    dates: "~1334-1316 BC"
+    references: [JDG.3.12.KJV]
+  - ruler: EGLON
+    power: MOAB_KINGDOM
+    title: King of Moab, ruling over Israel
+    over: [JUDAH]
+    dates: "~1334-1316 BC"
+    references: [JDG.3.13-14.KJV]
+    note: "He took the city of palm trees, near Jericho, and Israel served him eighteen years."
+  - ruler: JABIN
+    power: CANAANITES
+    title: King of Canaan, reigning in Hazor
+    over: [GALILEE]
+    dates: "~1229-1209 BC"
+    references: [JDG.4.2-3.KJV]
+    note: "He oppressed Israel twenty years."
+
+  # The united kingdom
+  - ruler: SAUL
+    power: ISRAEL_UNITED
+    title: King
+    dates: "~1050-1010 BC"
+    references: [1SA.10.24.KJV, 1SA.31.6.KJV]
+  - ruler: ISHBOSHETH
+    power: ISRAEL_UNITED
+    title: King over Israel
+    over: [SAMARIA, GALILEE, GILEAD]
+    dates: "~1010-1008 BC"
+    references: [2SA.2.8-10.KJV]
+  - ruler: DAVID
+    power: ISRAEL_UNITED
+    title: King over Judah, at Hebron
+    over: [JUDAH]
+    dates: "~1010-1003 BC"
+    references: [2SA.2.4.KJV, 2SA.5.5.KJV]
+  - ruler: DAVID
+    power: ISRAEL_UNITED
+    title: King
+    dates: "~1003-970 BC"
+    references: [2SA.5.3-5.KJV]
+  - ruler: SOLOMON
+    power: ISRAEL_UNITED
+    title: King
+    dates: "~970-930 BC"
+    references: [1KI.1.39.KJV, 1KI.11.42.KJV]
+
+  # Kings of Judah
+  - {ruler: REHOBOAM, power: JUDAH_KINGDOM, title: King, dates: "~930-913 BC", references: [1KI.14.21.KJV]}
+  - {ruler: ABIJAM, power: JUDAH_KINGDOM, title: King, dates: "~913-911 BC", references: [1KI.15.1-2.KJV]}
+  - {ruler: ASA, power: JUDAH_KINGDOM, title: King, dates: "~911-870 BC", references: [1KI.15.9-10.KJV]}
+  - {ruler: JEHOSHAPHAT, power: JUDAH_KINGDOM, title: King, dates: "~870-848 BC", references: [1KI.22.41-42.KJV]}
+  - {ruler: JEHORAM_KING_OF_JUDAH, power: JUDAH_KINGDOM, title: King, dates: "~848-841 BC", references: [2KI.8.16-17.KJV]}
+  - {ruler: AHAZIAH_KING_OF_JUDAH, power: JUDAH_KINGDOM, title: King, dates: "~841 BC", references: [2KI.8.25-26.KJV]}
+  - {ruler: ATHALIAH, power: JUDAH_KINGDOM, title: Queen, dates: "~841-835 BC", references: [2KI.11.1-3.KJV]}
+  - {ruler: JOASH_KING_OF_JUDAH, power: JUDAH_KINGDOM, title: King, dates: "~835-796 BC", references: [2KI.12.1.KJV]}
+  - {ruler: AMAZIAH, power: JUDAH_KINGDOM, title: King, dates: "~796-767 BC", references: [2KI.14.1-2.KJV]}
+  - {ruler: AZARIAH, power: JUDAH_KINGDOM, title: King, dates: "~767-740 BC", references: [2KI.15.1-2.KJV], note: "Also called Uzziah. His reign is counted from about 792 BC, shared with his father at first."}
+  - {ruler: JOTHAM, power: JUDAH_KINGDOM, title: King, dates: "~740-732 BC", references: [2KI.15.32-33.KJV], note: "He ruled for his father Azariah from about 750 BC, when Azariah became a leper (2 Kings 15:5)."}
+  - {ruler: AHAZ, power: JUDAH_KINGDOM, title: King, dates: "~732-715 BC", references: [2KI.16.1-2.KJV]}
+  - {ruler: HEZEKIAH, power: JUDAH_KINGDOM, title: King, dates: "~715-686 BC", references: [2KI.18.1-2.KJV]}
+  - {ruler: MANASSEH_KING_OF_JUDAH, power: JUDAH_KINGDOM, title: King, dates: "~686-642 BC", references: [2KI.21.1.KJV], note: "His fifty-five years are counted from about 697 BC, shared with Hezekiah at first."}
+  - {ruler: AMON, power: JUDAH_KINGDOM, title: King, dates: "~642-640 BC", references: [2KI.21.19.KJV]}
+  - {ruler: JOSIAH, power: JUDAH_KINGDOM, title: King, dates: "~640-609 BC", references: [2KI.22.1.KJV]}
+  - {ruler: JEHOAHAZ, power: JUDAH_KINGDOM, title: King, dates: "~609 BC", references: [2KI.23.31.KJV], note: "He reigned three months before Pharaoh Necho took him to Egypt."}
+  - {ruler: JEHOIAKIM, power: JUDAH_KINGDOM, title: King, dates: "~609-598 BC", references: [2KI.23.34-36.KJV], note: "Made king by Pharaoh Necho, then subject to Nebuchadnezzar (2 Kings 24:1)."}
+  - {ruler: JEHOIACHIN, power: JUDAH_KINGDOM, title: King, dates: "~598-597 BC", references: [2KI.24.8.KJV]}
+  - {ruler: ZEDEKIAH, power: JUDAH_KINGDOM, title: King, dates: "~597-586 BC", references: [2KI.24.17-18.KJV], note: "Made king by Nebuchadnezzar."}
+
+  # Kings of Israel, the northern kingdom
+  - {ruler: JEROBOAM_I, power: ISRAEL_NORTH, title: King, dates: "~930-909 BC", references: [1KI.12.20.KJV, 1KI.14.20.KJV]}
+  - {ruler: NADAB_KING_OF_ISRAEL, power: ISRAEL_NORTH, title: King, dates: "~909-908 BC", references: [1KI.15.25.KJV]}
+  - {ruler: BAASHA, power: ISRAEL_NORTH, title: King, dates: "~908-886 BC", references: [1KI.15.33.KJV]}
+  - {ruler: ELAH_KING_OF_ISRAEL, power: ISRAEL_NORTH, title: King, dates: "~886-885 BC", references: [1KI.16.8.KJV]}
+  - {ruler: ZIMRI, power: ISRAEL_NORTH, title: King, dates: "~885 BC", references: [1KI.16.15.KJV], note: "He reigned seven days."}
+  - {ruler: OMRI, power: ISRAEL_NORTH, title: King, dates: "~885-874 BC", references: [1KI.16.23-24.KJV], note: "Tibni contended with him for the throne at first (1 Kings 16:21-22)."}
+  - {ruler: AHAB, power: ISRAEL_NORTH, title: King, dates: "~874-853 BC", references: [1KI.16.29.KJV]}
+  - {ruler: AHAZIAH_KING_OF_ISRAEL, power: ISRAEL_NORTH, title: King, dates: "~853-852 BC", references: [1KI.22.51.KJV]}
+  - {ruler: JORAM_KING_OF_ISRAEL, power: ISRAEL_NORTH, title: King, dates: "~852-841 BC", references: [2KI.3.1.KJV], note: "Also called Jehoram."}
+  - {ruler: JEHU, power: ISRAEL_NORTH, title: King, dates: "~841-814 BC", references: [2KI.9.6.KJV, 2KI.10.36.KJV]}
+  - {ruler: JEHOAHAZ_KING_OF_ISRAEL, power: ISRAEL_NORTH, title: King, dates: "~814-798 BC", references: [2KI.13.1.KJV]}
+  - {ruler: JEHOASH_KING_OF_ISRAEL, power: ISRAEL_NORTH, title: King, dates: "~798-782 BC", references: [2KI.13.10.KJV]}
+  - {ruler: JEROBOAM_II, power: ISRAEL_NORTH, title: King, dates: "~782-753 BC", references: [2KI.14.23.KJV]}
+  - {ruler: ZACHARIAH_KING_OF_ISRAEL, power: ISRAEL_NORTH, title: King, dates: "~753 BC", references: [2KI.15.8.KJV], note: "He reigned six months."}
+  - {ruler: SHALLUM_KING_OF_ISRAEL, power: ISRAEL_NORTH, title: King, dates: "~752 BC", references: [2KI.15.13.KJV], note: "He reigned one month."}
+  - {ruler: MENAHEM, power: ISRAEL_NORTH, title: King, dates: "~752-742 BC", references: [2KI.15.17.KJV]}
+  - {ruler: PEKAHIAH, power: ISRAEL_NORTH, title: King, dates: "~742-740 BC", references: [2KI.15.23.KJV]}
+  - {ruler: PEKAH, power: ISRAEL_NORTH, title: King, dates: "~740-732 BC", references: [2KI.15.27.KJV], note: "His twenty years are counted from about 752 BC, when he may have ruled east of the Jordan."}
+  - {ruler: HOSHEA_KING_OF_ISRAEL, power: ISRAEL_NORTH, title: King, dates: "~732-722 BC", references: [2KI.17.1.KJV]}
+
+  # Neighbouring kings
+  - {ruler: HIRAM, power: PHOENICIANS, title: King of Tyre, dates: "~980-947 BC", references: [1KI.5.1.KJV], note: "Reign dates from Josephus's list of the kings of Tyre."}
+  - {ruler: BEN_HADAD, power: ARAM, title: King of Syria, dates: "~860-842 BC", references: [1KI.20.1.KJV, 2KI.8.7.KJV], note: "Several kings of Damascus bore this name. This is the one who fought Ahab."}
+  - {ruler: HAZAEL, power: ARAM, title: King of Syria, dates: "~842-796 BC", references: [2KI.8.15.KJV]}
+  - {ruler: REZIN, power: ARAM, title: King of Syria, dates: "~750-732 BC", references: [2KI.16.5.KJV, 2KI.16.9.KJV]}
+  - {ruler: MESHA, power: MOAB_KINGDOM, title: King of Moab, dates: "~852 BC", references: [2KI.3.4-5.KJV], note: "He rebelled against Israel after Ahab died."}
+
+  # Egypt
+  - {ruler: SHISHAK, power: EGYPT_KINGDOM, title: Pharaoh, dates: "~945-924 BC", references: [1KI.14.25.KJV], note: "Usually identified with Sheshonq I."}
+  - {ruler: SO_KING_OF_EGYPT, power: EGYPT_KINGDOM, title: King of Egypt, dates: "~725 BC", references: [2KI.17.4.KJV], note: "Who he was is debated."}
+  - {ruler: TIRHAKAH, power: EGYPT_KINGDOM, title: King of Ethiopia and Egypt, dates: "~690-664 BC", references: [2KI.19.9.KJV]}
+  - {ruler: PHARAOH_NECHO, power: EGYPT_KINGDOM, title: Pharaoh, dates: "~610-595 BC", references: [2KI.23.29.KJV, JER.46.2.KJV]}
+  - {ruler: PHARAOH_HOPHRA, power: EGYPT_KINGDOM, title: Pharaoh, dates: "~589-570 BC", references: [JER.44.30.KJV]}
+
+  # Assyria
+  - {ruler: TIGLATH_PILESER_III, power: ASSYRIA_EMPIRE, title: King of Assyria, dates: "~745-727 BC", references: [2KI.15.29.KJV, 2KI.16.7.KJV], note: "Also called Pul (2 Kings 15:19)."}
+  - {ruler: SHALMANESER_V, power: ASSYRIA_EMPIRE, title: King of Assyria, dates: "~727-722 BC", references: [2KI.17.3.KJV, 2KI.18.9.KJV]}
+  - {ruler: SARGON_II, power: ASSYRIA_EMPIRE, title: King of Assyria, dates: "~722-705 BC", references: [ISA.20.1.KJV]}
+  - {ruler: SENNACHERIB, power: ASSYRIA_EMPIRE, title: King of Assyria, dates: "~705-681 BC", references: [2KI.18.13.KJV, 2KI.19.36-37.KJV]}
+  - {ruler: ESARHADDON, power: ASSYRIA_EMPIRE, title: King of Assyria, dates: "~681-669 BC", references: [2KI.19.37.KJV, EZR.4.2.KJV]}
+  - {ruler: ASHURBANIPAL, power: ASSYRIA_EMPIRE, title: King of Assyria, dates: "~669-631 BC", references: [EZR.4.10.KJV], note: "Usually taken to be the Asnapper of Ezra 4:10."}
+  - {name: Later kings of Assyria, power: ASSYRIA_EMPIRE, title: King of Assyria, dates: "~631-609 BC", source: history, note: "Ashur-etil-ilani, Sin-shar-ishkun and Ashur-uballit II. Nineveh fell in 612 BC."}
+
+  # Babylon
+  - {ruler: MERODACH_BALADAN, power: BABYLON_EMPIRE, title: King of Babylon, over: [BABYLON], dates: "~721-710 BC", references: [2KI.20.12.KJV, ISA.39.1.KJV], note: "He ruled Babylon in defiance of Assyria, and again briefly in 703 BC."}
+  - {name: Nabopolassar, power: BABYLON_EMPIRE, title: King of Babylon, dates: "~626-605 BC", source: history, note: "Father of Nebuchadnezzar."}
+  - {ruler: NEBUCHADNEZZAR, power: BABYLON_EMPIRE, title: King of Babylon, dates: "~605-562 BC", references: [2KI.24.1.KJV, DAN.1.1.KJV]}
+  - {ruler: EVIL_MERODACH, power: BABYLON_EMPIRE, title: King of Babylon, dates: "~562-560 BC", references: [2KI.25.27.KJV]}
+  - {name: Neriglissar, power: BABYLON_EMPIRE, title: King of Babylon, dates: "~560-556 BC", source: history, note: "Possibly the Nergal-sharezer of Jeremiah 39:3."}
+  - {name: Nabonidus, power: BABYLON_EMPIRE, title: King of Babylon, dates: "~556-539 BC", source: history, note: "Father of Belshazzar. He spent years at Tema in Arabia and left Belshazzar to rule Babylon."}
+  - {ruler: BELSHAZZAR, power: BABYLON_EMPIRE, title: "King, reigning for his father in Babylon", over: [BABYLON], dates: "~553-539 BC", references: [DAN.5.1.KJV, DAN.5.30.KJV]}
+  - {ruler: GEDALIAH, power: BABYLON_EMPIRE, title: Governor of Judah, over: [JUDAH], dates: "~586 BC", references: [2KI.25.22.KJV, JER.40.5.KJV], note: "Killed after a few months (2 Kings 25:25)."}
+
+  # Persia
+  - {ruler: CYRUS, power: PERSIA_EMPIRE, title: King of Persia, dates: "~559-530 BC", references: [EZR.1.1-2.KJV, ISA.45.1.KJV], note: "King of Persia from about 559 BC. He took Babylon in 539 BC."}
+  - {ruler: DARIUS_THE_MEDE, power: PERSIA_EMPIRE, title: King over the realm of the Chaldeans, over: [BABYLON], dates: "~539-538 BC", references: [DAN.5.31.KJV, DAN.9.1.KJV], note: "Who he was is debated. Suggestions include Cyrus's general Gubaru and Cyrus himself."}
+  - {name: Cambyses, power: PERSIA_EMPIRE, title: King of Persia, dates: "~530-522 BC", source: history, note: "Son of Cyrus. He conquered Egypt in 525 BC."}
+  - {ruler: DARIUS_I, power: PERSIA_EMPIRE, title: King of Persia, dates: "~522-486 BC", references: [EZR.4.24.KJV, HAG.1.1.KJV]}
+  - {ruler: AHASUERUS, power: PERSIA_EMPIRE, title: King of Persia, dates: "~486-465 BC", references: [EST.1.1.KJV, EZR.4.6.KJV], note: "Usually identified with Xerxes I."}
+  - {ruler: ARTAXERXES_I, power: PERSIA_EMPIRE, title: King of Persia, dates: "~465-424 BC", references: [EZR.7.1.KJV, NEH.2.1.KJV]}
+  - {name: Later kings of Persia, power: PERSIA_EMPIRE, title: King of Persia, dates: "~424-330 BC", source: history, note: "From Darius II, perhaps the Darius the Persian of Nehemiah 12:22, to Darius III, who lost the empire to Alexander."}
+  - {ruler: SHESHBAZZAR, power: PERSIA_EMPIRE, title: Governor of Judah, over: [JUDAH], dates: "~538 BC", references: [EZR.1.8.KJV, EZR.5.14.KJV]}
+  - {ruler: ZERUBBABEL, power: PERSIA_EMPIRE, title: Governor of Judah, over: [JUDAH], dates: "~520-515 BC", references: [HAG.1.1.KJV, EZR.5.2.KJV], note: "He led the first return about 538 BC. Haggai calls him governor in 520 BC."}
+  - {ruler: NEHEMIAH, power: PERSIA_EMPIRE, title: Governor of Judah, over: [JUDAH], dates: "~445-433 BC", references: [NEH.5.14.KJV]}
+
+  # Between the testaments
+  - {name: Alexander the Great, power: MACEDON, title: King of Macedon, dates: "~336-323 BC", source: history, note: "He took Syria, Judea and Egypt in 332 BC. Daniel 8:21 foretells the first king of Grecia."}
+  - {name: The Ptolemies, power: PTOLEMIES, title: Kings of Egypt, dates: "~323-30 BC", source: history, note: "From Ptolemy I to Cleopatra VII. They held Judea until 198 BC."}
+  - {name: The Seleucids, power: SELEUCIDS, title: Kings of Syria, dates: "~312-63 BC", source: history, note: "From Seleucus I. Antiochus IV (175-164 BC) defiled the temple, which led to the Maccabean revolt."}
+  - {name: The Hasmoneans, power: HASMONEANS, title: High priests and kings, dates: "~142-63 BC", source: history, note: "Descendants of the Maccabees, from Simon to Aristobulus II."}
+  - {name: Hasmonean rulers under Rome, power: ROME, title: High priest and ethnarch, over: [JUDAH, SAMARIA, GALILEE, GILEAD], dates: "~63-37 BC", source: history, note: "Hyrcanus II, then Antigonus, until Herod took Jerusalem."}
+
+  # Rome
+  - {name: The Roman Republic, power: ROME, title: Consuls and generals, dates: "~63-27 BC", source: history, note: "Pompey took Jerusalem in 63 BC. Julius Caesar and Mark Antony followed."}
+  - {ruler: AUGUSTUS, power: ROME, title: Emperor, dates: "27 BC-14 AD", references: [LUK.2.1.KJV]}
+  - {ruler: TIBERIUS, power: ROME, title: Emperor, dates: "14-37 AD", references: [LUK.3.1.KJV]}
+  - {name: Caligula, power: ROME, title: Emperor, dates: "37-41 AD", source: history}
+  - {ruler: CLAUDIUS, power: ROME, title: Emperor, dates: "41-54 AD", references: [ACT.11.28.KJV, ACT.18.2.KJV]}
+  - {ruler: NERO, power: ROME, title: Emperor, dates: "54-68 AD", references: [ACT.25.11.KJV], note: "The Caesar to whom Paul appealed, though Acts does not name him."}
+  - {name: "Galba, Otho and Vitellius", power: ROME, title: Emperors, dates: "68-69 AD", source: history}
+  - {name: Vespasian, power: ROME, title: Emperor, dates: "69-79 AD", source: history}
+  - {ruler: TITUS_EMPEROR, power: ROME, title: Emperor, dates: "79-81 AD", source: history, note: "As his father's general he took Jerusalem in 70 AD."}
+  - {name: Domitian, power: ROME, title: Emperor, dates: "81-96 AD", source: history}
+  - {name: Later emperors, power: ROME, title: Emperors, dates: "96-284 AD", source: history, note: "From Nerva and Trajan to Carinus."}
+  - {ruler: DIOCLETIAN, power: ROME, title: Emperor, dates: "284-305 AD", source: history}
+  - {name: Emperors after Diocletian, power: ROME, title: Emperors, dates: "305-306 AD", source: history, note: "Constantius and Galerius, among others."}
+  - {ruler: CONSTANTINE_THE_GREAT, power: ROME, title: Emperor, dates: "306-337 AD", source: history, note: "He shared the empire with rivals until 324 AD."}
+
+  # Under Rome: the Herods
+  - {ruler: HEROD_THE_GREAT, power: ROME, title: King of Judea, over: [JUDAH, SAMARIA, GALILEE, GILEAD, ITUREA], dates: "37-4 BC", references: [MAT.2.1.KJV, LUK.1.5.KJV]}
+  - {ruler: HEROD_ARCHELAUS, power: ROME, title: Ethnarch, over: [JUDAH, SAMARIA], dates: "4 BC-6 AD", references: [MAT.2.22.KJV]}
+  - {ruler: HEROD_ANTIPAS, power: ROME, title: Tetrarch, over: [GALILEE, GILEAD], dates: "4 BC-39 AD", references: [LUK.3.1.KJV, LUK.23.7.KJV]}
+  - {ruler: PHILIP_THE_TETRARCH, power: ROME, title: Tetrarch, over: [ITUREA], dates: "4 BC-34 AD", references: [LUK.3.1.KJV]}
+  - {ruler: HEROD_AGRIPPA_I, power: ROME, title: King, over: [ITUREA], dates: "37-44 AD", references: [ACT.12.1.KJV]}
+  - {ruler: HEROD_AGRIPPA_I, power: ROME, title: King, over: [GALILEE, GILEAD], dates: "39-44 AD", references: [ACT.12.1.KJV]}
+  - {ruler: HEROD_AGRIPPA_I, power: ROME, title: King, over: [JUDAH, SAMARIA], dates: "41-44 AD", references: [ACT.12.1-3.KJV, ACT.12.23.KJV]}
+  - {ruler: HEROD_AGRIPPA_II, power: ROME, title: King, over: [ITUREA], dates: "53-93 AD", references: [ACT.25.13.KJV, ACT.26.28.KJV], note: "From 54 AD he also held some towns of Galilee and Perea."}
+
+  # Under Rome: governors
+  - {name: Roman prefects, power: ROME, title: Prefect of Judea, over: [JUDAH, SAMARIA], dates: "6-26 AD", source: history, note: "Coponius, Marcus Ambivulus, Annius Rufus and Valerius Gratus."}
+  - {ruler: PONTIUS_PILATE, power: ROME, title: Governor of Judea, over: [JUDAH, SAMARIA], dates: "26-36 AD", references: [LUK.3.1.KJV, MAT.27.2.KJV]}
+  - {name: Roman prefects, power: ROME, title: Prefect of Judea, over: [JUDAH, SAMARIA], dates: "36-41 AD", source: history, note: "Marcellus and Marullus."}
+  - {name: Roman procurators, power: ROME, title: Procurator of Judea, over: [JUDAH, SAMARIA, GALILEE, GILEAD], dates: "44-52 AD", source: history, note: "Cuspius Fadus, Tiberius Julius Alexander and Ventidius Cumanus."}
+  - {ruler: FELIX, power: ROME, title: Governor of Judea, over: [JUDAH, SAMARIA, GALILEE, GILEAD], dates: "52-59 AD", references: [ACT.23.24.KJV, ACT.24.27.KJV]}
+  - {ruler: FESTUS, power: ROME, title: Governor of Judea, over: [JUDAH, SAMARIA, GALILEE, GILEAD], dates: "59-62 AD", references: [ACT.24.27.KJV, ACT.25.1.KJV]}
+  - {name: Roman procurators, power: ROME, title: Procurator of Judea, over: [JUDAH, SAMARIA, GALILEE, GILEAD], dates: "62-66 AD", source: history, note: "Lucceius Albinus and Gessius Florus, until the Jewish revolt."}
+  - {ruler: QUIRINIUS, power: ROME, title: Governor of Syria, over: [SYRIA], dates: "6-12 AD", references: [LUK.2.2.KJV], note: "Luke 2:2 dates a census to his time. How it fits with Herod's reign is debated."}
+  - {ruler: SERGIUS_PAULUS, power: ROME, title: Proconsul of Cyprus, over: [CYPRUS], dates: "~46-48 AD", references: [ACT.13.7.KJV]}
+  - {ruler: GALLIO, power: ROME, title: Proconsul of Achaia, over: [GREECE], dates: "51-52 AD", references: [ACT.18.12.KJV], note: "An inscription found at Delphi dates his year in office."}
+  - {ruler: ARETAS_IV, power: NABATAEA, title: King of the Nabataeans, dates: "9 BC-40 AD", references: [2CO.11.32.KJV]}
+
+  # High priests
+  - {ruler: AARON, power: HIGH_PRIESTHOOD, title: High priest, dates: "~1446-1407 BC", references: [EXO.28.1.KJV, NUM.20.28.KJV]}
+  - {ruler: ANNAS, power: HIGH_PRIESTHOOD, title: High priest, dates: "6-15 AD", references: [LUK.3.2.KJV, JHN.18.13.KJV], note: "Removed by Rome in 15 AD, but still called high priest while his son-in-law Caiaphas held the office."}
+  - {name: "Ishmael, Eleazar and Simon", power: HIGH_PRIESTHOOD, title: High priests, dates: "15-18 AD", source: history}
+  - {ruler: CAIAPHAS, power: HIGH_PRIESTHOOD, title: High priest, dates: "18-36 AD", references: [MAT.26.3.KJV, JHN.18.13.KJV]}
+  - {ruler: ANANIAS_HIGH_PRIEST, power: HIGH_PRIESTHOOD, title: High priest, dates: "47-59 AD", references: [ACT.23.2.KJV, ACT.24.1.KJV]}
+
+control:
+  # Places with a history of their own
+  - {land: JERUSALEM, power: CANAANITES, dates: "~2100-1003 BC", references: [GEN.14.18.KJV, JOS.15.63.KJV], note: "Salem, then the Jebusite city of Jebus, until David took it."}
+
+  # Judah and Judea
+  - {land: JUDAH, power: CANAANITES, dates: "~2100-1406 BC", references: [JOS.12.7-24.KJV]}
+  - {land: JUDAH, power: ISRAEL_TRIBES, dates: "~1406-1050 BC", references: [JOS.15.1.KJV]}
+  - {land: JUDAH, power: ISRAEL_UNITED, dates: "~1050-930 BC", references: [1SA.11.15.KJV]}
+  - {land: JUDAH, power: JUDAH_KINGDOM, dates: "~930-586 BC", references: [1KI.12.17.KJV]}
+  - {land: JUDAH, power: BABYLON_EMPIRE, dates: "~586-539 BC", references: [2KI.25.21-22.KJV]}
+  - {land: JUDAH, power: PERSIA_EMPIRE, dates: "~539-332 BC", references: [EZR.1.2-3.KJV]}
+  - {land: JUDAH, power: MACEDON, dates: "~332-323 BC", source: history}
+  - {land: JUDAH, power: PTOLEMIES, dates: "~323-198 BC", source: history, note: "Contested among Alexander's generals until about 301 BC."}
+  - {land: JUDAH, power: SELEUCIDS, dates: "~198-142 BC", source: history}
+  - {land: JUDAH, power: HASMONEANS, dates: "~142-63 BC", source: history}
+  - {land: JUDAH, power: ROME, dates: "63 BC-395 AD", references: [LUK.2.1.KJV]}
+
+  # Samaria and the northern hill country
+  - {land: SAMARIA, power: CANAANITES, dates: "~2100-1406 BC", references: [GEN.12.6.KJV]}
+  - {land: SAMARIA, power: ISRAEL_TRIBES, dates: "~1406-1050 BC", references: [JOS.17.1.KJV]}
+  - {land: SAMARIA, power: ISRAEL_UNITED, dates: "~1050-930 BC", references: [1SA.11.15.KJV]}
+  - {land: SAMARIA, power: ISRAEL_NORTH, dates: "~930-722 BC", references: [1KI.12.20.KJV]}
+  - {land: SAMARIA, power: ASSYRIA_EMPIRE, dates: "~722-612 BC", references: [2KI.17.6.KJV, 2KI.17.24.KJV]}
+  - {land: SAMARIA, power: EGYPT_KINGDOM, dates: "~612-605 BC", source: history, note: "Pharaoh Necho held the land after Assyria fell (2 Kings 23:29-35)."}
+  - {land: SAMARIA, power: BABYLON_EMPIRE, dates: "~605-539 BC", source: history}
+  - {land: SAMARIA, power: PERSIA_EMPIRE, dates: "~539-332 BC", references: [NEH.4.2.KJV]}
+  - {land: SAMARIA, power: MACEDON, dates: "~332-323 BC", source: history}
+  - {land: SAMARIA, power: PTOLEMIES, dates: "~323-198 BC", source: history}
+  - {land: SAMARIA, power: SELEUCIDS, dates: "~198-108 BC", source: history}
+  - {land: SAMARIA, power: HASMONEANS, dates: "~108-63 BC", source: history, note: "John Hyrcanus destroyed the city of Samaria about 108 BC."}
+  - {land: SAMARIA, power: ROME, dates: "63 BC-395 AD", references: [JHN.4.4.KJV]}
+
+  # Galilee
+  - {land: GALILEE, power: CANAANITES, dates: "~2100-1406 BC", references: [JOS.11.1.KJV]}
+  - {land: GALILEE, power: ISRAEL_TRIBES, dates: "~1406-1050 BC", references: [JOS.19.10.KJV]}
+  - {land: GALILEE, power: ISRAEL_UNITED, dates: "~1050-930 BC"}
+  - {land: GALILEE, power: ISRAEL_NORTH, dates: "~930-732 BC", references: [1KI.15.20.KJV]}
+  - {land: GALILEE, power: ASSYRIA_EMPIRE, dates: "~732-612 BC", references: [2KI.15.29.KJV]}
+  - {land: GALILEE, power: EGYPT_KINGDOM, dates: "~612-605 BC", source: history}
+  - {land: GALILEE, power: BABYLON_EMPIRE, dates: "~605-539 BC", source: history}
+  - {land: GALILEE, power: PERSIA_EMPIRE, dates: "~539-332 BC", source: history}
+  - {land: GALILEE, power: MACEDON, dates: "~332-323 BC", source: history}
+  - {land: GALILEE, power: PTOLEMIES, dates: "~323-198 BC", source: history}
+  - {land: GALILEE, power: SELEUCIDS, dates: "~198-104 BC", source: history}
+  - {land: GALILEE, power: HASMONEANS, dates: "~104-63 BC", source: history}
+  - {land: GALILEE, power: ROME, dates: "63 BC-395 AD", references: [LUK.3.1.KJV]}
+
+  # Gilead and Perea, east of the Jordan
+  - {land: GILEAD, power: CANAANITES, dates: "~2100-1406 BC", references: [NUM.21.21-24.KJV], note: "Ruled by the Amorite kings Sihon and Og before Israel came."}
+  - {land: GILEAD, power: ISRAEL_TRIBES, dates: "~1406-1050 BC", references: [NUM.32.33.KJV]}
+  - {land: GILEAD, power: ISRAEL_UNITED, dates: "~1050-930 BC"}
+  - {land: GILEAD, power: ISRAEL_NORTH, dates: "~930-732 BC"}
+  - {land: GILEAD, power: ASSYRIA_EMPIRE, dates: "~732-612 BC", references: [2KI.15.29.KJV]}
+  - {land: GILEAD, power: BABYLON_EMPIRE, dates: "~605-539 BC", source: history}
+  - {land: GILEAD, power: PERSIA_EMPIRE, dates: "~539-332 BC", source: history}
+  - {land: GILEAD, power: MACEDON, dates: "~332-323 BC", source: history}
+  - {land: GILEAD, power: PTOLEMIES, dates: "~323-198 BC", source: history}
+  - {land: GILEAD, power: SELEUCIDS, dates: "~198-100 BC", source: history}
+  - {land: GILEAD, power: HASMONEANS, dates: "~100-63 BC", source: history}
+  - {land: GILEAD, power: ROME, dates: "63 BC-395 AD", source: history}
+
+  # Lands around Israel
+  - {land: CANAAN, power: CANAANITES, dates: "~2100-1406 BC", references: [GEN.12.6.KJV]}
+  - {land: CANAAN, power: ISRAEL_TRIBES, dates: "~1406-1050 BC", references: [JOS.21.43.KJV]}
+  - {land: CANAAN, power: ISRAEL_UNITED, dates: "~1050-930 BC"}
+  - {land: PHILISTINE_TERRITORY, power: PHILISTINES, dates: "~2100-604 BC", references: [GEN.26.1.KJV, 1SA.6.17.KJV], note: "Genesis calls Abimelech of Gerar king of the Philistines. Outside the Bible the Philistines are known from about 1200 BC."}
+  - {land: PHILISTINE_TERRITORY, power: BABYLON_EMPIRE, dates: "~604-539 BC", references: [JER.47.1.KJV], source: history}
+  - {land: PHILISTINE_TERRITORY, power: PERSIA_EMPIRE, dates: "~539-332 BC", source: history}
+  - {land: PHILISTINE_TERRITORY, power: PTOLEMIES, dates: "~332-198 BC", source: history}
+  - {land: PHILISTINE_TERRITORY, power: SELEUCIDS, dates: "~198-96 BC", source: history}
+  - {land: PHILISTINE_TERRITORY, power: HASMONEANS, dates: "~96-63 BC", source: history}
+  - {land: PHILISTINE_TERRITORY, power: ROME, dates: "63 BC-395 AD", source: history}
+  - {land: TYRE_AND_SIDON, power: PHOENICIANS, dates: "~2100-332 BC", references: [1KI.5.1.KJV], note: "Under Assyria, Babylon and Persia in turn from the 700s BC."}
+  - {land: TYRE_AND_SIDON, power: MACEDON, dates: "~332-323 BC", source: history}
+  - {land: TYRE_AND_SIDON, power: PTOLEMIES, dates: "~323-198 BC", source: history}
+  - {land: TYRE_AND_SIDON, power: SELEUCIDS, dates: "~198-64 BC", source: history}
+  - {land: TYRE_AND_SIDON, power: ROME, dates: "64 BC-395 AD", source: history}
+  - {land: SYRIA, power: ARAM, dates: "~1000-732 BC", references: [1KI.11.24.KJV, 2KI.16.9.KJV]}
+  - {land: SYRIA, power: ASSYRIA_EMPIRE, dates: "~732-612 BC", references: [2KI.16.9.KJV]}
+  - {land: SYRIA, power: BABYLON_EMPIRE, dates: "~605-539 BC", source: history}
+  - {land: SYRIA, power: PERSIA_EMPIRE, dates: "~539-332 BC", source: history}
+  - {land: SYRIA, power: MACEDON, dates: "~332-312 BC", source: history}
+  - {land: SYRIA, power: SELEUCIDS, dates: "~312-64 BC", source: history}
+  - {land: SYRIA, power: ROME, dates: "64 BC-395 AD", references: [LUK.2.2.KJV]}
+  - {land: DECAPOLIS, power: ROME, dates: "63 BC-395 AD", references: [MAT.4.25.KJV], source: history}
+  - {land: ITUREA, power: ROME, dates: "63 BC-395 AD", references: [LUK.3.1.KJV]}
+  - {land: MOAB, power: MOAB_KINGDOM, dates: "~1400-582 BC", references: [NUM.22.4.KJV, 2KI.3.4-5.KJV], note: "Subject to Israel from David's time until Mesha rebelled after Ahab died."}
+  - {land: MOAB, power: BABYLON_EMPIRE, dates: "~582-539 BC", source: history}
+  - {land: MOAB, power: PERSIA_EMPIRE, dates: "~539-332 BC", source: history}
+
+  # Egypt
+  - {land: EGYPT, power: EGYPT_KINGDOM, dates: "~2100-525 BC", references: [GEN.12.15.KJV]}
+  - {land: EGYPT, power: PERSIA_EMPIRE, dates: "~525-404 BC", source: history}
+  - {land: EGYPT, power: EGYPT_KINGDOM, dates: "~404-343 BC", source: history}
+  - {land: EGYPT, power: PERSIA_EMPIRE, dates: "~343-332 BC", source: history}
+  - {land: EGYPT, power: MACEDON, dates: "~332-323 BC", source: history}
+  - {land: EGYPT, power: PTOLEMIES, dates: "~323-30 BC", source: history}
+  - {land: EGYPT, power: ROME, dates: "30 BC-395 AD", source: history}
+
+  # Mesopotamia and Persia
+  - {land: ASSYRIA, power: ASSYRIA_EMPIRE, dates: "~2000-612 BC", references: [GEN.10.11.KJV, 2KI.19.36.KJV]}
+  - {land: ASSYRIA, power: BABYLON_EMPIRE, dates: "~612-539 BC", source: history, note: "Shared with the Medes."}
+  - {land: ASSYRIA, power: PERSIA_EMPIRE, dates: "~539-331 BC", source: history}
+  - {land: BABYLON, power: ASSYRIA_EMPIRE, dates: "~729-626 BC", references: [2KI.17.24.KJV], note: "Babylon rose against Assyria more than once in these years."}
+  - {land: BABYLON, power: BABYLON_EMPIRE, dates: "~626-539 BC", references: [2KI.24.1.KJV]}
+  - {land: BABYLON, power: PERSIA_EMPIRE, dates: "~539-331 BC", references: [DAN.5.30-31.KJV]}
+  - {land: BABYLON, power: MACEDON, dates: "~331-312 BC", source: history}
+  - {land: BABYLON, power: SELEUCIDS, dates: "~312-141 BC", source: history}
+  - {land: BABYLON, power: PARTHIA, dates: "141 BC-224 AD", source: history}
+  - {land: PERSIA, power: PERSIA_EMPIRE, dates: "~559-330 BC", references: [EST.1.3.KJV]}
+  - {land: PERSIA, power: MACEDON, dates: "~330-312 BC", source: history}
+  - {land: PERSIA, power: SELEUCIDS, dates: "~312-148 BC", source: history}
+  - {land: PERSIA, power: PARTHIA, dates: "148 BC-224 AD", source: history}
+
+  # The Roman world
+  - {land: ASIA_MINOR, power: PERSIA_EMPIRE, dates: "~547-334 BC", source: history}
+  - {land: ASIA_MINOR, power: MACEDON, dates: "~334-323 BC", source: history}
+  - {land: ASIA_MINOR, power: ROME, dates: "133 BC-395 AD", references: [ACT.19.10.KJV], note: "Rome took the province of Asia in 133 BC and the rest of the land over the next century."}
+  - {land: GREECE, power: MACEDON, dates: "~338-146 BC", source: history, note: "Under Macedon, then Alexander's successors."}
+  - {land: GREECE, power: ROME, dates: "146 BC-395 AD", references: [ACT.18.12.KJV]}
+  - {land: CYPRUS, power: ROME, dates: "58 BC-395 AD", references: [ACT.13.7.KJV]}
+  - {land: ROME, power: ROME, dates: "~753 BC-476 AD", references: [ACT.28.16.KJV]}
+  - {land: MALTA, power: ROME, dates: "218 BC-476 AD", references: [ACT.28.7.KJV], source: history}

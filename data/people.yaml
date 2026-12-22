@@ -4138,6 +4138,1419 @@ biblical_persons:
     references:
       - "Run Baby Run"
       - "Teen Challenge"
+  - id: PETER_WALDO
+    name: Peter Waldo
+    ethnicity: French
+    birth_date: "~1140 AD"
+    birth_date_source: "Estimated from historical records of his merchant activities"
+    death_date: "~1205 AD"
+    death_date_source: "Traditional dating based on historical chronicles"
+    tags:
+      - medieval
+      - reformer
+      - merchant
+      - waldensian
+      - founder
+      - bible-translator
+      - lay-preacher
+      - poor-men-of-lyon
+      - pre-reformation
+      - heretic
+      - religious-leader
+      - post-biblical
+    references:
+      - "Chronicles of Laon"
+      - "Anonymous of Laon"
+      - "Bernard of Fontcaude writings"
+  - id: JOSHUA
+    name: "Joshua"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    tags:
+      - leader
+      - conqueror
+      - spy
+      - faithful
+      - ephraim
+      - moses-successor
+      - biblical
+    references:
+      - EXO.17.9.KJV
+      - NUM.13.16.KJV
+      - JOS.1.1-2.KJV
+  - id: CALEB
+    name: "Caleb"
+    gender: male
+    ethnicity: "Hebrew/Judean"
+    tags:
+      - spy
+      - faithful
+      - wholehearted
+      - conqueror
+      - hebron
+      - biblical
+    references:
+      - NUM.13.6.KJV
+      - NUM.14.24.KJV
+      - JOS.14.13.KJV
+  - id: ACHAN
+    name: "Achan"
+    gender: male
+    ethnicity: "Hebrew/Judean"
+    tags:
+      - disobedient
+      - stoned
+      - jericho
+      - accursed-thing
+      - biblical
+    references:
+      - JOS.7.1.KJV
+      - JOS.7.25.KJV
+  - id: OTHNIEL
+    name: "Othniel"
+    gender: male
+    ethnicity: "Hebrew/Judean"
+    tags:
+      - judge
+      - deliverer
+      - caleb-nephew
+      - biblical
+    references:
+      - JOS.15.17.KJV
+      - JDG.3.9-11.KJV
+  - id: EHUD
+    name: "Ehud"
+    gender: male
+    ethnicity: "Hebrew/Benjamite"
+    tags:
+      - judge
+      - deliverer
+      - left-handed
+      - biblical
+    references:
+      - JDG.3.15-30.KJV
+  - id: DEBORAH
+    name: "Deborah"
+    gender: female
+    ethnicity: "Hebrew/Israelite"
+    tags:
+      - judge
+      - prophetess
+      - deliverer
+      - palm-tree
+      - biblical
+    references:
+      - JDG.4.4-5.KJV
+      - JDG.5.1.KJV
+  - id: BARAK
+    name: "Barak"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    tags:
+      - commander
+      - naphtali
+      - faith
+      - biblical
+    references:
+      - JDG.4.6.KJV
+      - HEB.11.32.KJV
+  - id: JAEL
+    name: "Jael"
+    gender: female
+    ethnicity: "Kenite"
+    tags:
+      - tent-peg
+      - deliverer
+      - blessed
+      - biblical
+    references:
+      - JDG.4.17-21.KJV
+      - JDG.5.24.KJV
+  - id: GIDEON
+    name: "Gideon"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    names:
+      - name: "Jerubbaal"
+        reference: JDG.6.32.KJV
+    tags:
+      - judge
+      - deliverer
+      - fleece
+      - three-hundred
+      - manasseh
+      - biblical
+    references:
+      - JDG.6.11-14.KJV
+      - JDG.7.7.KJV
+      - JDG.8.28.KJV
+  - id: ABIMELECH_SON_OF_GIDEON
+    name: "Abimelech"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    parents:
+      - GIDEON
+    tags:
+      - king
+      - usurper
+      - shechem
+      - gideon-son
+      - biblical
+    references:
+      - JDG.9.1-6.KJV
+      - JDG.9.53-54.KJV
+  - id: JEPHTHAH
+    name: "Jephthah"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    tags:
+      - judge
+      - deliverer
+      - gilead
+      - vow
+      - biblical
+    references:
+      - JDG.11.1.KJV
+      - JDG.11.30-31.KJV
+      - JDG.12.7.KJV
+  - id: MANOAH
+    name: "Manoah"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    tags:
+      - danite
+      - samson-father
+      - angel-visit
+      - biblical
+    references:
+      - JDG.13.2.KJV
+  - id: SAMSON
+    name: "Samson"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    parents:
+      - MANOAH
+    tags:
+      - judge
+      - nazarite
+      - strength
+      - philistines
+      - danite
+      - biblical
+    references:
+      - JDG.13.24.KJV
+      - JDG.15.20.KJV
+      - JDG.16.30.KJV
+  - id: DELILAH
+    name: "Delilah"
+    gender: female
+    ethnicity: "Unknown"
+    tags:
+      - betrayer
+      - sorek
+      - samson
+      - biblical
+    references:
+      - JDG.16.4-5.KJV
+  - id: NAOMI
+    name: "Naomi"
+    gender: female
+    ethnicity: "Hebrew/Judean"
+    tags:
+      - widow
+      - bethlehem
+      - ruth-mother-in-law
+      - biblical
+    references:
+      - RUT.1.2.KJV
+      - RUT.1.20.KJV
+  - id: GOLIATH
+    name: "Goliath"
+    gender: male
+    ethnicity: "Philistine"
+    tags:
+      - giant
+      - gath
+      - champion
+      - philistines
+      - biblical
+    references:
+      - 1SA.17.4.KJV
+      - 1SA.17.50.KJV
+  - id: NATHAN_PROPHET
+    name: "Nathan"
+    gender: male
+    ethnicity: "Hebrew/Judean"
+    tags:
+      - prophet
+      - rebuke
+      - davidic-covenant
+      - counselor
+      - biblical
+    references:
+      - 2SA.7.2-4.KJV
+      - 2SA.12.1.KJV
+      - 1KI.1.34.KJV
+  - id: JEZEBEL
+    name: "Jezebel"
+    gender: female
+    ethnicity: "Phoenician"
+    spouses:
+      - AHAB
+    tags:
+      - queen
+      - idolater
+      - baal
+      - sidon
+      - persecutor
+      - biblical
+    references:
+      - 1KI.16.31.KJV
+      - 1KI.19.2.KJV
+      - 2KI.9.35.KJV
+  - id: ELIPHAZ
+    name: "Eliphaz"
+    gender: male
+    ethnicity: "Edomite"
+    tags:
+      - job-friend
+      - temanite
+      - counselor
+      - biblical
+    references:
+      - JOB.2.11.KJV
+      - JOB.42.7.KJV
+  - id: BILDAD
+    name: "Bildad"
+    gender: male
+    ethnicity: "Shuhite"
+    tags:
+      - job-friend
+      - counselor
+      - biblical
+    references:
+      - JOB.2.11.KJV
+      - JOB.8.1.KJV
+  - id: ZOPHAR
+    name: "Zophar"
+    gender: male
+    ethnicity: "Naamathite"
+    tags:
+      - job-friend
+      - counselor
+      - biblical
+    references:
+      - JOB.2.11.KJV
+      - JOB.11.1.KJV
+  - id: LAZARUS
+    name: "Lazarus"
+    gender: male
+    ethnicity: "Jewish"
+    tags:
+      - raised-from-dead
+      - bethany
+      - friend-of-jesus
+      - biblical
+    references:
+      - JHN.11.1.KJV
+      - JHN.11.43-44.KJV
+  - id: MARTHA
+    name: "Martha"
+    gender: female
+    ethnicity: "Jewish"
+    tags:
+      - bethany
+      - hospitality
+      - friend-of-jesus
+      - service
+      - biblical
+    references:
+      - LUK.10.38-41.KJV
+      - JHN.11.1.KJV
+  - id: MARY_OF_BETHANY
+    name: "Mary of Bethany"
+    gender: female
+    ethnicity: "Jewish"
+    tags:
+      - bethany
+      - anointing
+      - friend-of-jesus
+      - devotion
+      - biblical
+    references:
+      - LUK.10.39.KJV
+      - JHN.11.1-2.KJV
+      - JHN.12.3.KJV
+  - id: MARY_MAGDALENE
+    name: "Mary Magdalene"
+    gender: female
+    ethnicity: "Jewish"
+    tags:
+      - disciple
+      - healed
+      - cross
+      - resurrection-witness
+      - magdala
+      - biblical
+    references:
+      - LUK.8.2.KJV
+      - JHN.19.25.KJV
+      - JHN.20.18.KJV
+  - id: JOSEPH_OF_ARIMATHEA
+    name: "Joseph of Arimathea"
+    gender: male
+    ethnicity: "Jewish"
+    tags:
+      - disciple
+      - counsellor
+      - burial
+      - rich
+      - biblical
+    references:
+      - MAT.27.57-60.KJV
+      - MRK.15.43.KJV
+  - id: STEPHEN
+    name: "Stephen"
+    gender: male
+    ethnicity: "Jewish"
+    tags:
+      - deacon
+      - martyr
+      - first-martyr
+      - full-of-faith
+      - biblical
+    references:
+      - ACT.6.5.KJV
+      - ACT.7.59-60.KJV
+  - id: CORNELIUS
+    name: "Cornelius"
+    gender: male
+    ethnicity: "Roman"
+    tags:
+      - centurion
+      - gentile
+      - devout
+      - caesarea
+      - biblical
+    references:
+      - ACT.10.1-2.KJV
+      - ACT.10.44.KJV
+  - id: CHUSHAN_RISHATHAIM
+    name: "Chushan-rishathaim"
+    gender: male
+    ethnicity: "Aramean"
+    tags:
+      - king
+      - mesopotamia
+      - oppressor
+      - biblical
+    references:
+      - JDG.3.8-10.KJV
+  - id: EGLON
+    name: "Eglon"
+    gender: male
+    ethnicity: "Moabite"
+    tags:
+      - king
+      - moab
+      - oppressor
+      - biblical
+    references:
+      - JDG.3.12-22.KJV
+  - id: JABIN
+    name: "Jabin"
+    gender: male
+    ethnicity: "Canaanite"
+    tags:
+      - king
+      - hazor
+      - oppressor
+      - biblical
+    references:
+      - JDG.4.2.KJV
+      - JDG.4.24.KJV
+  - id: ATHALIAH
+    name: "Athaliah"
+    gender: female
+    ethnicity: "Hebrew/Israelite"
+    parents:
+      - AHAB
+    spouses:
+      - JEHORAM_KING_OF_JUDAH
+    tags:
+      - queen
+      - usurper
+      - judah
+      - ahab-daughter
+      - biblical
+    references:
+      - 2KI.8.26.KJV
+      - 2KI.11.1-3.KJV
+      - 2KI.11.16.KJV
+  - id: JEROBOAM_I
+    name: "Jeroboam"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    tags:
+      - king
+      - israel
+      - first-king-of-israel
+      - golden-calves
+      - ephraim
+      - biblical
+    references:
+      - 1KI.11.26.KJV
+      - 1KI.12.20.KJV
+      - 1KI.12.28.KJV
+  - id: NADAB_KING_OF_ISRAEL
+    name: "Nadab of Israel"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    parents:
+      - JEROBOAM_I
+    tags:
+      - king
+      - israel
+      - evil
+      - jeroboam-son
+      - biblical
+    references:
+      - 1KI.15.25-28.KJV
+  - id: BAASHA
+    name: "Baasha"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    tags:
+      - king
+      - israel
+      - evil
+      - usurper
+      - biblical
+    references:
+      - 1KI.15.27-28.KJV
+      - 1KI.15.33.KJV
+  - id: ELAH_KING_OF_ISRAEL
+    name: "Elah"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    parents:
+      - BAASHA
+    tags:
+      - king
+      - israel
+      - evil
+      - murdered
+      - baasha-son
+      - biblical
+    references:
+      - 1KI.16.8-10.KJV
+  - id: ZIMRI
+    name: "Zimri"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    tags:
+      - king
+      - israel
+      - usurper
+      - seven-days
+      - biblical
+    references:
+      - 1KI.16.9-18.KJV
+  - id: OMRI
+    name: "Omri"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    tags:
+      - king
+      - israel
+      - evil
+      - samaria-founder
+      - biblical
+    references:
+      - 1KI.16.16.KJV
+      - 1KI.16.23-25.KJV
+  - id: AHAB
+    name: "Ahab"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    parents:
+      - OMRI
+    spouses:
+      - JEZEBEL
+    tags:
+      - king
+      - israel
+      - evil
+      - baal
+      - elijah
+      - biblical
+    references:
+      - 1KI.16.29-33.KJV
+      - 1KI.22.37.KJV
+  - id: AHAZIAH_KING_OF_ISRAEL
+    name: "Ahaziah of Israel"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    parents:
+      - AHAB
+    tags:
+      - king
+      - israel
+      - evil
+      - ahab-son
+      - biblical
+    references:
+      - 1KI.22.51-53.KJV
+      - 2KI.1.17.KJV
+  - id: JORAM_KING_OF_ISRAEL
+    name: "Joram"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    parents:
+      - AHAB
+    names:
+      - name: "Jehoram"
+        reference: 2KI.3.1.KJV
+    tags:
+      - king
+      - israel
+      - evil
+      - ahab-son
+      - biblical
+    references:
+      - 2KI.3.1-2.KJV
+      - 2KI.9.24.KJV
+  - id: JEHU
+    name: "Jehu"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    tags:
+      - king
+      - israel
+      - anointed
+      - zealous
+      - chariot
+      - biblical
+    references:
+      - 1KI.19.16.KJV
+      - 2KI.9.6.KJV
+      - 2KI.10.36.KJV
+  - id: JEHOAHAZ_KING_OF_ISRAEL
+    name: "Jehoahaz of Israel"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    parents:
+      - JEHU
+    tags:
+      - king
+      - israel
+      - evil
+      - jehu-son
+      - biblical
+    references:
+      - 2KI.13.1-4.KJV
+  - id: JEHOASH_KING_OF_ISRAEL
+    name: "Jehoash"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    parents:
+      - JEHOAHAZ_KING_OF_ISRAEL
+    names:
+      - name: "Joash"
+        reference: 2KI.13.9.KJV
+    tags:
+      - king
+      - israel
+      - evil
+      - jehoahaz-son
+      - biblical
+    references:
+      - 2KI.13.10-11.KJV
+      - 2KI.14.13.KJV
+  - id: JEROBOAM_II
+    name: "Jeroboam II"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    parents:
+      - JEHOASH_KING_OF_ISRAEL
+    tags:
+      - king
+      - israel
+      - evil
+      - prosperous
+      - jehoash-son
+      - biblical
+    references:
+      - 2KI.14.23-25.KJV
+      - AMO.1.1.KJV
+  - id: ZACHARIAH_KING_OF_ISRAEL
+    name: "Zachariah"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    parents:
+      - JEROBOAM_II
+    tags:
+      - king
+      - israel
+      - evil
+      - murdered
+      - jeroboam-son
+      - biblical
+    references:
+      - 2KI.15.8-10.KJV
+  - id: SHALLUM_KING_OF_ISRAEL
+    name: "Shallum"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    tags:
+      - king
+      - israel
+      - usurper
+      - one-month
+      - biblical
+    references:
+      - 2KI.15.10.KJV
+      - 2KI.15.13-14.KJV
+  - id: MENAHEM
+    name: "Menahem"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    tags:
+      - king
+      - israel
+      - evil
+      - tribute
+      - biblical
+    references:
+      - 2KI.15.17-20.KJV
+  - id: PEKAHIAH
+    name: "Pekahiah"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    parents:
+      - MENAHEM
+    tags:
+      - king
+      - israel
+      - evil
+      - murdered
+      - menahem-son
+      - biblical
+    references:
+      - 2KI.15.23-25.KJV
+  - id: PEKAH
+    name: "Pekah"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    tags:
+      - king
+      - israel
+      - evil
+      - usurper
+      - biblical
+    references:
+      - 2KI.15.25.KJV
+      - 2KI.15.27-29.KJV
+      - ISA.7.1.KJV
+  - id: HOSHEA_KING_OF_ISRAEL
+    name: "Hoshea"
+    gender: male
+    ethnicity: "Hebrew/Israelite"
+    tags:
+      - king
+      - israel
+      - last-king
+      - captive
+      - biblical
+    references:
+      - 2KI.15.30.KJV
+      - 2KI.17.1-6.KJV
+  - id: HIRAM
+    name: "Hiram"
+    gender: male
+    ethnicity: "Phoenician"
+    tags:
+      - king
+      - tyre
+      - cedar
+      - temple-builder
+      - ally
+      - biblical
+    references:
+      - 2SA.5.11.KJV
+      - 1KI.5.1-10.KJV
+  - id: BEN_HADAD
+    name: "Ben-hadad"
+    gender: male
+    ethnicity: "Aramean"
+    tags:
+      - king
+      - syria
+      - damascus
+      - enemy
+      - biblical
+    references:
+      - 1KI.20.1.KJV
+      - 2KI.6.24.KJV
+      - 2KI.8.7.KJV
+  - id: HAZAEL
+    name: "Hazael"
+    gender: male
+    ethnicity: "Aramean"
+    tags:
+      - king
+      - syria
+      - damascus
+      - usurper
+      - enemy
+      - biblical
+    references:
+      - 1KI.19.15.KJV
+      - 2KI.8.13-15.KJV
+  - id: REZIN
+    name: "Rezin"
+    gender: male
+    ethnicity: "Aramean"
+    tags:
+      - king
+      - syria
+      - damascus
+      - enemy
+      - biblical
+    references:
+      - 2KI.16.5-9.KJV
+      - ISA.7.1.KJV
+  - id: MESHA
+    name: "Mesha"
+    gender: male
+    ethnicity: "Moabite"
+    tags:
+      - king
+      - moab
+      - rebel
+      - sheepmaster
+      - biblical
+    references:
+      - 2KI.3.4-5.KJV
+      - 2KI.3.27.KJV
+  - id: SHISHAK
+    name: "Shishak"
+    gender: male
+    ethnicity: "Egyptian"
+    tags:
+      - king
+      - pharaoh
+      - egypt
+      - invader
+      - biblical
+    references:
+      - 1KI.11.40.KJV
+      - 1KI.14.25-26.KJV
+  - id: SO_KING_OF_EGYPT
+    name: "So"
+    gender: male
+    ethnicity: "Egyptian"
+    tags:
+      - king
+      - egypt
+      - biblical
+    references:
+      - 2KI.17.4.KJV
+  - id: TIRHAKAH
+    name: "Tirhakah"
+    gender: male
+    ethnicity: "Cushite/Ethiopian"
+    tags:
+      - king
+      - pharaoh
+      - ethiopia
+      - egypt
+      - biblical
+    references:
+      - 2KI.19.9.KJV
+      - ISA.37.9.KJV
+  - id: PHARAOH_NECHO
+    name: "Pharaoh Necho"
+    gender: male
+    ethnicity: "Egyptian"
+    tags:
+      - king
+      - pharaoh
+      - egypt
+      - carchemish
+      - biblical
+    references:
+      - 2KI.23.29-35.KJV
+      - JER.46.2.KJV
+  - id: PHARAOH_HOPHRA
+    name: "Pharaoh Hophra"
+    gender: male
+    ethnicity: "Egyptian"
+    tags:
+      - king
+      - pharaoh
+      - egypt
+      - biblical
+    references:
+      - JER.44.30.KJV
+  - id: TIGLATH_PILESER_III
+    name: "Tiglath-pileser"
+    gender: male
+    ethnicity: "Assyrian"
+    names:
+      - name: "Pul"
+        reference: 2KI.15.19.KJV
+    tags:
+      - king
+      - assyria
+      - conqueror
+      - exile
+      - biblical
+    references:
+      - 2KI.15.29.KJV
+      - 2KI.16.7-10.KJV
+      - 1CH.5.26.KJV
+  - id: SHALMANESER_V
+    name: "Shalmaneser"
+    gender: male
+    ethnicity: "Assyrian"
+    tags:
+      - king
+      - assyria
+      - conqueror
+      - samaria-siege
+      - biblical
+    references:
+      - 2KI.17.3.KJV
+      - 2KI.18.9.KJV
+  - id: SARGON_II
+    name: "Sargon"
+    gender: male
+    ethnicity: "Assyrian"
+    tags:
+      - king
+      - assyria
+      - conqueror
+      - biblical
+    references:
+      - ISA.20.1.KJV
+  - id: SENNACHERIB
+    name: "Sennacherib"
+    gender: male
+    ethnicity: "Assyrian"
+    parents:
+      - SARGON_II
+    tags:
+      - king
+      - assyria
+      - invader
+      - jerusalem-siege
+      - biblical
+    references:
+      - 2KI.18.13.KJV
+      - 2KI.19.35-37.KJV
+  - id: ESARHADDON
+    name: "Esarhaddon"
+    gender: male
+    ethnicity: "Assyrian"
+    parents:
+      - SENNACHERIB
+    tags:
+      - king
+      - assyria
+      - biblical
+    references:
+      - 2KI.19.37.KJV
+      - EZR.4.2.KJV
+  - id: ASHURBANIPAL
+    name: "Asnapper"
+    gender: male
+    ethnicity: "Assyrian"
+    parents:
+      - ESARHADDON
+    tags:
+      - king
+      - assyria
+      - resettler
+      - biblical
+    references:
+      - EZR.4.10.KJV
+  - id: MERODACH_BALADAN
+    name: "Merodach-baladan"
+    gender: male
+    ethnicity: "Chaldean"
+    names:
+      - name: "Berodach-baladan"
+        reference: 2KI.20.12.KJV
+    tags:
+      - king
+      - babylon
+      - envoys
+      - biblical
+    references:
+      - 2KI.20.12.KJV
+      - ISA.39.1.KJV
+  - id: NEBUCHADNEZZAR
+    name: "Nebuchadnezzar"
+    gender: male
+    ethnicity: "Chaldean"
+    birth_date: "~634 BC"
+    birth_date_source: "Babylonian records - he was crown prince by 605 BC"
+    death_date: "~562 BC"
+    death_date_source: "Babylonian king lists - reigned 43 years"
+    tags:
+      - king
+      - babylon
+      - conqueror
+      - exile
+      - dream
+      - humbled
+      - biblical
+    references:
+      - 2KI.24.1.KJV
+      - DAN.1.1.KJV
+      - DAN.4.37.KJV
+  - id: EVIL_MERODACH
+    name: "Evil-merodach"
+    gender: male
+    ethnicity: "Chaldean"
+    parents:
+      - NEBUCHADNEZZAR
+    tags:
+      - king
+      - babylon
+      - released-jehoiachin
+      - biblical
+    references:
+      - 2KI.25.27-30.KJV
+      - JER.52.31.KJV
+  - id: BELSHAZZAR
+    name: "Belshazzar"
+    gender: male
+    ethnicity: "Chaldean"
+    tags:
+      - king
+      - babylon
+      - writing-on-wall
+      - feast
+      - biblical
+    references:
+      - DAN.5.1.KJV
+      - DAN.5.30.KJV
+  - id: GEDALIAH
+    name: "Gedaliah"
+    gender: male
+    ethnicity: "Hebrew/Judean"
+    tags:
+      - governor
+      - judah
+      - murdered
+      - mizpah
+      - biblical
+    references:
+      - 2KI.25.22-25.KJV
+      - JER.40.5.KJV
+  - id: CYRUS
+    name: "Cyrus"
+    gender: male
+    ethnicity: "Persian"
+    death_date: "~530 BC"
+    death_date_source: "Greek historians - died in battle after reigning about 29 years"
+    tags:
+      - king
+      - persia
+      - decree
+      - anointed
+      - return
+      - biblical
+    references:
+      - EZR.1.1-2.KJV
+      - ISA.45.1.KJV
+      - DAN.6.28.KJV
+  - id: DARIUS_THE_MEDE
+    name: "Darius the Mede"
+    gender: male
+    ethnicity: "Median"
+    tags:
+      - king
+      - mede
+      - lions-den
+      - biblical
+    references:
+      - DAN.5.31.KJV
+      - DAN.6.1.KJV
+      - DAN.9.1.KJV
+  - id: DARIUS_I
+    name: "Darius"
+    gender: male
+    ethnicity: "Persian"
+    tags:
+      - king
+      - persia
+      - temple-decree
+      - biblical
+    references:
+      - EZR.4.24.KJV
+      - EZR.6.1.KJV
+      - HAG.1.1.KJV
+  - id: AHASUERUS
+    name: "Ahasuerus"
+    gender: male
+    ethnicity: "Persian"
+    spouses:
+      - ESTHER
+    tags:
+      - king
+      - persia
+      - esther
+      - susa
+      - biblical
+    references:
+      - EST.1.1.KJV
+      - EST.2.17.KJV
+  - id: ARTAXERXES_I
+    name: "Artaxerxes"
+    gender: male
+    ethnicity: "Persian"
+    tags:
+      - king
+      - persia
+      - ezra
+      - nehemiah
+      - biblical
+    references:
+      - EZR.7.1.KJV
+      - EZR.7.12.KJV
+      - NEH.2.1.KJV
+  - id: SHESHBAZZAR
+    name: "Sheshbazzar"
+    gender: male
+    ethnicity: "Hebrew/Judean"
+    tags:
+      - governor
+      - prince-of-judah
+      - return
+      - temple-vessels
+      - biblical
+    references:
+      - EZR.1.8.KJV
+      - EZR.5.14-16.KJV
+  - id: AUGUSTUS
+    name: "Caesar Augustus"
+    gender: male
+    ethnicity: "Roman"
+    birth_date: "63 BC"
+    birth_date_source: "Roman historians - born 23 September 63 BC"
+    death_date: "14 AD"
+    death_date_source: "Roman historians - died 19 August 14 AD"
+    tags:
+      - emperor
+      - rome
+      - census
+      - first-emperor
+      - biblical
+    references:
+      - LUK.2.1.KJV
+  - id: TIBERIUS
+    name: "Tiberius Caesar"
+    gender: male
+    ethnicity: "Roman"
+    birth_date: "42 BC"
+    birth_date_source: "Roman historians"
+    death_date: "37 AD"
+    death_date_source: "Roman historians"
+    tags:
+      - emperor
+      - rome
+      - biblical
+    references:
+      - LUK.3.1.KJV
+  - id: CLAUDIUS
+    name: "Claudius Caesar"
+    gender: male
+    ethnicity: "Roman"
+    birth_date: "10 BC"
+    birth_date_source: "Roman historians"
+    death_date: "54 AD"
+    death_date_source: "Roman historians"
+    tags:
+      - emperor
+      - rome
+      - famine
+      - expelled-jews
+      - biblical
+    references:
+      - ACT.11.28.KJV
+      - ACT.18.2.KJV
+  - id: NERO
+    name: "Nero"
+    gender: male
+    ethnicity: "Roman"
+    birth_date: "37 AD"
+    birth_date_source: "Roman historians"
+    death_date: "68 AD"
+    death_date_source: "Roman historians"
+    tags:
+      - emperor
+      - rome
+      - persecutor
+      - great-fire
+      - historical
+    references:
+      - ACT.25.11.KJV
+  - id: TITUS_EMPEROR
+    name: "Titus (emperor)"
+    gender: male
+    ethnicity: "Roman"
+    birth_date: "39 AD"
+    birth_date_source: "Roman historians"
+    death_date: "81 AD"
+    death_date_source: "Roman historians"
+    tags:
+      - emperor
+      - rome
+      - general
+      - jerusalem-destroyed
+      - historical
+  - id: DIOCLETIAN
+    name: "Diocletian"
+    gender: male
+    ethnicity: "Roman"
+    birth_date: "~244 AD"
+    birth_date_source: "Roman historians"
+    death_date: "~311 AD"
+    death_date_source: "Roman historians"
+    tags:
+      - emperor
+      - rome
+      - persecutor
+      - great-persecution
+      - post-biblical
+  - id: HEROD_THE_GREAT
+    name: "Herod the Great"
+    gender: male
+    ethnicity: "Idumean"
+    birth_date: "~73 BC"
+    birth_date_source: "Josephus"
+    death_date: "~4 BC"
+    death_date_source: "Josephus - died shortly before a Passover after an eclipse"
+    tags:
+      - king
+      - herod
+      - judea
+      - temple-builder
+      - killed-infants
+      - biblical
+    references:
+      - MAT.2.1-3.KJV
+      - MAT.2.16.KJV
+      - LUK.1.5.KJV
+  - id: HEROD_ARCHELAUS
+    name: "Archelaus"
+    gender: male
+    ethnicity: "Idumean"
+    parents:
+      - HEROD_THE_GREAT
+    tags:
+      - ethnarch
+      - herod
+      - judea
+      - removed
+      - biblical
+    references:
+      - MAT.2.22.KJV
+  - id: HEROD_ANTIPAS
+    name: "Herod Antipas"
+    gender: male
+    ethnicity: "Idumean"
+    parents:
+      - HEROD_THE_GREAT
+    tags:
+      - tetrarch
+      - herod
+      - galilee
+      - john-baptist-killer
+      - trial-of-jesus
+      - biblical
+    references:
+      - LUK.3.1.KJV
+      - MAT.14.1-10.KJV
+      - LUK.23.7-12.KJV
+  - id: PHILIP_THE_TETRARCH
+    name: "Philip the tetrarch"
+    gender: male
+    ethnicity: "Idumean"
+    parents:
+      - HEROD_THE_GREAT
+    tags:
+      - tetrarch
+      - herod
+      - iturea
+      - biblical
+    references:
+      - LUK.3.1.KJV
+  - id: HEROD_AGRIPPA_I
+    name: "Herod Agrippa I"
+    gender: male
+    ethnicity: "Idumean"
+    birth_date: "~11 BC"
+    birth_date_source: "Josephus"
+    death_date: "44 AD"
+    death_date_source: "Josephus - died at Caesarea"
+    tags:
+      - king
+      - herod
+      - persecutor
+      - killed-james
+      - struck-by-angel
+      - biblical
+    references:
+      - ACT.12.1-4.KJV
+      - ACT.12.21-23.KJV
+  - id: HEROD_AGRIPPA_II
+    name: "Agrippa"
+    gender: male
+    ethnicity: "Idumean"
+    parents:
+      - HEROD_AGRIPPA_I
+    tags:
+      - king
+      - herod
+      - almost-persuaded
+      - paul
+      - biblical
+    references:
+      - ACT.25.13.KJV
+      - ACT.26.28.KJV
+  - id: PONTIUS_PILATE
+    name: "Pontius Pilate"
+    gender: male
+    ethnicity: "Roman"
+    tags:
+      - governor
+      - prefect
+      - judea
+      - trial-of-jesus
+      - washed-hands
+      - biblical
+    references:
+      - LUK.3.1.KJV
+      - MAT.27.2.KJV
+      - MAT.27.24.KJV
+      - JHN.19.19.KJV
+  - id: FELIX
+    name: "Felix"
+    gender: male
+    ethnicity: "Roman"
+    tags:
+      - governor
+      - judea
+      - paul
+      - caesarea
+      - biblical
+    references:
+      - ACT.23.24.KJV
+      - ACT.24.25-27.KJV
+  - id: FESTUS
+    name: "Festus"
+    gender: male
+    ethnicity: "Roman"
+    tags:
+      - governor
+      - judea
+      - paul
+      - appeal-to-caesar
+      - biblical
+    references:
+      - ACT.24.27.KJV
+      - ACT.25.12.KJV
+  - id: QUIRINIUS
+    name: "Cyrenius"
+    gender: male
+    ethnicity: "Roman"
+    names:
+      - name: "Quirinius"
+        reference: LUK.2.2.KJV
+    tags:
+      - governor
+      - syria
+      - census
+      - biblical
+    references:
+      - LUK.2.2.KJV
+  - id: SERGIUS_PAULUS
+    name: "Sergius Paulus"
+    gender: male
+    ethnicity: "Roman"
+    tags:
+      - proconsul
+      - cyprus
+      - believer
+      - prudent
+      - biblical
+    references:
+      - ACT.13.7.KJV
+      - ACT.13.12.KJV
+  - id: GALLIO
+    name: "Gallio"
+    gender: male
+    ethnicity: "Roman"
+    tags:
+      - proconsul
+      - achaia
+      - corinth
+      - biblical
+    references:
+      - ACT.18.12-17.KJV
+  - id: ARETAS_IV
+    name: "Aretas"
+    gender: male
+    ethnicity: "Nabataean"
+    tags:
+      - king
+      - nabataea
+      - damascus
+      - biblical
+    references:
+      - 2CO.11.32.KJV
+  - id: ANNAS
+    name: "Annas"
+    gender: male
+    ethnicity: "Jewish/Levite"
+    tags:
+      - high-priest
+      - trial-of-jesus
+      - caiaphas-father-in-law
+      - biblical
+    references:
+      - LUK.3.2.KJV
+      - JHN.18.13.KJV
+      - ACT.4.6.KJV
+  - id: CAIAPHAS
+    name: "Caiaphas"
+    gender: male
+    ethnicity: "Jewish/Levite"
+    tags:
+      - high-priest
+      - trial-of-jesus
+      - prophesied
+      - biblical
+    references:
+      - MAT.26.3.KJV
+      - JHN.11.49-51.KJV
+      - JHN.18.13.KJV
+  - id: ANANIAS_HIGH_PRIEST
+    name: "Ananias"
+    gender: male
+    ethnicity: "Jewish/Levite"
+    tags:
+      - high-priest
+      - paul
+      - sanhedrin
+      - biblical
+    references:
+      - ACT.23.2.KJV
+      - ACT.24.1.KJV
 ethnicities:
   - id: DIVINE
     name: Divine
@@ -4821,30 +6234,6 @@ family_groups:
       - Jerusalem
     references:
       - JOS.18.11.KJV
-  - id: PETER_WALDO
-    name: Peter Waldo
-    ethnicity: French
-    birth_date: "~1140 AD"
-    birth_date_source: "Estimated from historical records of his merchant activities"
-    death_date: "~1205 AD"
-    death_date_source: "Traditional dating based on historical chronicles"
-    tags:
-      - medieval
-      - reformer
-      - merchant
-      - waldensian
-      - founder
-      - bible-translator
-      - lay-preacher
-      - poor-men-of-lyon
-      - pre-reformation
-      - heretic
-      - religious-leader
-      - post-biblical
-    references:
-      - "Chronicles of Laon"
-      - "Anonymous of Laon"
-      - "Bernard of Fontcaude writings"
 notes:
   - The genealogies in Matthew and Luke differ, likely representing different lineages (paternal vs maternal or legal vs biological)
   - Ages listed are from the Hebrew text as recorded in the KJV

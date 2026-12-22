@@ -67,6 +67,55 @@ export interface BiblicalRegion {
   calculated_periods?: string[];
   additional_relevance?: PeriodRelevance[];
   references?: string[];
+  /** The larger area this place lies in, such as JUDAH for Bethlehem. */
+  part_of?: string;
+  /** Another name for the same land, such as JUDEA for JUDAH. */
+  same_as?: string;
+}
+
+/** Bible when Scripture names the ruler or the rule; history when only other records do. */
+export type RulerSource = 'bible' | 'history';
+
+/** A kingdom, empire or office, such as Rome or the high priesthood. */
+export interface Power {
+  id: string;
+  name: string;
+  kind: 'kingdom' | 'empire' | 'city-states' | 'tribes' | 'office';
+  description: string;
+  references?: string[];
+  source?: RulerSource;
+}
+
+/**
+ * Someone who led a power, or ruled some of its lands (over). A line of rulers, or one with no
+ * page of their own, has a name in place of a ruler.
+ */
+export interface Reign {
+  ruler?: string;
+  name?: string;
+  power: string;
+  title: string;
+  over?: string[];
+  dates: string;
+  references?: string[];
+  source?: RulerSource;
+  note?: string;
+}
+
+/** Which power held a land, and when. */
+export interface LandControl {
+  land: string;
+  power: string;
+  dates: string;
+  references?: string[];
+  source?: RulerSource;
+  note?: string;
+}
+
+export interface RulersData {
+  powers: Power[];
+  reigns: Reign[];
+  control: LandControl[];
 }
 
 export interface TimelinePeriod {

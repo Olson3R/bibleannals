@@ -127,6 +127,7 @@ biblical_regions:
   # Mesopotamian Regions
   - id: UR_OF_CHALDEES
     name: Ur of the Chaldees
+    part_of: BABYLON
     description: "Abraham's birthplace and early home"
     location: "Southern Mesopotamia"
     time_period: "Patriarchal period"
@@ -147,6 +148,7 @@ biblical_regions:
 
   - id: HARAN
     name: Haran
+    part_of: PADANARAM
     description: "City where Terah settled and died; Jacob lived with Laban"
     location: "Northern Mesopotamia"
     time_period: "Patriarchal period"
@@ -227,6 +229,7 @@ biblical_regions:
 
   - id: SODOM_AND_GOMORRAH
     name: Sodom and Gomorrah
+    part_of: CANAAN
     description: "Wicked cities destroyed by God for their sins"
     location: "Jordan valley/Dead Sea region"
     time_period: "Patriarchal period"
@@ -246,6 +249,7 @@ biblical_regions:
 
   - id: MOUNT_MORIAH
     name: Mount Moriah
+    part_of: JERUSALEM
     description: "Where Abraham offered Isaac; later site of Solomon's temple"
     location: "Jerusalem area"
     time_period: "Patriarchal period through temple period"
@@ -267,6 +271,7 @@ biblical_regions:
 
   - id: HEBRON
     name: Hebron
+    part_of: JUDAH
     description: "Abraham's main dwelling place in Canaan; David's first capital"
     location: "Hill country of Judah"
     time_period: "Patriarchal period onwards"
@@ -291,6 +296,7 @@ biblical_regions:
 
   - id: BEERSHEBA
     name: Beersheba
+    part_of: JUDAH
     description: "Southern boundary of promised land; well of the oath"
     location: "Southern Canaan/Negev"
     time_period: "Patriarchal period onwards"
@@ -311,6 +317,7 @@ biblical_regions:
 
   - id: BETHEL
     name: Bethel
+    part_of: SAMARIA
     description: "House of God, where Jacob saw the ladder to heaven"
     location: "Central Canaan"
     time_period: "Patriarchal period onwards"
@@ -329,6 +336,7 @@ biblical_regions:
 
   - id: SHECHEM
     name: Shechem
+    part_of: SAMARIA
     description: "Central Canaanite city; first altar in Canaan"
     location: "Central Canaan"
     time_period: "Patriarchal period onwards"
@@ -350,6 +358,7 @@ biblical_regions:
 
   - id: PENIEL
     name: Peniel
+    part_of: GILEAD
     description: "Where Jacob wrestled with the angel and was renamed Israel"
     location: "East of Jordan River"
     time_period: "Patriarchal period"
@@ -367,6 +376,7 @@ biblical_regions:
 
   - id: DOTHAN
     name: Dothan
+    part_of: SAMARIA
     description: "Where Joseph's brothers sold him into slavery"
     location: "Northern Canaan"
     time_period: "Patriarchal period"
@@ -411,6 +421,7 @@ biblical_regions:
 
   - id: GOSHEN
     name: Land of Goshen
+    part_of: EGYPT
     description: "Region where Israelites settled in Egypt"
     location: "Eastern Nile Delta"
     time_period: "Joseph's time through Exodus"
@@ -610,6 +621,7 @@ biblical_regions:
 
   - id: MOUNT_NEBO
     name: Mount Nebo
+    part_of: MOAB
     description: "Where Moses died viewing the promised land"
     location: "Moab, overlooking Jordan Valley"
     time_period: "End of wilderness period"
@@ -628,6 +640,7 @@ biblical_regions:
 
   - id: PLAINS_OF_MOAB
     name: Plains of Moab
+    part_of: MOAB
     description: "Where Joshua was commissioned and Moses gave final instructions"
     location: "East of Jordan River"
     time_period: "End of wilderness period"
@@ -671,6 +684,7 @@ biblical_regions:
 
   - id: JERICHO
     name: Jericho
+    part_of: JUDAH
     description: "First city conquered in Canaan; city of palm trees"
     location: "Jordan Valley"
     time_period: "Conquest period onwards"
@@ -690,6 +704,7 @@ biblical_regions:
 
   - id: AI
     name: Ai
+    part_of: SAMARIA
     description: "City where Israel was defeated due to Achan's sin"
     location: "Central Canaan"
     time_period: "Conquest period"
@@ -709,6 +724,7 @@ biblical_regions:
   # Judges Period Locations
   - id: RAMAH
     name: Ramah
+    part_of: JUDAH
     description: "Samuel's hometown and place of judgment"
     location: "Central hill country"
     time_period: "Judges period"
@@ -726,6 +742,7 @@ biblical_regions:
 
   - id: SHILOH
     name: Shiloh
+    part_of: SAMARIA
     description: "Where the tabernacle was located during judges period"
     location: "Central Canaan/Ephraim territory"
     time_period: "Judges period"
@@ -746,6 +763,7 @@ biblical_regions:
 
   - id: APHEK
     name: Aphek
+    part_of: PHILISTINE_TERRITORY
     description: "Where Philistines captured the ark of the covenant"
     location: "Coastal plain"
     time_period: "Judges period"
@@ -755,7 +773,7 @@ biblical_regions:
     notable_people:
       - ELI
       - HOPHNI
-      - PHINEHAS
+      - PHINEHAS_SON_OF_ELI
     key_features:
       - Ark captured
       - Israel defeated
@@ -765,6 +783,7 @@ biblical_regions:
 
   - id: JABESH_GILEAD
     name: Jabesh-gilead
+    part_of: GILEAD
     description: "City saved by Saul from Ammonites"
     location: "East of Jordan River"
     time_period: "Early kingdom period"
@@ -783,6 +802,7 @@ biblical_regions:
   # Kingdom Period Locations
   - id: BETHLEHEM
     name: Bethlehem
+    part_of: JUDAH
     description: "City of David; birthplace of Jesus; house of bread"
     location: "Judea, south of Jerusalem"
     time_period: "Throughout biblical history"
@@ -808,6 +828,7 @@ biblical_regions:
 
   - id: VALLEY_OF_ELAH
     name: Valley of Elah
+    part_of: JUDAH
     description: "Where David fought and defeated Goliath"
     location: "Between Israelite and Philistine territory"
     time_period: "Kingdom period"
@@ -827,6 +848,7 @@ biblical_regions:
 
   - id: MOUNT_GILBOA
     name: Mount Gilboa
+    part_of: SAMARIA
     description: "Where Saul and Jonathan died in battle"
     location: "Northern Israel"
     time_period: "Kingdom period"
@@ -845,6 +867,7 @@ biblical_regions:
 
   - id: JERUSALEM
     name: Jerusalem
+    part_of: JUDAH
     description: "Capital city; site of temple; holy city; city of David"
     location: "Central hill country"
     time_period: "Jebusite city to New Testament"
@@ -872,6 +895,7 @@ biblical_regions:
 
   - id: MOUNT_CARMEL
     name: Mount Carmel
+    part_of: SAMARIA
     description: "Where Elijah defeated prophets of Baal in contest"
     location: "Northern Israel near Mediterranean"
     time_period: "Kingdom period"
@@ -911,6 +935,7 @@ biblical_regions:
   # Exile Period Locations
   - id: SUSA
     name: Susa
+    part_of: PERSIA
     description: "Persian capital where Esther lived and saved the Jews"
     location: "Persia (modern Iran)"
     time_period: "Persian period"
@@ -959,6 +984,7 @@ biblical_regions:
   # New Testament Locations
   - id: NAZARETH
     name: Nazareth
+    part_of: GALILEE
     description: "Jesus' hometown in Galilee where He grew up"
     location: "Lower Galilee"
     time_period: "New Testament period"
@@ -1006,6 +1032,7 @@ biblical_regions:
 
   - id: CANA
     name: Cana
+    part_of: GALILEE
     description: "Where Jesus performed His first miracle, turning water to wine"
     location: "Galilee"
     time_period: "New Testament period"
@@ -1024,6 +1051,7 @@ biblical_regions:
 
   - id: CAPERNAUM
     name: Capernaum
+    part_of: GALILEE
     description: "Jesus' ministry headquarters; His own city"
     location: "Sea of Galilee shore"
     time_period: "New Testament period"
@@ -1045,6 +1073,7 @@ biblical_regions:
 
   - id: SEA_OF_GALILEE
     name: Sea of Galilee
+    part_of: GALILEE
     description: "Lake where Jesus called fishermen and performed miracles"
     location: "Northern Palestine"
     time_period: "New Testament period"
@@ -1068,6 +1097,7 @@ biblical_regions:
 
   - id: BETHSAIDA
     name: Bethsaida
+    part_of: GALILEE
     description: "Fishing town where Jesus healed a blind man"
     location: "Northeast of Sea of Galilee"
     time_period: "New Testament period"
@@ -1078,7 +1108,7 @@ biblical_regions:
       - JESUS
       - PETER
       - ANDREW
-      - PHILIP
+      - PHILIP_APOSTLE
     key_features:
       - Healing blind man
       - Feeding 5000 nearby
@@ -1089,6 +1119,7 @@ biblical_regions:
 
   - id: NAIN
     name: Nain
+    part_of: GALILEE
     description: "Where Jesus raised a widow's son from the dead"
     location: "Lower Galilee"
     time_period: "New Testament period"
@@ -1106,6 +1137,7 @@ biblical_regions:
 
   - id: BETHANY
     name: Bethany
+    part_of: JUDAH
     description: "Village where Lazarus, Mary, and Martha lived"
     location: "Near Jerusalem"
     time_period: "New Testament period"
@@ -1127,6 +1159,7 @@ biblical_regions:
 
   - id: GETHSEMANE
     name: Garden of Gethsemane
+    part_of: JERUSALEM
     description: "Garden where Jesus prayed before crucifixion"
     location: "Mount of Olives, near Jerusalem"
     time_period: "New Testament period"
@@ -1147,6 +1180,7 @@ biblical_regions:
 
   - id: GOLGOTHA
     name: Golgotha
+    part_of: JERUSALEM
     description: "Hill where Jesus was crucified; place of the skull"
     location: "Outside Jerusalem"
     time_period: "New Testament period"
@@ -1165,6 +1199,7 @@ biblical_regions:
 
   - id: EMMAUS
     name: Emmaus
+    part_of: JUDAH
     description: "Village where Jesus appeared to disciples after resurrection"
     location: "Near Jerusalem"
     time_period: "New Testament period"
@@ -1182,6 +1217,7 @@ biblical_regions:
 
   - id: MOUNT_OF_OLIVES
     name: Mount of Olives
+    part_of: JERUSALEM
     description: "Where Jesus ascended to heaven after resurrection"
     location: "East of Jerusalem"
     time_period: "New Testament period"
@@ -1223,6 +1259,7 @@ biblical_regions:
   # Early Church Locations
   - id: DAMASCUS_ROAD
     name: Damascus Road
+    part_of: SYRIA
     description: "Where Paul was converted while traveling to persecute Christians"
     location: "Road from Jerusalem to Damascus"
     time_period: "Early church period"
@@ -1241,6 +1278,7 @@ biblical_regions:
 
   - id: JOPPA
     name: Joppa
+    part_of: JUDAH
     description: "Where Peter had vision about Gentiles; port city"
     location: "Mediterranean coast"
     time_period: "Early church period"
@@ -1259,6 +1297,7 @@ biblical_regions:
 
   - id: ANTIOCH
     name: Antioch
+    part_of: SYRIA
     description: "Where believers were first called Christians; sending church"
     location: "Syria"
     time_period: "Early church period"
@@ -1363,6 +1402,648 @@ biblical_regions:
       - ROM.1.7.KJV
 
 # Regional Relationships and Conflicts
+  # Places added with the rulers list
+  - id: GILEAD
+    name: "Gilead"
+    description: "Hill country east of the Jordan, given to Reuben, Gad and half of Manasseh"
+    location: "East of the Jordan River"
+    time_period: "Patriarchs through the kingdoms"
+    estimated_dates: "~1900-732 BC"
+    notable_people:
+      - JACOB
+      - LABAN
+      - JEPHTHAH
+    references:
+      - GEN.31.21.KJV
+      - NUM.32.1.KJV
+      - JDG.11.1.KJV
+
+  - id: PEREA
+    name: "Perea"
+    part_of: GILEAD
+    description: "Land east of the Jordan in New Testament times, ruled by Herod Antipas"
+    location: "East of the Jordan, opposite Judea"
+    time_period: "New Testament"
+    estimated_dates: "~4 BC - 70 AD"
+    notable_people:
+      - JESUS
+    references:
+      - MAT.19.1.KJV
+      - JHN.10.40.KJV
+
+  - id: JUDEA
+    name: "Judea"
+    same_as: JUDAH
+    description: "The Greek and Roman name for the land of Judah"
+    location: "Southern hill country around Jerusalem"
+    time_period: "Return from exile through New Testament"
+    estimated_dates: "~538 BC - 135 AD"
+    notable_people:
+      - JESUS
+      - JOHN_THE_BAPTIST
+      - PONTIUS_PILATE
+    references:
+      - MAT.2.1.KJV
+      - LUK.3.1.KJV
+
+  - id: ISRAEL
+    name: "Kingdom of Israel"
+    description: "The northern kingdom of the ten tribes, after the kingdom divided"
+    location: "Central and northern hill country"
+    time_period: "Divided kingdom"
+    estimated_dates: "~930-722 BC"
+    notable_people:
+      - JEROBOAM_I
+      - AHAB
+      - JEHU
+      - JONAH
+    references:
+      - 1KI.12.20.KJV
+      - 2KI.17.6.KJV
+
+  - id: MOAB
+    name: "Moab"
+    description: "Kingdom on the plateau east of the Dead Sea, home of Ruth"
+    location: "East of the Dead Sea"
+    time_period: "Wilderness through the exile"
+    estimated_dates: "~1400-582 BC"
+    notable_people:
+      - EGLON
+      - MESHA
+      - RUTH
+    references:
+      - NUM.22.1.KJV
+      - JDG.3.12.KJV
+      - RUT.1.4.KJV
+
+  - id: PHILISTINE_TERRITORY
+    name: "Philistia"
+    description: "Coastal plain of the five Philistine cities"
+    location: "Southern Mediterranean coast"
+    time_period: "Patriarchs through the kingdoms"
+    estimated_dates: "~2100-604 BC"
+    notable_people:
+      - GOLIATH
+      - SAMSON
+      - DELILAH
+    references:
+      - JOS.13.2-3.KJV
+      - JDG.16.23.KJV
+
+  - id: TYRE_AND_SIDON
+    name: "Tyre and Sidon"
+    description: "Phoenician trading cities on the coast north of Israel"
+    location: "Mediterranean coast of Phoenicia"
+    time_period: "Kingdoms through New Testament"
+    estimated_dates: "~1000 BC - 100 AD"
+    notable_people:
+      - HIRAM
+      - JEZEBEL
+      - JESUS
+    references:
+      - 1KI.5.1.KJV
+      - MAT.15.21.KJV
+      - MRK.7.24.KJV
+
+  - id: SYRIA
+    name: "Syria"
+    description: "Aram, the land around Damascus, and in Roman times the province governed from Antioch"
+    location: "North and east of Galilee"
+    time_period: "Kingdoms through New Testament"
+    estimated_dates: "~1000 BC - 100 AD"
+    notable_people:
+      - BEN_HADAD
+      - HAZAEL
+      - QUIRINIUS
+    references:
+      - 1KI.20.1.KJV
+      - LUK.2.2.KJV
+      - ACT.15.41.KJV
+
+  - id: DECAPOLIS
+    name: "Decapolis"
+    description: "Ten Greek cities, mostly east of the Jordan"
+    location: "East and south of the Sea of Galilee"
+    time_period: "New Testament"
+    estimated_dates: "~63 BC - 100 AD"
+    notable_people:
+      - JESUS
+    references:
+      - MAT.4.25.KJV
+      - MRK.5.20.KJV
+      - MRK.7.31.KJV
+
+  - id: ITUREA
+    name: "Iturea"
+    description: "Land north-east of Galilee ruled by Philip the tetrarch"
+    location: "North-east of the Sea of Galilee"
+    time_period: "New Testament"
+    estimated_dates: "~4 BC - 93 AD"
+    notable_people:
+      - PHILIP_THE_TETRARCH
+    references:
+      - LUK.3.1.KJV
+
+  - id: ASSYRIA
+    name: "Assyria"
+    description: "Land on the upper Tigris, heart of the Assyrian Empire"
+    location: "Northern Mesopotamia (modern Iraq)"
+    time_period: "Post-flood through the kingdoms"
+    estimated_dates: "~2000-612 BC"
+    notable_people:
+      - SENNACHERIB
+      - JONAH
+    references:
+      - GEN.10.11.KJV
+      - 2KI.17.6.KJV
+
+  - id: PERSIA
+    name: "Persia"
+    description: "Homeland of the Persian kings who ruled from Susa"
+    location: "South-west Iran"
+    time_period: "Exile and return"
+    estimated_dates: "~559-330 BC"
+    notable_people:
+      - CYRUS
+      - AHASUERUS
+      - ESTHER
+    references:
+      - EZR.1.1.KJV
+      - EST.1.3.KJV
+
+  - id: CYPRUS
+    name: "Cyprus"
+    description: "Island where Barnabas was born and Paul first preached on his journeys"
+    location: "Eastern Mediterranean Sea"
+    time_period: "Early church"
+    estimated_dates: "~45-60 AD"
+    notable_people:
+      - BARNABAS
+      - SERGIUS_PAULUS
+    references:
+      - ACT.4.36.KJV
+      - ACT.13.4.KJV
+
+  - id: ROMAN_EMPIRE
+    name: "Roman Empire"
+    description: "The lands ruled from Rome"
+    location: "Around the Mediterranean Sea"
+    time_period: "New Testament through the early church"
+    estimated_dates: "~27 BC - 476 AD"
+    notable_people:
+      - AUGUSTUS
+      - TIBERIUS
+      - DIOCLETIAN
+    references:
+      - LUK.2.1.KJV
+
+  - id: HOLY_LAND
+    name: "Holy Land"
+    description: "The land of Israel, as Christians of the Middle Ages called it"
+    location: "Between the Mediterranean and the Jordan"
+    time_period: "Middle Ages"
+    estimated_dates: "~1095-1291 AD"
+    notable_people: []
+
+  - id: MIDDLE_EAST
+    name: "Middle East"
+    description: "The lands of the Bible today"
+    location: "South-west Asia and Egypt"
+    time_period: "Modern times"
+    estimated_dates: "2000-2025 AD"
+    notable_people: []
+
+  - id: MARAH
+    name: "Marah"
+    description: "Spring of bitter water that God made sweet"
+    location: "Wilderness of Shur, Sinai"
+    time_period: "Exodus"
+    estimated_dates: "~1446 BC"
+    notable_people:
+      - MOSES
+    references:
+      - EXO.15.23-25.KJV
+
+  - id: ELIM
+    name: "Elim"
+    description: "Oasis with twelve wells and seventy palm trees"
+    location: "Sinai Peninsula"
+    time_period: "Exodus"
+    estimated_dates: "~1446 BC"
+    notable_people:
+      - MOSES
+    references:
+      - EXO.15.27.KJV
+
+  - id: GERAR
+    name: "Gerar"
+    part_of: PHILISTINE_TERRITORY
+    description: "Town of King Abimelech, where Abraham and Isaac stayed"
+    location: "South-west of Beersheba"
+    time_period: "Patriarchs"
+    estimated_dates: "~2066-1990 BC"
+    notable_people:
+      - ABRAHAM
+      - ISAAC
+    references:
+      - GEN.20.1-2.KJV
+      - GEN.26.1.KJV
+
+  - id: GAZA
+    name: "Gaza"
+    part_of: PHILISTINE_TERRITORY
+    description: "Philistine city where Samson died"
+    location: "Southern Mediterranean coast"
+    time_period: "Judges through New Testament"
+    estimated_dates: "~1400 BC - 100 AD"
+    notable_people:
+      - SAMSON
+    references:
+      - JDG.16.1.KJV
+      - JDG.16.21.KJV
+      - ACT.8.26.KJV
+
+  - id: ZORAH
+    name: "Zorah"
+    part_of: JUDAH
+    description: "Town of the Danites, where Samson was born"
+    location: "Valley of Sorek, west of Jerusalem"
+    time_period: "Judges"
+    estimated_dates: "~1075 BC"
+    notable_people:
+      - MANOAH
+      - SAMSON
+    references:
+      - JDG.13.2.KJV
+      - JDG.16.31.KJV
+
+  - id: VALLEY_OF_SOREK
+    name: "Valley of Sorek"
+    part_of: JUDAH
+    description: "Valley where Delilah lived"
+    location: "West of Jerusalem, toward the coast"
+    time_period: "Judges"
+    estimated_dates: "~1045 BC"
+    notable_people:
+      - SAMSON
+      - DELILAH
+    references:
+      - JDG.16.4.KJV
+
+  - id: BETH_SHEMESH
+    name: "Beth-shemesh"
+    part_of: JUDAH
+    description: "Town where the Philistines sent back the ark"
+    location: "Valley of Sorek, west of Jerusalem"
+    time_period: "Judges"
+    estimated_dates: "~1078 BC"
+    notable_people:
+      - SAMUEL
+    references:
+      - 1SA.6.12-13.KJV
+
+  - id: GIBEAH
+    name: "Gibeah"
+    part_of: JUDAH
+    description: "Hometown of Saul and his capital"
+    location: "Just north of Jerusalem, in Benjamin"
+    time_period: "Judges and early kingdom"
+    estimated_dates: "~1100-1000 BC"
+    notable_people:
+      - SAUL
+      - JONATHAN
+    references:
+      - 1SA.10.26.KJV
+      - 1SA.15.34.KJV
+
+  - id: GIBEON
+    name: "Gibeon"
+    part_of: JUDAH
+    description: "City where Solomon asked God for wisdom"
+    location: "North-west of Jerusalem, in Benjamin"
+    time_period: "Conquest through kingdom"
+    estimated_dates: "~1406-950 BC"
+    notable_people:
+      - JOSHUA
+      - SOLOMON
+    references:
+      - JOS.9.3.KJV
+      - 1KI.3.4-5.KJV
+
+  - id: MIZPAH
+    name: "Mizpah"
+    part_of: JUDAH
+    description: "Gathering place where Saul was presented as king"
+    location: "North of Jerusalem, in Benjamin"
+    time_period: "Judges through exile"
+    estimated_dates: "~1100-586 BC"
+    notable_people:
+      - SAMUEL
+      - SAUL
+      - GEDALIAH
+    references:
+      - 1SA.10.17.KJV
+      - 2KI.25.23.KJV
+
+  - id: GILGAL
+    name: "Gilgal"
+    part_of: JUDAH
+    description: "Israel's first camp in Canaan, where Saul was made and later rejected as king"
+    location: "Near Jericho, in the Jordan Valley"
+    time_period: "Conquest and early kingdom"
+    estimated_dates: "~1406-1025 BC"
+    notable_people:
+      - JOSHUA
+      - SAMUEL
+      - SAUL
+    references:
+      - JOS.4.19.KJV
+      - 1SA.11.15.KJV
+      - 1SA.15.12.KJV
+
+  - id: OPHRAH
+    name: "Ophrah"
+    part_of: SAMARIA
+    description: "Gideon's hometown, where the angel of the Lord called him"
+    location: "Territory of Manasseh; the exact site is unknown"
+    time_period: "Judges"
+    estimated_dates: "~1169 BC"
+    notable_people:
+      - GIDEON
+    references:
+      - JDG.6.11.KJV
+      - JDG.8.27.KJV
+
+  - id: VALLEY_OF_JEZREEL
+    name: "Valley of Jezreel"
+    part_of: SAMARIA
+    description: "Broad valley where Gideon's 300 defeated Midian"
+    location: "Between Samaria and Galilee"
+    time_period: "Judges through kingdoms"
+    estimated_dates: "~1169-841 BC"
+    notable_people:
+      - GIDEON
+      - AHAB
+      - JEHU
+    references:
+      - JDG.6.33.KJV
+      - HOS.1.5.KJV
+
+  - id: MOUNT_TABOR
+    name: "Mount Tabor"
+    part_of: GALILEE
+    description: "Mountain where Barak gathered his army against Sisera"
+    location: "Lower Galilee"
+    time_period: "Judges"
+    estimated_dates: "~1209 BC"
+    notable_people:
+      - DEBORAH
+      - BARAK
+    references:
+      - JDG.4.6.KJV
+      - JDG.4.14.KJV
+
+  - id: ABEL_MEHOLAH
+    name: "Abel-meholah"
+    description: "Hometown of Elisha, where Elijah found him ploughing"
+    location: "Jordan Valley; the exact site is debated"
+    time_period: "Divided kingdom"
+    estimated_dates: "~855 BC"
+    notable_people:
+      - ELIJAH
+      - ELISHA
+    references:
+      - 1KI.19.16.KJV
+      - 1KI.19.19.KJV
+
+  - id: CAESAREA
+    name: "Caesarea"
+    part_of: SAMARIA
+    description: "Port built by Herod and seat of the Roman governors"
+    location: "Mediterranean coast, north-west of Samaria"
+    time_period: "New Testament"
+    estimated_dates: "~22 BC - 100 AD"
+    notable_people:
+      - CORNELIUS
+      - FELIX
+      - FESTUS
+    references:
+      - ACT.10.1.KJV
+      - ACT.23.33.KJV
+      - ACT.25.6.KJV
+
+  - id: GADARA
+    name: "Gadara"
+    part_of: DECAPOLIS
+    description: "Town of the Gadarenes, where Jesus cast out Legion"
+    location: "South-east of the Sea of Galilee"
+    time_period: "New Testament"
+    estimated_dates: "~28 AD"
+    notable_people:
+      - JESUS
+    references:
+      - MAT.8.28.KJV
+      - MRK.5.1.KJV
+
+  - id: NINEVEH
+    name: "Nineveh"
+    part_of: ASSYRIA
+    description: "Capital of Assyria, which repented at the preaching of Jonah"
+    location: "On the Tigris River (modern Mosul, Iraq)"
+    time_period: "Post-flood through the kingdoms"
+    estimated_dates: "~2000-612 BC"
+    notable_people:
+      - JONAH
+      - SENNACHERIB
+    references:
+      - GEN.10.11.KJV
+      - JON.3.3.KJV
+      - NAM.1.1.KJV
+
+  - id: UZ
+    name: "Land of Uz"
+    description: "Homeland of Job"
+    location: "Probably east or south-east of Canaan, near Edom"
+    time_period: "Patriarchs"
+    estimated_dates: "~1880 BC"
+    notable_people:
+      - JOB
+      - ELIPHAZ
+      - BILDAD
+      - ZOPHAR
+    references:
+      - JOB.1.1.KJV
+      - LAM.4.21.KJV
+
+  - id: MEDITERRANEAN_SEA
+    name: "Mediterranean Sea"
+    description: "The Great Sea, west of the land of Israel"
+    location: "West of Canaan"
+    time_period: "All of biblical history"
+    estimated_dates: "~2000 BC - 100 AD"
+    notable_people:
+      - JONAH
+      - PAUL
+    references:
+      - NUM.34.6.KJV
+      - JON.1.4.KJV
+
+  - id: EPHESUS
+    name: "Ephesus"
+    part_of: ASIA_MINOR
+    description: "Chief city of Roman Asia, where Paul stayed three years and John is said to have died"
+    location: "West coast of Asia Minor"
+    time_period: "Early church"
+    estimated_dates: "~52-100 AD"
+    notable_people:
+      - PAUL
+      - JOHN_THE_APOSTLE
+      - TIMOTHY
+    references:
+      - ACT.19.1.KJV
+      - ACT.20.31.KJV
+      - REV.2.1.KJV
+
+  - id: NICAEA
+    name: "Nicaea"
+    part_of: ASIA_MINOR
+    description: "City where the first council of the whole church met in 325 AD"
+    location: "North-west Asia Minor"
+    time_period: "Church history"
+    estimated_dates: "325 AD"
+    notable_people:
+      - CONSTANTINE_THE_GREAT
+
+  - id: CONSTANTINOPLE
+    name: "Constantinople"
+    description: "Constantine's new capital, later the seat of the Eastern church"
+    location: "On the Bosporus (modern Istanbul)"
+    time_period: "Church history"
+    estimated_dates: "330-1453 AD"
+    notable_people:
+      - CONSTANTINE_THE_GREAT
+      - JOHN_CHRYSOSTOM
+
+  - id: MILAN
+    name: "Milan"
+    description: "City where Constantine and Licinius agreed to tolerate Christians"
+    location: "Northern Italy"
+    time_period: "Church history"
+    estimated_dates: "313 AD"
+    notable_people:
+      - CONSTANTINE_THE_GREAT
+      - AUGUSTINE_OF_HIPPO
+
+  - id: EUROPE
+    name: "Europe"
+    description: "The lands north of the Mediterranean"
+    location: "Europe"
+    time_period: "Church history"
+    estimated_dates: "500-1300 AD"
+    notable_people: []
+
+  - id: LYON
+    name: "Lyon"
+    description: "City where Peter Waldo began to preach"
+    location: "South-east France"
+    time_period: "Middle Ages"
+    estimated_dates: "~1173-1180 AD"
+    notable_people:
+      - PETER_WALDO
+
+  - id: GERMANY
+    name: "Germany"
+    description: "Lands of the German princes, where the Reformation began"
+    location: "Central Europe"
+    time_period: "Reformation"
+    estimated_dates: "1517-1750 AD"
+    notable_people:
+      - MARTIN_LUTHER
+
+  - id: WITTENBERG
+    name: "Wittenberg"
+    part_of: GERMANY
+    description: "Town where Martin Luther posted his 95 Theses"
+    location: "Saxony, Germany"
+    time_period: "Reformation"
+    estimated_dates: "1517 AD"
+    notable_people:
+      - MARTIN_LUTHER
+
+  - id: WORMS
+    name: "Worms"
+    part_of: GERMANY
+    description: "City where Luther refused to recant before the emperor"
+    location: "Rhineland, Germany"
+    time_period: "Reformation"
+    estimated_dates: "1521 AD"
+    notable_people:
+      - MARTIN_LUTHER
+
+  - id: WESTPHALIA
+    name: "Westphalia"
+    part_of: GERMANY
+    description: "Region where the treaties ending the Thirty Years' War were signed"
+    location: "North-west Germany"
+    time_period: "Reformation"
+    estimated_dates: "1648 AD"
+    notable_people: []
+
+  - id: AMERICA
+    name: "America"
+    description: "North America, where the Great Awakening and later revivals took place"
+    location: "North America"
+    time_period: "Modern missions"
+    estimated_dates: "1730-1906 AD"
+    notable_people:
+      - WILLIAM_SEYMOUR
+
+  - id: LOS_ANGELES
+    name: "Los Angeles"
+    part_of: AMERICA
+    description: "City of the Azusa Street revival"
+    location: "California, United States"
+    time_period: "Modern missions"
+    estimated_dates: "1906 AD"
+    notable_people:
+      - WILLIAM_SEYMOUR
+
+  - id: INDIA
+    name: "India"
+    description: "Land where William Carey began modern missions"
+    location: "South Asia"
+    time_period: "Modern missions"
+    estimated_dates: "1793 AD"
+    notable_people:
+      - WILLIAM_CAREY
+
+  - id: CHINA
+    name: "China"
+    description: "Land where Hudson Taylor founded the China Inland Mission"
+    location: "East Asia"
+    time_period: "Modern missions"
+    estimated_dates: "1853 AD"
+    notable_people:
+      - HUDSON_TAYLOR
+      - JOHN_SUNG
+
+  - id: AMSTERDAM
+    name: "Amsterdam"
+    description: "City where the World Council of Churches was formed"
+    location: "Netherlands"
+    time_period: "Modern times"
+    estimated_dates: "1948 AD"
+    notable_people: []
+
+  - id: LAUSANNE
+    name: "Lausanne"
+    description: "City of the 1974 Congress on World Evangelization"
+    location: "Switzerland"
+    time_period: "Modern times"
+    estimated_dates: "1974 AD"
+    notable_people:
+      - BILLY_GRAHAM
+
 regional_conflicts:
   - participants: [ISRAEL, PHILISTINES]
     time_period: "Judges and Kings period"
