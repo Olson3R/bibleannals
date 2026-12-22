@@ -1,7 +1,10 @@
 import { describe, test, expect } from '@jest/globals';
 import { getEvents, getPersons, getRegions, getRulersData } from '../../app/utils/data-loader';
 import { controlHistory, placeChain, rulersAt, yearSpan } from '../../app/utils/rulers';
+import { getEventPeriod } from '../../app/utils/period-detection';
 import { parseDateRange } from '../../app/utils/date-parsing';
+import { getRulersView, personRule, placeRule, regionRule } from '../../app/utils/rulers-server';
+import { yearsBetween } from '../../app/utils/rulers-view';
 
 const data = getRulersData();
 const regions = getRegions();
@@ -150,5 +153,56 @@ describe('who ruled', () => {
   test('places with no recorded rulers say nothing', () => {
     expect(at('MOUNT_SINAI', -1446)).toBeNull();
     expect(at('JERUSALEM', 1500)).toBeNull();
+  });
+});
+
+describe('what the pages show', () => {
+  test('years read as people write them', () => {
+    expect(yearsBetween(-930, -586)).toBe('930–586 BC');
+    expect(yearsBetween(-63, 395)).toBe('63 BC–395 AD');
+    expect(yearsBetween(26, 36)).toBe('26–36 AD');
+    expect(yearsBetween(-586, -585)).toBe('586 BC');
+  });
+
+  test('an event page shows where the place lies and who ruled', () => {
+    const place = placeRule('GOLGOTHA', '~30 AD', getEventPeriod('CRUCIFIXION'));
+    expect(place.within.map((area: { id: string }) => area.id)).toEqual(['JERUSALEM', 'JUDAH']);
+    expect(place.strip).toBeDefined();
+    expect(place.rule!.power).toBe('Rome');
+    expect(place.rule!.reigns.map((reign: { name: string }) => reign.name)).toEqual(['Tiberius Caesar', 'Pontius Pilate', 'Caiaphas']);
+  });
+
+  test('the strip of an era puts overlapping reigns on separate lanes', () => {
+    const strip = getRulersView().strip('JUDAH', -4, 60)!;
+    expect(strip.rows.map((row: { label: string }) => row.label)).toEqual(['Held by', 'Leader', 'Under them', 'High priest']);
+    strip.rows.forEach((row: { lanes: { from: number; to: number }[][] }) => row.lanes.forEach(lane => lane.forEach((segment, i) => {
+      expect(segment.from).toBeGreaterThanOrEqual(-4);
+      expect(segment.to).toBeLessThanOrEqual(60);
+      if (i > 0) expect(segment.from).toBeGreaterThanOrEqual(lane[i - 1].to);
+    })));
+  });
+
+  test('a person page lists their offices and the rulers over their events', () => {
+    const daniel = personRule('DANIEL', getEvents().filter(event => event.participants.includes('DANIEL')));
+    expect(daniel.reigned).toEqual([]);
+    expect(daniel.under.map((reign: { id?: string }) => reign.id)).toEqual(expect.arrayContaining(['NEBUCHADNEZZAR', 'BELSHAZZAR', 'CYRUS']));
+    const pilate = personRule('PONTIUS_PILATE', []);
+    expect(pilate.reigned.map((reign: { title: string }) => reign.title)).toEqual(['Governor of Judea']);
+  });
+
+  test('an event naming a ruler in their last year comes before the change', () => {
+    const feast = getEvents().find(event => event.id === 'WRITING_ON_THE_WALL')!;
+    expect(feast.participants).toContain('BELSHAZZAR');
+    expect(placeRule(feast.location, feast.date, null, feast.participants).rule?.power).toBe('Babylon');
+    expect(placeRule(feast.location, feast.date).rule?.power).toBe('Persia');
+  });
+
+  test('a place page lists where it lies, what lies in it and who held it', () => {
+    const jerusalem = regionRule('JERUSALEM');
+    expect(jerusalem.within.map((area: { id: string }) => area.id)).toEqual(['JUDAH']);
+    expect(jerusalem.contains.map((area: { id: string }) => area.id)).toContain('GOLGOTHA');
+    expect(jerusalem.held[0].powerId).toBe('CANAANITES');
+    expect(jerusalem.from).toBeUndefined();
+    expect(regionRule('BETHLEHEM').from?.id).toBe('JUDAH');
   });
 });

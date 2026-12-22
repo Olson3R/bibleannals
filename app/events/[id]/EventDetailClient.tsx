@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import { NavLink, EventCard, RegionCard } from '../../components/ui';
 import type { BiblicalEvent, BiblicalPerson, BiblicalRegion } from '../../types/biblical';
+import type { PlaceRule } from '../../utils/rulers-server';
+import { PlaceRulers } from '../../components/PlaceRulers';
 
 interface EventDetailClientProps {
   event: BiblicalEvent;
@@ -13,6 +15,7 @@ interface EventDetailClientProps {
   bibleReferences: { reference: string; url: string }[];
   locationName: string;
   eventLocationNames: Record<string, string>;
+  place: PlaceRule;
 }
 
 export function EventDetailClient({ 
@@ -23,7 +26,8 @@ export function EventDetailClient({
   relatedRegions,
   bibleReferences,
   locationName,
-  eventLocationNames
+  eventLocationNames,
+  place,
 }: EventDetailClientProps) {
   const [fromTimeline, setFromTimeline] = useState(false);
   const [fromPeriod, setFromPeriod] = useState(false);
@@ -103,6 +107,13 @@ export function EventDetailClient({
                 <div>
                   <span className="font-semibold text-gray-600 dark:text-gray-400">Location:</span>
                   <span className="ml-2 text-gray-800 dark:text-gray-200">{locationName}</span>
+                  {place.within.length > 0 && (
+                    <div className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                      In {place.within.map((area, i) => (
+                        <span key={area.id}>{i > 0 && ', in '}<NavLink href={`/regions/${area.id}/`} className="font-semibold text-blue-700 underline hover:text-blue-900 dark:text-blue-300">{area.name}</NavLink></span>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
               
@@ -110,6 +121,8 @@ export function EventDetailClient({
                 <span className="font-semibold text-gray-600 dark:text-gray-400">Description:</span>
                 <p className="mt-2 text-gray-800 dark:text-gray-200">{event.description}</p>
               </div>
+
+              <PlaceRulers place={place} heading="Who ruled" />
               
               {participants.length > 0 && (
                 <div>

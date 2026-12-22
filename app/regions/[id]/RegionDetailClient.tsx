@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react';
 import { NavLink, EventCard, RegionCard } from '../../components/ui';
 import { getPeriodColors } from '../../utils/color-palette';
 import type { BiblicalRegion, BiblicalPerson, BiblicalEvent, TimelinePeriod } from '../../types/biblical';
+import type { RegionRule } from '../../utils/rulers-server';
+import { RegionRulers } from '../../components/PlaceRulers';
 
 interface RegionDetailClientProps {
   region: BiblicalRegion;
@@ -14,6 +16,7 @@ interface RegionDetailClientProps {
   relatedRegions: BiblicalRegion[];
   regionStudyUrl: string;
   eventLocationNames: Record<string, string>;
+  rule: RegionRule;
 }
 
 export function RegionDetailClient({ 
@@ -24,7 +27,8 @@ export function RegionDetailClient({
   relatedEvents,
   relatedRegions,
   regionStudyUrl,
-  eventLocationNames
+  eventLocationNames,
+  rule,
 }: RegionDetailClientProps) {
   const [fromTimeline, setFromTimeline] = useState(false);
   const [fromPeriod, setFromPeriod] = useState(false);
@@ -113,6 +117,8 @@ export function RegionDetailClient({
                 <span className="font-semibold text-gray-600 dark:text-gray-400">Description:</span>
                 <p className="mt-2 text-gray-800 dark:text-gray-200">{region.description}</p>
               </div>
+
+              <RegionRulers rule={rule} name={region.name} />
               
               {regionPeriods.length > 0 && (
                 <div>

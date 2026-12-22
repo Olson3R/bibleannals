@@ -1,4 +1,4 @@
-import { getEvents, getPassages, getPersons, getRegions, getTimelinePeriods } from './utils/data-loader';
+import { getEvents, getPassages, getPersons, getRegions, getRulersData, getTimelinePeriods } from './utils/data-loader';
 import { generateMetaTags } from './utils/meta-tags';
 import { buildStory } from './utils/story/story-data';
 import { StoryClient } from './story/StoryClient';
@@ -11,6 +11,7 @@ export const metadata = generateMetaTags({
 });
 
 export default function HomePage() {
-  const story = buildStory({ events: getEvents(), persons: getPersons(), regions: getRegions(), passages: getPassages() });
-  return <StoryClient data={story} eras={getTimelinePeriods().map(({ slug, name, dateRange }) => ({ slug, name, dateRange }))} />;
+  const eras = getTimelinePeriods().map(({ slug, name, dateRange }) => ({ slug, name, dateRange }));
+  const story = buildStory({ events: getEvents(), persons: getPersons(), regions: getRegions(), passages: getPassages(), rulers: getRulersData(), eras });
+  return <StoryClient data={story} eras={eras} />;
 }

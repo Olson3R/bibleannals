@@ -3,10 +3,13 @@ import { DATE_DEBATES } from '../utils/story/debates';
 import { STORY_PLACES } from '../utils/story/places';
 import type { StoryData, StoryEvent } from '../utils/story/story-data';
 import { chip, heading, link, muted } from './styles';
+import { WhoRuled } from './StoryRulers';
 
 /** Everything known about one event: its passage, date and why, place and people. */
 export function StoryFacts({ event, data, who, onWho }: { event: StoryEvent; data: StoryData; who: string; onWho: (id: string) => void }) {
   const debate = DATE_DEBATES[event.id];
+  const nearby = data.nearby[event.place];
+  const rule = event.rule === undefined ? undefined : data.rules[event.rule];
   const label = `font-semibold ${muted}`;
   return (
     <>
@@ -27,13 +30,31 @@ export function StoryFacts({ event, data, who, onWho }: { event: StoryEvent; dat
         <dt className={label}>Date</dt>
         <dd><strong>{event.date}</strong> {!event.sure && 'Estimate. '}{event.reason?.replace(/^Estimate: /, '')}</dd>
         <dt className={label}>Place</dt>
-        <dd><strong>{data.places[event.place]}</strong> {STORY_PLACES[event.place]?.note}</dd>
+        <dd>
+          <strong>{data.places[event.place]}</strong> {STORY_PLACES[event.place]?.note}
+          {event.within && (
+            <span className="block">In {event.within.map((area, i) => (
+              <span key={area.id}>{i > 0 && ', in '}<Link href={`/regions/${area.id}/`} prefetch={false} className={link}>{area.name}</Link></span>
+            ))}</span>
+          )}
+          {nearby && (
+            <span className={`block ${muted}`}>Nearby: {nearby.map((place, i) => (
+              <span key={place.id}>{i > 0 && ', '}{place.name} ({place.miles < 1 ? 'under a mile' : `${Math.round(place.miles)} mi`})</span>
+            ))}</span>
+          )}
+        </dd>
         {event.who.length > 0 && (
           <>
             <dt className={`${label} pt-2.5`}>People</dt>
             <dd className="flex flex-wrap gap-2">
               {event.who.map(id => <button key={id} type="button" aria-pressed={who === id} onClick={() => onWho(id)} className={chip(who === id)}>{data.people[id]}</button>)}
             </dd>
+          </>
+        )}
+        {rule && (
+          <>
+            <dt className={label}>Rulers</dt>
+            <dd><WhoRuled rule={rule} /></dd>
           </>
         )}
       </dl>

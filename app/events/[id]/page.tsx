@@ -8,6 +8,7 @@ import { generateMetaTags } from '../../utils/meta-tags';
 import { getEventCrossReferences } from '../../utils/cross-references';
 import { MERGED_EVENTS } from '../../data/merged-events';
 import { EventDetailClient } from './EventDetailClient';
+import { placeRule } from '../../utils/rulers-server';
 import type { BiblicalPerson } from '../../types/biblical';
 
 interface EventPageProps {
@@ -86,6 +87,7 @@ export default function EventPage({ params }: EventPageProps) {
       bibleReferences={bibleReferences}
       locationName={locationName}
       eventLocationNames={eventLocationNames}
+      place={placeRule(event.location, event.date, eventPeriod, event.participants)}
     />
   );
 }

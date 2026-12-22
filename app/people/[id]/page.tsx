@@ -5,6 +5,7 @@ import { getPersonPeriod } from '../../utils/period-detection';
 import { getLocationName } from '../../utils/location-resolver';
 import { generateMetaTags } from '../../utils/meta-tags';
 import { getPersonCrossReferences } from '../../utils/cross-references';
+import { personRule } from '../../utils/rulers-server';
 import { PersonDetailClient } from './PersonDetailClient';
 
 interface PersonPageProps {
@@ -78,6 +79,7 @@ export default function PersonPage({ params }: PersonPageProps) {
       eventLocationNames={eventLocationNames}
       personPeriod={personPeriod}
       familyGroup={familyGroup}
+      rule={personRule(person.id, data.events.filter(event => event.participants.includes(person.id)))}
     />
   );
 }

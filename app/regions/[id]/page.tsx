@@ -6,6 +6,7 @@ import { getLocationName } from '../../utils/location-resolver';
 import { getRegionPeriod } from '../../utils/period-detection';
 import { getRegionPeriods } from '../../utils/entity-periods';
 import { getRegionCrossReferences } from '../../utils/cross-references';
+import { regionRule } from '../../utils/rulers-server';
 import { RegionDetailClient } from './RegionDetailClient';
 import type { BiblicalPerson } from '../../types/biblical';
 
@@ -85,6 +86,7 @@ export default function RegionPage({ params }: RegionPageProps) {
       relatedRegions={crossRefs.relatedRegions}
       regionStudyUrl={regionStudyUrl}
       eventLocationNames={eventLocationNames}
+      rule={regionRule(region.id)}
     />
   );
 }

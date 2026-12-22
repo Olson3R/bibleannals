@@ -9,6 +9,7 @@ import { filterStory, groupByBook, groupByChapter } from '../utils/story/story-s
 import { StoryFacts } from './StoryFacts';
 import { StoryMap } from './StoryMap';
 import { StoryRow } from './StoryRow';
+import { RulerStripView } from './StoryRulers';
 import { chip, focusRing, heading, link, muted, primaryButton, rule, secondaryButton } from './styles';
 
 const VIEWS = ['Story', 'Map', 'By book'] as const;
@@ -136,6 +137,9 @@ export function StoryClient({ data, eras }: { data: StoryData; eras: StoryEra[] 
   }, [events, selected]);
   const nearby = useMemo(() => found.filter(event => eraOf(event) === era), [found, era]);
   const travelled = era === JOURNEY_ERA ? events.slice(events.findIndex(event => eraOf(event) === era), events.indexOf(selected) + 1) : undefined;
+  const strip = (event: StoryEvent) => event.strip && data.strips[event.strip]
+    ? <RulerStripView strip={data.strips[event.strip]} at={event.year} />
+    : null;
   const map = <StoryMap view={mapView} events={nearby} places={places} selected={selected} travelled={travelled} onPick={go} />;
   const step = (by: number, label: string, style: string) => (
     <button type="button" disabled={!ordered[position + by]} onClick={() => go(ordered[position + by])} className={style}>{label}</button>
@@ -208,6 +212,7 @@ export function StoryClient({ data, eras }: { data: StoryData; eras: StoryEra[] 
                             <div className="bg-[#F3F6FA] px-4 pb-5 pt-4 dark:bg-gray-800 md:hidden">
                               <StoryFacts event={event} data={data} who={who} onWho={pickWho} />
                               {!wide && <div className="mt-4">{map}</div>}
+                              {strip(event) && <div className="-mx-4 mt-2">{strip(event)}</div>}
                               <div className="mt-4 grid grid-cols-2 gap-2.5">
                                 {step(-1, 'Previous', secondaryButton)}
                                 {step(1, 'Next', primaryButton)}
@@ -229,6 +234,7 @@ export function StoryClient({ data, eras }: { data: StoryData; eras: StoryEra[] 
         <aside ref={side} aria-label="Map and event details"
           className={`bg-[#F3F6FA] dark:bg-gray-800 md:static md:order-none md:block md:min-h-0 md:overflow-y-auto ${wide ? 'sticky top-[124px] z-[15] -order-1' : 'hidden'}`}>
           {map}
+          <div className="hidden border-b border-[#C9D5E4] dark:border-gray-700 md:block">{strip(selected)}</div>
           <div className="hidden px-5 pb-6 pt-4 md:block">
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               <h2 className={`${heading} flex-1 basis-64 text-2xl leading-tight lg:text-3xl`}>{selected.name}</h2>

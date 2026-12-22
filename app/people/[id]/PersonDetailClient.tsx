@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import { NavLink, PersonDetails, EventCard, RegionCard } from '../../components/ui';
 import type { BiblicalPerson, BiblicalEvent, BiblicalRegion, FamilyGroup } from '../../types/biblical';
+import type { PersonRule } from '../../utils/rulers-server';
+import { PersonRulers } from '../../components/PlaceRulers';
 
 interface PersonDetailClientProps {
   person: BiblicalPerson;
@@ -12,6 +14,7 @@ interface PersonDetailClientProps {
   eventLocationNames: Record<string, string>;
   personPeriod: string | null;
   familyGroup?: FamilyGroup;
+  rule: PersonRule;
 }
 
 export function PersonDetailClient({ 
@@ -21,7 +24,8 @@ export function PersonDetailClient({
   relatedRegions,
   eventLocationNames,
   personPeriod,
-  familyGroup
+  familyGroup,
+  rule,
 }: PersonDetailClientProps) {
   const [fromTimeline, setFromTimeline] = useState(false);
   const [fromPeriod, setFromPeriod] = useState(false);
@@ -89,6 +93,8 @@ export function PersonDetailClient({
             eventLocationNames={eventLocationNames}
             familyGroup={familyGroup}
           />
+
+          <PersonRulers rule={rule} />
           
           {/* Cross References */}
           {(relatedEvents.length > 0 || relatedRegions.length > 0 || relatedPersons.length > 0) && (
